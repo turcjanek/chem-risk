@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ChemRisk v3 · Ocena Ryzyka Chemicznego</title>
+<title>ChemRisk v3.1 · Ocena Ryzyka Chemicznego</title>
 <style>
 :root{
   --navy:#0b1f33;--blue:#125994;--blue2:#237bc4;--cyan:#199ca3;
@@ -17,7 +17,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(circle at 0% 0%,rgba(2
 .app{max-width:1280px;margin:auto;padding:20px 20px 60px}
 header{position:relative;overflow:hidden;background:linear-gradient(130deg,#0a243e,#125994 60%,#168691);color:#fff;padding:26px 30px;border-radius:22px;box-shadow:0 16px 40px rgba(10,36,62,.22)}
 header h1{margin:0 0 6px;font-size:clamp(26px,3.5vw,40px);letter-spacing:-1px}
-header p{margin:0;max-width:860px;color:#e4f1fc;line-height:1.5;font-size:14.5px}
+header p{margin:0;max-width:880px;color:#e4f1fc;line-height:1.5;font-size:14.5px}
 .head-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
 .brand{display:flex;gap:14px;align-items:center}
 .brandmark{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);font-size:24px;flex-shrink:0}
@@ -71,6 +71,9 @@ button.sm{padding:6px 10px;font-size:12px;border-radius:8px}
 .check-item{display:flex;align-items:flex-start;gap:8px;padding:7px 9px;border:1px solid #e3ebf2;border-radius:9px;background:#fafcfe;font-weight:500;font-size:13px;cursor:pointer;margin:0}
 .check-item:hover{background:#f0f6fc}
 
+.regime-box{margin-top:10px;padding:12px 14px;border:1px solid #c5daf0;border-radius:12px;background:#f2f8fe}
+.regime-box .regime-title{font-size:12.5px;font-weight:800;color:#124a7c;margin-bottom:6px}
+
 .notice{padding:12px 14px;border-radius:11px;margin:10px 0;border-left:4px solid #7d92a6;background:#f3f6f9;font-size:13.5px;line-height:1.45}
 .notice.ok{background:#e8f7f0;color:#11573c;border-left-color:var(--green)}
 .notice.warn{background:#fff6e0;color:#6c4605;border-left-color:#e09a1e}
@@ -84,7 +87,7 @@ button.sm{padding:6px 10px;font-size:12px;border-radius:8px}
 .kpi-lbl{font-size:12.5px;color:var(--muted);margin-top:4px;font-weight:600}
 
 .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:10px}
-table{width:100%;border-collapse:separate;border-spacing:0;min-width:740px;background:#fff;font-size:13px}
+table{width:100%;border-collapse:separate;border-spacing:0;min-width:780px;background:#fff;font-size:13px}
 th,td{text-align:left;padding:10px 11px;border-bottom:1px solid #e7edf3;vertical-align:top}
 th{background:#edf3f8;color:#395066;font-size:11px;text-transform:uppercase;letter-spacing:.55px;font-weight:800}
 
@@ -109,10 +112,9 @@ th{background:#edf3f8;color:#395066;font-size:11px;text-transform:uppercase;lett
 
 .scen-item{border:1px solid #cddae7;border-radius:14px;padding:14px 16px;margin:10px 0;background:linear-gradient(160deg,#ffffff,#f6fafe)}
 .scen-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-.details-box summary{cursor:pointer;font-weight:700;color:var(--blue);font-size:13.5px;padding:4px 0}
 .code-area{font-family:Consolas,"Courier New",monospace;font-size:12.5px;background:#f7fafc}
-.info-tip{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--blue2);color:#fff;font-size:10.5px;cursor:help;margin-left:4px;vertical-align:middle}
 .split-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.stage-chain{display:flex;flex-wrap:wrap;align-items:center;gap:4px;line-height:1.6}
 
 @media(max-width:920px){.grid-3,.grid-4,.check-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.grid,.grid-3,.grid-4,.check-grid{grid-template-columns:1fr}.app{padding:12px 12px 48px}}
@@ -131,8 +133,8 @@ th{background:#edf3f8;color:#395066;font-size:11px;text-transform:uppercase;lett
     <div class="brand">
       <div class="brandmark">⚗</div>
       <div>
-        <h1>ChemRisk v3</h1>
-        <p>Ocena ryzyka chemicznego „1-Pass Hybrid”: wpisujesz warunki rzeczywiste → 1 kurs do Microsoft 365 Copilot z plikami KCh → silnik przelicza 4 tory ryzyka i składa gotowy raport DOCX oraz 1-stronicową Kartę Stanowiskową.</p>
+        <h1>ChemRisk v3.1</h1>
+        <p>Ocena ryzyka chemicznego „1-Pass Hybrid”: wpisujesz warunki rzeczywiste i faktyczne ŚOI → 1 kurs do Microsoft 365 Copilot z plikami KCh → silnik przelicza 3 etapy ryzyka (Pierwotne → Po środkach T → Końcowe z ŚOI) i składa raport DOCX + 1-stronicową Kartę Stanowiskową.</p>
       </div>
     </div>
     <div class="head-actions no-print">
@@ -142,10 +144,11 @@ th{background:#edf3f8;color:#395066;font-size:11px;text-transform:uppercase;lett
     </div>
   </div>
   <div class="pill-row">
-    <span class="pill">Model EMKG / COSHH Essentials (4 tory)</span>
+    <span class="pill">Model EMKG / COSHH (4 tory · 3 etapy)</span>
+    <span class="pill">Warunkowa redukcja ŚOI + podłoga CMR/żrące</span>
     <span class="pill">CLP + CMR/Repro 2024 + ATEX</span>
     <span class="pill">100% offline · bez API</span>
-    <span class="pill" id="libBadge">Biblioteka KCh: 0 produktów</span>
+    <span class="pill" id="libBadge">Biblioteka KCh: 0 prod.</span>
   </div>
 </header>
 
@@ -164,12 +167,12 @@ th{background:#edf3f8;color:#395066;font-size:11px;text-transform:uppercase;lett
     <h2>Stanowisko pracy</h2>
     <div class="grid-3">
       <div><label>Nazwa stanowiska *</label><input id="jobName" placeholder="np. Lakiernik / Pracownik utrzymania ruchu"></div>
-      <div><label>Lokalizacja / Wydział *</label><input id="jobLoc" placeholder="np. Hala B, lakiernia"></div>
+      <div><label>Lokalizacja / Wydział *</label><input id="jobLoc" placeholder="np. Hala B / Plac zewnętrzny"></div>
       <div><label>Liczba pracowników</label><input type="number" id="jobWorkers" min="1" value="1"></div>
       <div><label>Data oceny</label><input type="date" id="assessDate"></div>
       <div><label>Planowana data przeglądu</label><input type="date" id="reviewDate"></div>
       <div><label>Numer dokumentu</label><input id="docNumber" placeholder="np. ORCh/2026/01"></div>
-      <div class="full"><label>Krótki opis ogólny prac na stanowisku</label><textarea id="jobDesc" rows="2" placeholder="np. Przygotowanie powierzchni detali stalowych, odtłuszczanie, malowanie natryskowe i mycie pistoletu."></textarea></div>
+      <div class="full"><label>Krótki opis ogólny prac na stanowisku</label><textarea id="jobDesc" rows="2" placeholder="np. Przygotowanie powierzchni, odtłuszczanie, prace konserwacyjne na zewnątrz."></textarea></div>
       <div class="full">
         <label>Grupy szczególnego ryzyka obecne na stanowisku</label>
         <div class="check-grid">
@@ -184,7 +187,7 @@ th{background:#edf3f8;color:#395066;font-size:11px;text-transform:uppercase;lett
   <div class="card">
     <div class="section-kicker">Krok 1B · Dodaj czynność (scenariusz narażenia)</div>
     <h2>Dodaj czynność z użyciem chemikaliów</h2>
-    <p class="muted">Zacznij od kliknięcia presetu — wypełni typowe parametry techniczne. Uzupełnij głównie <b>ilość, czas, wentylację, faktyczne ŚOI oraz pliki KCh</b>. Każdą kolejną czynność (np. odtłuszczanie, potem malowanie) dodaj osobno.</p>
+    <p class="muted">Kliknij preset, aby wypełnić typowe parametry techniczne. Uzupełnij głównie <b>ilość, czas, miejsce/wentylację, faktycznie stosowane ŚOI oraz pliki KCh</b>. Każdą kolejną czynność dodaj osobno.</p>
 
     <div class="preset-bar" id="presetBar"></div>
 
@@ -220,8 +223,8 @@ th{background:#edf3f8;color:#395066;font-size:11px;text-transform:uppercase;lett
         <label>Potencjał uwalniania</label>
         <select id="sRelease">
           <option value="low">Niski (punktowe, wolne parowanie)</option>
-          <option value="medium" selected>Średni (pędzel, szmatka, przelewanie)</option>
-          <option value="high">Wysoki (natrysk, pył, podgrzewanie, mieszanie)</option>
+          <option value="medium" selected>Średni (pędzel, szmatka, przelewanie, krótkie psiknięcie)</option>
+          <option value="high">Wysoki (ciągły natrysk, pył, podgrzewanie, mieszanie)</option>
         </select>
       </div>
       <div><label>Ilość produktu na operację</label><input type="number" id="sAmt" min="0" step="0.01" value="200"></div>
@@ -236,10 +239,11 @@ th{background:#edf3f8;color:#395066;font-size:11px;text-transform:uppercase;lett
 
       <div><label>Temperatura procesu / powierzchni [°C]</label><input type="number" id="sTemp" value="20"></div>
       <div>
-        <label>Wentylacja w miejscu pracy</label>
+        <label>Miejsce pracy i wentylacja</label>
         <select id="sVent">
-          <option value="none">Brak kontrolowanej wentylacji</option>
-          <option value="natural">Wentylacja naturalna / praca na zewnątrz</option>
+          <option value="none">Brak kontrolowanej wentylacji (pomieszczenie zamknięte)</option>
+          <option value="natural">Wentylacja naturalna w pomieszczeniu (okna/bramy)</option>
+          <option value="outdoor">Praca na zewnątrz (otwarta przestrzeń)</option>
           <option value="general">Wentylacja ogólna mechaniczna</option>
           <option value="lev">Wentylacja miejscowa przy źródle (odciąg)</option>
           <option value="booth">Kabina lakiernicza / dygestorium</option>
@@ -288,13 +292,13 @@ th{background:#edf3f8;color:#395066;font-size:11px;text-transform:uppercase;lett
           <label class="check-item"><input type="checkbox" id="rAer"> Inhalacja — aerozol / mgła</label>
           <label class="check-item"><input type="checkbox" id="rDust"> Inhalacja — pył</label>
           <label class="check-item"><input type="checkbox" id="rSkin" checked> Kontakt ze skórą</label>
-          <label class="check-item"><input type="checkbox" id="rEye" checked> Oczy (ryzyko odprysku / oparów)</label>
+          <label class="check-item"><input type="checkbox" id="rEye" checked> Oczy (ryzyko odprysku / aerozolu)</label>
           <label class="check-item"><input type="checkbox" id="rIng"> Połknięcie (np. brak higieny rąk)</label>
         </div>
       </div>
 
       <div class="full">
-        <label>Faktycznie stosowane ŚOI na tym stanowisku (do analizy luk z Sekcją 8 KCh)</label>
+        <label>Faktycznie stosowane ŚOI w tej czynności (zaznacz wyłącznie to, co pracownik naprawdę nosi)</label>
         <div class="check-grid" id="ppeChecks">
           <label class="check-item"><input type="checkbox" value="Rękawice nitrylowe"> Rękawice nitrylowe</label>
           <label class="check-item"><input type="checkbox" value="Rękawice neoprenowe / butylowe / Viton"> Rękawice butylowe / neoprenowe / Viton</label>
@@ -306,7 +310,21 @@ th{background:#edf3f8;color:#395066;font-size:11px;text-transform:uppercase;lett
           <label class="check-item"><input type="checkbox" value="Maska pełnotwarzowa / aparat nawiewowy"> Maska pełnotwarzowa / nawiew</label>
           <label class="check-item"><input type="checkbox" value="Odzież ochronna chemoodporna / fartuch"> Odzież chemoodporna / fartuch</label>
         </div>
-        <input id="sPpeCustom" style="margin-top:8px" placeholder="Dodatkowe szczegóły ŚOI (np. grubość rękawic 0,4 mm, typ filtra A2P3, częstotliwość wymiany)">
+
+        <div class="regime-box">
+          <div class="regime-title">Warunek włączenia redukcji modelowej przez ŚOI (zaznacz, jeśli potwierdzone w praktyce):</div>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox" id="ppeVerKch"> Dobór ŚOI zweryfikowany z Sekcją 8 KCh (materiał rękawic / typ filtra)</label>
+            <label class="check-item"><input type="checkbox" id="ppeVerChange"> Ustalony czas przebicia i harmonogram wymiany rękawic / filtrów</label>
+            <label class="check-item"><input type="checkbox" id="ppeVerSuperv"> Faktyczne stosowanie i dopasowanie ŚOI nadzorowane na stanowisku</label>
+          </div>
+          <div class="muted" style="margin-top:6px">Redukcja ŚOI działa wyłącznie dla torów bez wykrytej niezgodności z KCh. Dla substancji żrących/uszkadzających oczy (H314/H318), śmiertelnie toksycznych (H310/H330), uczulaczy oddechowych (H334) i CMR 1A/1B same ŚOI nie obniżają ryzyka poniżej <b>ŚREDNIEGO (6,00 pkt)</b>.</div>
+        </div>
+
+        <div class="grid" style="margin-top:8px">
+          <div><label>Szczegóły techniczne ŚOI (opcjonalnie)</label><input id="sPpeCustom" placeholder="np. nitryl 0,4 mm wg EN ISO 374, wymiana co 2 h, filtr A2P3"></div>
+          <div><label>Własne uzasadnienie doboru / odstępstwa od KCh (opcjonalnie)</label><input id="sPpeJust" placeholder="np. Czynność trwa 3 min na zewnątrz — brak maski uzasadniony niskim narażeniem"></div>
+        </div>
       </div>
 
       <div class="full">
@@ -349,7 +367,7 @@ th{background:#edf3f8;color:#395066;font-size:11px;text-transform:uppercase;lett
 
       <div class="full">
         <label>Dodatkowe uwagi praktyczne do tej czynności (opcjonalnie)</label>
-        <textarea id="sNotes" rows="2" placeholder="np. Pracownik pochyla się nad detalem; w pobliżu pracuje szlifierka kątowa; produkt przelewany z kanistra 20 l."></textarea>
+        <textarea id="sNotes" rows="2" placeholder="np. Pracownik psika krótko na zapieczoną śrubę na placu zewnętrznym; brak prac gorących w pobliżu."></textarea>
       </div>
     </div>
 
@@ -374,7 +392,7 @@ th{background:#edf3f8;color:#395066;font-size:11px;text-transform:uppercase;lett
 <section id="step2" class="page">
   <div class="card">
     <div class="section-kicker">Krok 2A · Jeden kurs do Microsoft 365 Copilot</div>
-    <h2>Master Prompt (warunki + lista KCh)</h2>
+    <h2>Master Prompt (warunki + faktyczne ŚOI + lista KCh)</h2>
     <div id="copilotChecklist"></div>
 
     <div class="btn-row" style="margin-bottom:10px">
@@ -389,7 +407,7 @@ th{background:#edf3f8;color:#395066;font-size:11px;text-transform:uppercase;lett
   <div class="card">
     <div class="section-kicker">Krok 2B · Wklej odpowiedź z Copilota</div>
     <h2>Wczytaj zwrotny JSON i przelicz ocenę</h2>
-    <p class="muted">Wklej całą odpowiedź z Copilota — parser automatycznie wytnie sam blok JSON nawet jeśli Copilot dopisał komentarz przed lub po nim. Ryzyko zostanie przeliczone wyłącznie przez deterministyczny silnik ChemRisk.</p>
+    <p class="muted">Wklej całą odpowiedź z Copilota — parser automatycznie wytnie sam blok JSON. Ryzyko (3 etapy) i redukcja ŚOI zostaną przeliczone deterministycznie przez silnik ChemRisk.</p>
 
     <textarea id="copilotResponse" class="code-area" rows="12" placeholder='Wklej tutaj odpowiedź z Microsoft 365 Copilot (zawierającą obiekt JSON { "products": [...], ... })'></textarea>
 
@@ -453,19 +471,19 @@ th{background:#edf3f8;color:#395066;font-size:11px;text-transform:uppercase;lett
     </div>
 
     <div class="card">
-      <div class="section-kicker">Zbiorcza mapa ryzyka stanowiska</div>
-      <h2>Podsumowanie wszystkich scenariuszy (4 niezależne tory)</h2>
+      <div class="section-kicker">Zbiorcza mapa ryzyka stanowiska (3 etapy: Pierwotne → Po środkach T → Końcowe z ŚOI)</div>
+      <h2>Podsumowanie wszystkich scenariuszy</h2>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Czynność</th>
               <th>Produkty</th>
-              <th>Czas/zmianę</th>
-              <th>Inhalacja (Pierw. → Rez.)</th>
-              <th>Skóra (Pierw. → Rez.)</th>
-              <th>Oczy (Pierw. → Rez.)</th>
-              <th>Pożar/ATEX (Pierw. → Rez.)</th>
+              <th>Czas/zm.</th>
+              <th>Inhalacja (Pierw. → T → Końc.)</th>
+              <th>Skóra (Pierw. → T → Końc.)</th>
+              <th>Oczy (Pierw. → T → Końc.)</th>
+              <th>Pożar/ATEX (Pierw. → Końc.)</th>
             </tr>
           </thead>
           <tbody id="resSummaryBody"></tbody>
@@ -495,12 +513,12 @@ th{background:#edf3f8;color:#395066;font-size:11px;text-transform:uppercase;lett
 
     <div class="card">
       <div class="section-kicker">Przejrzystość metodologiczna</div>
-      <h2>Legenda skali przesiewowej ChemRisk (EMKG / COSHH Essentials)</h2>
+      <h2>Legenda skali przesiewowej ChemRisk v3.1 (EMKG / COSHH + warunkowe ŚOI)</h2>
       <div class="grid-4">
-        <div class="notice ok" style="margin:0"><b>NISKIE (&lt; 6,0 pkt)</b><br>Akceptowalne. Utrzymać obecne środki kontroli, higienę i okresowy przegląd.</div>
-        <div class="notice warn" style="margin:0"><b>ŚREDNIE (6,0–13,99 pkt)</b><br>Tolerowane warunkowo. Zweryfikować ŚOI z KCh i rozważyć ulepszenia techniczne/organizacyjne.</div>
-        <div class="notice" style="margin:0;background:#fff3e3;color:#7a3800;border-left-color:#d96b00"><b>ISTOTNE (14,0–24,99 pkt)</b><br>Wymagany plan działań STOP, weryfikacja odciągu i/lub pomiary stężeń NDS/NDSCh.</div>
-        <div class="notice err" style="margin:0"><b>WYSOKIE (≥ 25,0 pkt)</b><br>Nieakceptowalne bez natychmiastowych środków ograniczających, substytucji lub wyłączenia narażenia.</div>
+        <div class="notice ok" style="margin:0"><b>NISKIE (&lt; 6,00 pkt)</b><br>Akceptowalne. Utrzymać obecne środki kontroli, higienę i okresowy przegląd.</div>
+        <div class="notice warn" style="margin:0"><b>ŚREDNIE (6,00–13,99 pkt)</b><br>Tolerowane warunkowo. Zweryfikować dobór ŚOI z KCh i rozważyć ulepszenia S+T.</div>
+        <div class="notice" style="margin:0;background:#fff3e3;color:#7a3800;border-left-color:#d96b00"><b>ISTOTNE (14,00–24,99 pkt)</b><br>Wymagany plan działań STOP, weryfikacja odciągu i/lub pomiary stężeń NDS/NDSCh.</div>
+        <div class="notice err" style="margin:0"><b>WYSOKIE (≥ 25,00 pkt)</b><br>Nieakceptowalne bez natychmiastowych środków ograniczających, substytucji lub wyłączenia narażenia.</div>
       </div>
     </div>
   </div>
@@ -555,45 +573,52 @@ th{background:#edf3f8;color:#395066;font-size:11px;text-transform:uppercase;lett
    1. SŁOWNIK CLP (H / EUH) + PRESETY CZYNNOŚCI + KONFIGURACJA
 ============================================================================ */
 const CLP_DICT = {
-  // Fizyczne / Pożar / Wybuch
   H200:"Materiał wybuchowy niestabilny",H201:"Materiał wybuchowy; zagrożenie wybuchem masowym",H202:"Materiał wybuchowy; poważne zagrożenie rozrzutem",H203:"Materiał wybuchowy; zagrożenie pożarem, wybuchem lub rozrzutem",H204:"Zagrożenie pożarem lub rozrzutem",
   H220:"Skrajnie łatwopalny gaz",H221:"Gaz łatwopalny",H222:"Skrajnie łatwopalny aerozol",H223:"Łatwopalny aerozol",H224:"Skrajnie łatwopalna ciecz i pary",H225:"Wysoce łatwopalna ciecz i pary",H226:"Łatwopalna ciecz i pary",H228:"Substancja stała łatwopalna",H229:"Pojemnik pod ciśnieniem: ogrzanie grozi wybuchem",
   H240:"Ogrzanie grozi wybuchem",H241:"Ogrzanie może spowodować pożar lub wybuch",H242:"Ogrzanie może spowodować pożar",H250:"Zapala się samorzutnie w przypadku wystawienia na działanie powietrza",H251:"Substancja samonagrzewająca się: może się zapalić",H252:"Substancja samonagrzewająca się w dużych ilościach; może się zapalić",
   H260:"W kontakcie z wodą uwalnia łatwopalne gazy ulegające samozapaleniu",H261:"W kontakcie z wodą uwalnia łatwopalne gazy",H270:"Może spowodować lub intensyfikować pożar; utleniacz",H271:"Może spowodować pożar lub wybuch; silny utleniacz",H272:"Może intensyfikować pożar; utleniacz",H280:"Zawiera gaz pod ciśnieniem; ogrzanie grozi wybuchem",H290:"Może powodować korozję metali",
-  // Zdrowie - ostra toksyczność / aspiracja
   H300:"Połknięcie grozi śmiercią",H301:"Działa toksycznie po połknięciu",H302:"Działa szkodliwie po połknięciu",H304:"Połknięcie i dostanie się przez drogi oddechowe może grozić śmiercią",
   H310:"Grozi śmiercią w kontakcie ze skórą",H311:"Działa toksycznie w kontakcie ze skórą",H312:"Działa szkodliwie w kontakcie ze skórą",
   H330:"Wdychanie grozi śmiercią",H331:"Działa toksycznie w następstwie wdychania",H332:"Działa szkodliwie w następstwie wdychania",
-  // Skóra / Oczy / Uczulenie
   H314:"Powoduje poważne oparzenia skóry oraz uszkodzenia oczu",H315:"Działa drażniąco na skórę",H317:"Może powodować reakcję alergiczną skóry",
   H318:"Powoduje poważne uszkodzenie oczu",H319:"Działa drażniąco na oczy",H334:"Może powodować objawy alergii lub astmy lub trudności w oddychaniu w następstwie wdychania",
   H335:"Może powodować podrażnienie dróg oddechowych",H336:"Może wywoływać uczucie senności lub zawroty głowy",
-  // CMR / STOT
   H340:"Może powodować wady genetyczne (CMR 1A/1B)",H341:"Podejrzewa się, że powoduje wady genetyczne",
   H350:"Może powodować raka (CMR 1A/1B)",H350i:"Wdychanie może spowodować raka (CMR 1A/1B)",H351:"Podejrzewa się, że powoduje raka",
   H360:"Może działać szkodliwie na płodność lub na dziecko w łonie matki (Repro 1A/1B)",H360F:"Może działać szkodliwie na płodność",H360D:"Może działać szkodliwie na dziecko w łonie matki",H360FD:"Może działać szkodliwie na płodność i na dziecko w łonie matki",H360Fd:"Może działać szkodliwie na płodność; podejrzewa się szkodliwe działanie na dziecko",H360Df:"Może działać szkodliwie na dziecko w łonie matki; podejrzewa się szkodliwe działanie na płodność",
   H361:"Podejrzewa się, że działa szkodliwie na płodność lub na dziecko w łonie matki",H361f:"Podejrzewa się, że działa szkodliwie na płodność",H361d:"Podejrzewa się, że działa szkodliwie na dziecko w łonie matki",H361fd:"Podejrzewa się, że działa szkodliwie na płodność lub na dziecko w łonie matki",H362:"Może działać szkodliwie na dzieci karmione piersią",
   H370:"Powoduje uszkodzenie narządów",H371:"Może powodować uszkodzenie narządów",H372:"Powoduje uszkodzenie narządów poprzez długotrwałe lub powtarzane narażenie",H373:"Może powodować uszkodzenie narządów poprzez długotrwałe lub powtarzane narażenie",
-  // Środowisko
   H400:"Działa bardzo toksycznie na organizmy wodne",H410:"Działa bardzo toksycznie na organizmy wodne, powodując długotrwałe skutki",H411:"Działa toksycznie na organizmy wodne, powodując długotrwałe skutki",H412:"Działa szkodliwie na organizmy wodne, powodując długotrwałe skutki",H413:"Może powodować długotrwałe szkodliwe skutki dla organizmów wodnych",
-  // EUH + nowe klasy CLP 2023/707
   EUH014:"Reaguje gwałtownie z wodą",EUH018:"Podczas stosowania mogą powstawać łatwopalne lub wybuchowe mieszaniny par z powietrzem",EUH019:"Może tworzyć wybuchowe nadtlenki",EUH029:"W kontakcie z wodą uwalnia toksyczne gazy",EUH031:"W kontakcie z kwasami uwalnia toksyczne gazy",EUH032:"W kontakcie z kwasami uwalnia bardzo toksyczne gazy",EUH066:"Powtarzające się narażenie może powodować wysuszanie lub pękanie skóry",EUH070:"Działa toksycznie w kontakcie z oczami",EUH071:"Działa żrąco na drogi oddechowe",EUH204:"Zawiera izocyjaniany. Może powodować wystąpienie reakcji alergicznej",EUH208:"Zawiera substancję uczulającą. Może powodować wystąpienie reakcji alergicznej",
   EUH380:"Może powodować zaburzenia endokrynologiczne u ludzi (kat. 1)",EUH381:"Podejrzewa się, że powoduje zaburzenia endokrynologiczne u ludzi (kat. 2)",EUH430:"Może powodować zaburzenia endokrynologiczne w środowisku",EUH440:"Ulega akumulacji w środowisku i organizmach żywych (PBT)",EUH441:"Ulega bardzo silnej akumulacji w środowisku (vPvB)",EUH450:"Może powodować długotrwałe i rozproszone zanieczyszczenie zasobów wodnych (PMT)",EUH451:"Może powodować bardzo długotrwałe zanieczyszczenie zasobów wodnych (vPvM)"
 };
 
+const CMR_CODES = ["H340","H350","H350i","H360","H360F","H360D","H360FD","H360Fd","H360Df"];
+const RESP_ALARM_CODES = [...CMR_CODES, "H330", "H334", "EUH204"];
+const SKIN_FLOOR_CODES = ["H310", "H314"];
+const EYE_FLOOR_CODES = ["H314", "H318", "EUH070"];
+
 const PRESETS = [
-  {label:"🧽 Odtłuszczanie ręczne", name:"Odtłuszczanie powierzchni szmatką", method:"Mycie / odtłuszczanie", containment:"open", release:"medium", amt:150, unit:"ml", min:15, ops:3, days:5, temp:20, vent:"general", skinArea:"medium", skinTime:"15", routes:{vap:true,aer:false,dust:false,skin:true,eye:true,ing:false}},
-  {label:"🎨 Malowanie natryskowe", name:"Malowanie natryskowe w kabinie", method:"Natrysk / rozpylanie", containment:"partial", release:"high", amt:1.5, unit:"l", min:45, ops:2, days:5, temp:20, vent:"booth", skinArea:"small", skinTime:"15", routes:{vap:true,aer:true,dust:false,skin:true,eye:true,ing:false}},
-  {label:"🖌 Malowanie pędzlem/wałkiem", name:"Malowanie ręczne pędzlem / wałkiem", method:"Ręczne nakładanie / przecieranie", containment:"open", release:"medium", amt:0.5, unit:"l", min:30, ops:2, days:3, temp:20, vent:"natural", skinArea:"small", skinTime:"15", routes:{vap:true,aer:false,dust:false,skin:true,eye:true,ing:false}},
-  {label:"🛢 Przelewanie / dozowanie", name:"Przelewanie z beczki / dozowanie", method:"Przelewanie / dozowanie", containment:"open", release:"medium", amt:5, unit:"l", min:10, ops:2, days:5, temp:20, vent:"lev", skinArea:"small", skinTime:"immediate", routes:{vap:true,aer:false,dust:false,skin:true,eye:true,ing:false}},
-  {label:"🌫 Przesypywanie proszku", name:"Naważanie / przesypywanie proszku", method:"Przesypywanie / dozowanie proszku", containment:"open", release:"high", amt:500, unit:"g", min:10, ops:3, days:5, temp:20, vent:"lev", skinArea:"medium", skinTime:"15", routes:{vap:false,aer:false,dust:true,skin:true,eye:true,ing:true}},
-  {label:"🔧 Smarowanie punktowe", name:"Smarowanie elementów maszyn", method:"Smarowanie punktowe", containment:"open", release:"low", amt:50, unit:"g", min:10, ops:2, days:3, temp:20, vent:"general", skinArea:"small", skinTime:"15", routes:{vap:false,aer:false,dust:false,skin:true,eye:false,ing:false}},
-  {label:"🧪 Mycie zanurzeniowe", name:"Mycie detali w wannie myjącej", method:"Mycie zanurzeniowe", containment:"partial", release:"medium", amt:10, unit:"l", min:20, ops:2, days:5, temp:40, vent:"lev", skinArea:"medium", skinTime:"15", routes:{vap:true,aer:true,dust:false,skin:true,eye:true,ing:false}}
+  {label:"🔧 Praca doraźna na zewnątrz (np. WD-40)", name:"Doraźne smarowanie / odrdzewianie na zewnątrz", method:"Natrysk / rozpylanie", containment:"open", release:"medium", amt:20, unit:"ml", min:3, ops:1, days:2, temp:15, vent:"outdoor", skinArea:"small", skinTime:"immediate", routes:{vap:true,aer:true,dust:false,skin:true,eye:true,ing:false}, ppe:["Okulary ochronne otwarte (EN 166)","Rękawice nitrylowe"]},
+  {label:"🧽 Odtłuszczanie ręczne", name:"Odtłuszczanie powierzchni szmatką", method:"Mycie / odtłuszczanie", containment:"open", release:"medium", amt:150, unit:"ml", min:15, ops:3, days:5, temp:20, vent:"general", skinArea:"medium", skinTime:"15", routes:{vap:true,aer:false,dust:false,skin:true,eye:true,ing:false}, ppe:["Rękawice nitrylowe","Okulary ochronne otwarte (EN 166)"]},
+  {label:"🎨 Malowanie natryskowe", name:"Malowanie natryskowe w kabinie", method:"Natrysk / rozpylanie", containment:"partial", release:"high", amt:1.5, unit:"l", min:45, ops:2, days:5, temp:20, vent:"booth", skinArea:"small", skinTime:"15", routes:{vap:true,aer:true,dust:false,skin:true,eye:true,ing:false}, ppe:["Rękawice nitrylowe","Gogle szczelne lub przyłbica","Półmaska z pochłaniaczem (np. A1/A2/ABEK)"]},
+  {label:"🖌 Malowanie pędzlem na zewnątrz", name:"Malowanie ręczne pędzlem / wałkiem na zewnątrz", method:"Ręczne nakładanie / przecieranie", containment:"open", release:"medium", amt:0.5, unit:"l", min:30, ops:2, days:3, temp:20, vent:"outdoor", skinArea:"small", skinTime:"15", routes:{vap:true,aer:false,dust:false,skin:true,eye:true,ing:false}, ppe:["Rękawice nitrylowe","Okulary ochronne otwarte (EN 166)"]},
+  {label:"🛢 Przelewanie / dozowanie", name:"Przelewanie z beczki / dozowanie", method:"Przelewanie / dozowanie", containment:"open", release:"medium", amt:5, unit:"l", min:10, ops:2, days:5, temp:20, vent:"lev", skinArea:"small", skinTime:"immediate", routes:{vap:true,aer:false,dust:false,skin:true,eye:true,ing:false}, ppe:["Rękawice nitrylowe","Gogle szczelne lub przyłbica"]},
+  {label:"🌫 Przesypywanie proszku", name:"Naważanie / przesypywanie proszku", method:"Przesypywanie / dozowanie proszku", containment:"open", release:"high", amt:500, unit:"g", min:10, ops:3, days:5, temp:20, vent:"lev", skinArea:"medium", skinTime:"15", routes:{vap:false,aer:false,dust:true,skin:true,eye:true,ing:true}, ppe:["Rękawice nitrylowe","Okulary ochronne otwarte (EN 166)","Półmaska przeciwpyłowa FFP2/FFP3"]},
+  {label:"🧪 Mycie zanurzeniowe", name:"Mycie detali w wannie myjącej", method:"Mycie zanurzeniowe", containment:"partial", release:"medium", amt:10, unit:"l", min:20, ops:2, days:5, temp:40, vent:"lev", skinArea:"medium", skinTime:"15", routes:{vap:true,aer:true,dust:false,skin:true,eye:true,ing:false}, ppe:["Rękawice neoprenowe / butylowe / Viton","Gogle szczelne lub przyłbica"]}
 ];
 
 const CONT_LABELS = {open:"Proces otwarty",partial:"Częściowo osłonięty / kabina",closed_open:"Zamknięty z okresowym otwieraniem",closed:"Całkowicie zamknięty"};
 const REL_LABELS = {low:"Niski",medium:"Średni",high:"Wysoki"};
-const VENT_LABELS = {none:"Brak kontrolowanej wentylacji",natural:"Wentylacja naturalna / na zewnątrz",general:"Wentylacja ogólna mechaniczna",lev:"Wentylacja miejscowa przy źródle (odciąg)",booth:"Kabina lakiernicza / dygestorium",closed_ext:"Instalacja zamknięta z odciągiem"};
+const VENT_LABELS = {
+  none:"Brak kontrolowanej wentylacji (pomieszczenie)",
+  natural:"Wentylacja naturalna w pomieszczeniu",
+  outdoor:"Praca na zewnątrz (otwarta przestrzeń)",
+  general:"Wentylacja ogólna mechaniczna",
+  lev:"Wentylacja miejscowa przy źródle (odciąg)",
+  booth:"Kabina lakiernicza / dygestorium",
+  closed_ext:"Instalacja zamknięta z odciągiem"
+};
 const SKIN_AREA_LABELS = {none:"Brak przewidywanego kontaktu",small:"Mała (krople / palce)",medium:"Średnia (dłonie)",large:"Duża (dłonie, przedramiona+)"};
 const SKIN_TIME_LABELS = {immediate:"Usuwane natychmiast","15":"Do 15 min","60":"15–60 min",over60:"Powyżej 60 min"};
 const IGN_LABELS = {present:"Obecne źródła zapłonu",possible:"Możliwe / niezweryfikowane",controlled:"Kontrolowane (brak źródeł / uziemienie / Ex)"};
@@ -607,14 +632,14 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt
 
 let state = {
   config: { company:"", assessor:"", approver:"", phone:"112", prefix:"ORCh" },
-  library: [], // zapamiętane produkty z KCh
+  library: [],
   job: { name:"", location:"", workers:1, date:"", reviewDate:"", docNumber:"", desc:"", pregnant:false, youth:false, single:false },
-  scenarios: [], // bieżące scenariusze w ocenie
-  aiNarrative: null, // narracja z ostatniego JSON-a Copilota
-  lastAssessment: null // przeliczony wynik gotowy do DOCX
+  scenarios: [],
+  aiNarrative: null,
+  lastAssessment: null
 };
 
-let draftProducts = []; // [{label, source:'pdf'|'lib', libId?}]
+let draftProducts = [];
 let editingScenarioIdx = -1;
 
 function loadState(){
@@ -625,7 +650,10 @@ function loadState(){
       state = Object.assign(state, parsed);
       state.config = Object.assign({company:"",assessor:"",approver:"",phone:"112",prefix:"ORCh"}, state.config||{});
       state.library = Array.isArray(state.library) ? state.library : [];
-      state.scenarios = Array.isArray(state.scenarios) ? state.scenarios : [];
+      state.scenarios = (Array.isArray(state.scenarios) ? state.scenarios : []).map(s => Object.assign({
+        ppeRegime:{kch:false,change:false,superv:false},
+        ppeJust:""
+      }, s));
     }
   }catch(e){ console.warn("Błąd odczytu localStorage", e); }
   const today = new Date().toISOString().slice(0,10);
@@ -677,7 +705,10 @@ function syncUIToState(){
 
   renderLibraryUI();
   renderScenariosUI();
-  if(state.lastAssessment) renderAssessmentUI();
+  if(state.lastAssessment && state.scenarios.length){
+    computeFullAssessment();
+    renderAssessmentUI();
+  }
 }
 
 /* ============================================================================
@@ -719,6 +750,7 @@ function initPresets(){
       $("rSkin").checked = p.routes.skin;
       $("rEye").checked = p.routes.eye;
       $("rIng").checked = p.routes.ing;
+      if(p.ppe) setCheckedValues("ppeChecks", p.ppe);
     };
   });
 }
@@ -783,6 +815,10 @@ function resetScenarioForm(){
   $("sName").value = "";
   $("sNotes").value = "";
   $("sPpeCustom").value = "";
+  $("sPpeJust").value = "";
+  $("ppeVerKch").checked = false;
+  $("ppeVerChange").checked = false;
+  $("ppeVerSuperv").checked = false;
   draftProducts = [];
   renderDraftProductChips();
   $("addScenarioBtn").textContent = "➕ Dodaj czynność do listy";
@@ -818,6 +854,12 @@ $("addScenarioBtn").onclick = () => {
     },
     ppeActual: getCheckedValues("ppeChecks"),
     ppeCustom: $("sPpeCustom").value.trim(),
+    ppeJust: $("sPpeJust").value.trim(),
+    ppeRegime: {
+      kch: $("ppeVerKch").checked,
+      change: $("ppeVerChange").checked,
+      superv: $("ppeVerSuperv").checked
+    },
     orgActual: getCheckedValues("orgChecks"),
     products: JSON.parse(JSON.stringify(draftProducts)),
     notes: $("sNotes").value.trim()
@@ -837,14 +879,16 @@ function renderScenariosUI(){
     $("step1Status").textContent = "Dodaj przynajmniej jedną czynność z przypisanym produktem.";
     return;
   }
-  wrap.innerHTML = state.scenarios.map((s,i)=>`
+  wrap.innerHTML = state.scenarios.map((s,i)=>{
+    const regOk = s.ppeRegime && s.ppeRegime.kch && s.ppeRegime.change && s.ppeRegime.superv;
+    return `
     <div class="scen-item">
       <div class="scen-head">
         <div>
           <b>${i+1}. ${esc(s.name)}</b> <span class="muted">(${esc(s.method)})</span>
           <div class="muted" style="margin-top:3px">
-            Ilość: <b>${s.amt} ${s.unit}</b> · Czas/zmianę: <b>${(s.min*s.ops).toFixed(0)} min</b> (${s.ops}×${s.min} min) · ${s.days} dni/tydz. · Temp: ${s.temp}°C<br>
-            Zamknięcie: ${CONT_LABELS[s.containment]} · Wentylacja: ${VENT_LABELS[s.vent]} ${s.vent==='lev'||s.vent==='booth'?(s.levOk?'(potwierdzona)':'(NIEPOTWIERDZONA)'):''} · Zapłon: ${IGN_LABELS[s.ign]}
+            Ilość: <b>${s.amt} ${s.unit}</b> · Czas/zmianę: <b>${(s.min*s.ops).toFixed(1).replace(/\.0$/,"")} min</b> (${s.ops}×${s.min} min) · ${s.days} dni/tydz. · Temp: ${s.temp}°C<br>
+            Zamknięcie: ${CONT_LABELS[s.containment]} · Miejsce/Went.: <b>${VENT_LABELS[s.vent]}</b> ${s.vent==='lev'||s.vent==='booth'?(s.levOk?'(potwierdzona)':'(NIEPOTWIERDZONA)'):''} · ŚOI: ${s.ppeActual.length ? esc(s.ppeActual.join(", ")) : "brak"} ${regOk?'<span class="badge b-low">Reżim ŚOI potwierdzony</span>':'<span class="badge b-na">Reżim ŚOI niepotwierdzony</span>'}
           </div>
           <div style="margin-top:6px">
             ${s.products.map(p=>`<span class="chip ${p.source==='lib'?'lib':'pdf'}">${p.source==='lib'?'📚':'📄'} ${esc(p.label)}</span>`).join("")}
@@ -855,7 +899,8 @@ function renderScenariosUI(){
           <button type="button" class="danger sm" data-delsc="${i}">Usuń</button>
         </div>
       </div>
-    </div>`).join("");
+    </div>`;
+  }).join("");
 
   wrap.querySelectorAll("[data-delsc]").forEach(b => b.onclick = () => {
     state.scenarios.splice(+b.dataset.delsc, 1);
@@ -873,6 +918,10 @@ function renderScenariosUI(){
     $("rSkin").checked = s.routes.skin; $("rEye").checked = s.routes.eye; $("rIng").checked = s.routes.ing;
     setCheckedValues("ppeChecks", s.ppeActual);
     $("sPpeCustom").value = s.ppeCustom || "";
+    $("sPpeJust").value = s.ppeJust || "";
+    $("ppeVerKch").checked = !!s.ppeRegime?.kch;
+    $("ppeVerChange").checked = !!s.ppeRegime?.change;
+    $("ppeVerSuperv").checked = !!s.ppeRegime?.superv;
     setCheckedValues("orgChecks", s.orgActual);
     $("sNotes").value = s.notes || "";
     draftProducts = JSON.parse(JSON.stringify(s.products));
@@ -925,12 +974,12 @@ function buildMasterPromptUI(){
   }
 
   if(newPdfs.length > 3){
-    infoHtml += `<div class="notice warn"><b>Uwaga (limit kontekstu M365 Copilot):</b> Masz <b>${newPdfs.length}</b> nowych KCh. Copilot najdokładniej czyta <b>1–3 PDF-y naraz</b>. Jeśli odpowiedź będzie ucięta lub niepełna, użyj przycisku „Kopiuj prompt dokańczający” albo dodaj najpierw 2–3 produkty.</div>`;
+    infoHtml += `<div class="notice warn"><b>Uwaga (limit kontekstu M365 Copilot):</b> Masz <b>${newPdfs.length}</b> nowych KCh. Copilot najdokładniej czyta <b>1–3 PDF-y naraz</b>. Jeśli odpowiedź będzie ucięta lub niepełna, użyj przycisku „Kopiuj prompt dokańczający”.</div>`;
   }
   if(newPdfs.length){
     infoHtml += `<div class="notice info"><b>Co załączyć w Microsoft 365 Copilot (${newPdfs.length} plik(i) KCh):</b><br>${newPdfs.map(f=>`• <b>${esc(f)}</b>`).join("<br>")}${cachedProds.length?`<br><br><i>Pominięte PDF-y (już w bibliotece — dane są w prompcie): ${cachedProds.map(x=>esc(x.name)).join(", ")}</i>`:""}</div>`;
   } else {
-    infoHtml += `<div class="notice ok"><b>Wszystkie produkty są już w Bibliotece KCh!</b> Nie musisz załączać żadnych PDF-ów — możesz wkleić prompt do Copilota po samą warstwę ekspercką STOP albo kliknąć <b>„Policz bez Copilota (tryb offline)”</b>.</div>`;
+    infoHtml += `<div class="notice ok"><b>Wszystkie produkty są już w Bibliotece KCh!</b> Nie musisz załączać żadnych PDF-ów — możesz użyć Copilota po samą warstwę ekspercką STOP albo kliknąć <b>„Policz bez Copilota (tryb offline)”</b>.</div>`;
   }
   $("copilotChecklist").innerHTML = infoHtml;
 
@@ -942,15 +991,18 @@ function buildMasterPromptUI(){
     zamkniecie: CONT_LABELS[s.containment],
     potencjalUwalniania: REL_LABELS[s.release],
     iloscNaOperacje: `${s.amt} ${s.unit}`,
-    czasNaZmianeMin: s.min * s.ops,
+    czasNaZmianeMin: +(s.min * s.ops).toFixed(1),
     operacjeNaZmiane: s.ops,
     dniWTygodniu: s.days,
     tempProcesuC: s.temp,
+    pracaNaZewnatrz: s.vent === "outdoor",
     wentylacja: VENT_LABELS[s.vent],
     skutecznoscOdciaguPotwierdzona: s.levOk,
     kontaktSkora: `${SKIN_AREA_LABELS[s.skinArea]}, czas: ${SKIN_TIME_LABELS[s.skinTime]}`,
     zrodlaZaplonu: IGN_LABELS[s.ign],
     faktyczneSOI: [...s.ppeActual, s.ppeCustom].filter(Boolean),
+    weryfikacjaRezymuSOI: s.ppeRegime || {kch:false,change:false,superv:false},
+    wlasneUzasadnienieSOI: s.ppeJust || "",
     faktyczneSrodkiOrg: s.orgActual,
     produkty: s.products.map(p => ({nazwaLubPlik: p.label, zBiblioteki: p.source === "lib"})),
     uwagi: s.notes || ""
@@ -966,13 +1018,15 @@ function buildMasterPromptUI(){
 
 ZADANIE:
 1. Przeanalizuj załączone pliki PDF Kart Charakterystyk (KCh) dla NOWYCH produktów: ${newPdfs.length ? newPdfs.join(", ") : "BRAK NOWYCH PDF (użyj wyłącznie danych z biblioteki poniżej)"}.
-2. Uwzględnij przekazane warunki rzeczywiste na stanowisku i przygotuj profesjonalną warstwę ekspercką (luki ŚOI, zalecenia wg hierarchii STOP, procedury awaryjne, treść 1-stronicowej karty stanowiskowej).
+2. Uwzględnij przekazane warunki rzeczywiste na stanowisku oraz faktycznie stosowane ŚOI i przygotuj proporcjonalną, realistyczną warstwę ekspercką (analiza ŚOI, zalecenia STOP, procedury awaryjne, treść 1-stronicowej karty stanowiskowej).
 
 KRYTYCZNE ZASADY (BEZWZGLĘDNIE PRZESTRZEGAJ):
 - NIE obliczaj punktów ryzyka, procentów redukcji ani nie przypisuj końcowych poziomów ryzyka (Niskie/Średnie/Istotne/Wysokie) — robi to zewnętrzny deterministyczny silnik.
 - Wyciągaj wyłącznie fakty obecne w KCh. Jeśli czegoś brak w KCh, wpisz null lub "brak danych w KCh" i dodaj krótką notatkę z numerem sekcji KCh w polu "notes".
-- Kody H i EUH podaj jako czyste tablice kodów, np. ["H225","H319","H336"] oraz ["EUH066"].
-- Dla każdego produktu sprawdź Sekcję 9 (temperatura wrzenia w °C, prężność par w kPa w 20°C, temperatura zapłonu w °C, pH), Sekcję 3 i 8.1 (składniki z CAS i polskimi wartościami NDS/NDSCh oraz notą "skóra"), Sekcję 8.2 (konkretny materiał rękawic, grubość/czas przebicia, typ filtra dróg oddechowych, typ ochrony oczu), Sekcję 4, 5, 6, 10 i 13.
+- ROZRÓŻNIAJ ŚOI BEZWZGLĘDNE OD WARUNKOWYCH w Sekcji 8 KCh (np. zapis "w przypadku niedostatecznej wentylacji" lub "przy długotrwałym kontakcie").
+- PROPORCJONALNOŚĆ ŚOI DO WARUNKÓW RZECZYWISTYCH: Nie zalecaj nadmiarowej ochrony dróg oddechowych przy incydentalnym, krótkotrwałym użyciu (np. kilka minut), małej ilości produktu i pracy na otwartej przestrzeni (pracaNaZewnatrz: true), O ILE nie występują substancje CMR 1A/1B, uczulacze oddechowe (H334/EUH204) ani ostra toksyczność wziewna kat. 1 (H330). Jednocześnie ZAWSZE zwracaj uwagę na ochronę oczu przy aerozolach/rozpryskach oraz na twarde wymagania dla substancji żrących (H314/H318) niezależnie od czasu pracy.
+- Kody H i EUH podaj jako czyste tablice kodów, np. ["H222","H229","H304","H336"] oraz ["EUH066"].
+- Dla każdego produktu sprawdź Sekcję 9 (T.wrz °C, prężność par kPa w 20°C, T.zapłonu °C, pH), Sekcję 3 i 8.1 (CAS, polskie NDS/NDSCh, nota "skóra"), Sekcję 8.2 (materiał rękawic, grubość/przebicie, typ filtra, oczy), Sekcje 4, 5, 6, 10 i 13.
 - Zwróć WYŁĄCZNIE poprawny obiekt JSON w bloku \`\`\`json ... \`\`\`, bez komentarzy wewnątrz JSON.
 
 DANE STANOWISKA:
@@ -984,7 +1038,7 @@ ${JSON.stringify({
   grupyWrazliwe: {kobietyWCiazyLubKarmiace: state.job.pregnant, mlodociani: state.job.youth, pracaWPojedynke: state.job.single}
 }, null, 2)}
 
-SCENARIUSZE (WARUNKI RZECZYWISTE):
+SCENARIUSZE (WARUNKI RZECZYWISTE I FAKTYCZNE ŚOI):
 ${JSON.stringify(scenarioSummary, null, 2)}
 ${cachedCompact.length ? `\nPRODUKTY JUŻ W BIBLIOTECE (nie trzeba czytać ich PDF — uwzględnij w analizie STOP i niezgodności):\n${JSON.stringify(cachedCompact, null, 2)}\n` : ""}
 WYMAGANY SCHEMAT ODPOWIEDZI JSON:
@@ -1008,13 +1062,13 @@ WYMAGANY SCHEMAT ODPOWIEDZI JSON:
         {"name": "nazwa składnika", "cas": "67-63-0", "conc": "50-75%", "nds": "900 mg/m3", "ndsch": "1200 mg/m3", "skinNote": true}
       ],
       "ppeRequired": {
-        "gloves": "np. rękawice chemoodporne EN ISO 374",
-        "glovesMaterial": "np. kauczuk nitrylowy >= 0,4 mm lub butyl",
-        "breakthrough": "np. > 480 min (poziom 6)",
-        "eyes": "np. gogle szczelne EN 166",
-        "respiratory": "np. półmaska z pochłaniaczem przy słabej wentylacji",
-        "filterType": "np. A2 lub A2P3",
-        "body": "np. odzież antyelektrostatyczna / fartuch"
+        "gloves": "np. rękawice chemoodporne EN ISO 374 (przy powtarzanym kontakcie)",
+        "glovesMaterial": "np. kauczuk nitrylowy >= 0,4 mm",
+        "breakthrough": "np. > 480 min",
+        "eyes": "np. okulary ochronne EN 166 lub gogle przy rozprysku",
+        "respiratory": "np. przy niedostatecznej wentylacji: półmaska z pochłaniaczem",
+        "filterType": "np. A2 (warunkowo przy słabej wentylacji)",
+        "body": "np. odzież robocza / antyelektrostatyczna"
       },
       "techRequired": "środki techniczne z Sekcji 7 i 8.2 KCh",
       "orgRequired": "zalecenia higieniczne i organizacyjne z Sekcji 7 i 8 KCh",
@@ -1027,27 +1081,27 @@ WYMAGANY SCHEMAT ODPOWIEDZI JSON:
     }
   ],
   "executiveSummary": "3-5 zwięzłych zdań dla pracodawcy: najważniejsze zagrożenia stanowiska, kluczowe luki i priorytetowe obowiązki (bez wpisywania poziomów ryzyka).",
-  "incompatibilityWarning": "ocena wzajemnych niezgodności między produktami na stanowisku (np. kwasy + zasady/utleniacze) i potencjalnego efektu addytywnego par.",
+  "incompatibilityWarning": "ocena wzajemnych niezgodności między produktami na stanowisku i potencjalnego efektu addytywnego par.",
   "scenarioAnalysis": [
     {
       "scenarioId": "dokładne scenarioId z listy powyżej",
-      "exposureNotes": "merytoryczny opis mechanizmu narażenia w tych konkretnych warunkach pracy",
-      "ppeGapComment": "konkretne porównanie ŚOI wymaganych w Sekcji 8 KCh z faktycznymi ŚOI pracownika",
+      "exposureNotes": "merytoryczny opis mechanizmu narażenia w tych konkretnych warunkach pracy (czas, ilość, miejsce)",
+      "ppeGapComment": "rzeczowe porównanie faktycznych ŚOI z Sekcją 8 KCh z uwzględnieniem realnego czasu/miejsca pracy (wskaż realne braki oraz wyraźnie uzasadnij, jeśli odstępstwo od części zapisów KCh jest właściwe)",
       "stop": {
         "substitution": "możliwość zastąpienia produktu/technologii mniej szkodliwą lub uzasadnienie",
-        "technical": "konkretne środki techniczne (odciąg, zamknięcie, uziemienie, pojemniki)",
-        "organizational": "środki organizacyjne (czas, rotacja, szkolenie, oznakowanie, pomiary)",
-        "ppe": "konkretna specyfikacja zalecanych ŚOI wraz z normami EN i zasadami wymiany"
+        "technical": "konkretne środki techniczne proporcjonalne do skali pracy",
+        "organizational": "środki organizacyjne (czas, higiena, oznakowanie, szkolenie, pomiary jeśli zasadne)",
+        "ppe": "konkretna, realistyczna specyfikacja wymaganych ŚOI dla TEJ czynności (bez nadmiarowości)"
       },
-      "emergencyProcedure": "konkretny scenariusz postępowania przy rozlaniu, zachlapaniu oczu/skóry i pożarze dla tej czynności"
+      "emergencyProcedure": "konkretny scenariusz postępowania przy rozlaniu, zachlapaniu oczu/skóry i pożarze"
     }
   ],
   "extraActions": [
-    {"priority": "WYSOKI", "stopLevel": "Techniczne", "action": "konkretne działanie", "verification": "dowód realizacji"}
+    {"priority": "ŚREDNI", "stopLevel": "Organizacyjne", "action": "konkretne, proporcjonalne działanie", "verification": "dowód realizacji"}
   ],
   "workerCard": {
     "mainHazards": ["krótki punkt językiem pracownika (max 5 punktów)"],
-    "mandatoryPpe": ["konkretne ŚOI do założenia przed pracą"],
+    "mandatoryPpe": ["wyłącznie realnie wymagane ŚOI dla tego stanowiska"],
     "doList": ["co ZAWSZE robić (max 5 punktów)"],
     "dontList": ["czego NIE WOLNO robić (max 5 punktów)"],
     "firstAid": "zwięzła instrukcja pierwszej pomocy dla oczu, skóry i wdychania",
@@ -1079,9 +1133,7 @@ function extractJsonRobust(raw){
     err.truncated = true;
     throw err;
   }
-  let candidate = s.slice(firstBrace, lastBrace + 1);
-  // usuwanie ewentualnych przecinków przed } lub ]
-  candidate = candidate.replace(/,\s*([}\]])/g, "$1");
+  let candidate = s.slice(firstBrace, lastBrace + 1).replace(/,\s*([}\]])/g, "$1");
   try {
     return JSON.parse(candidate);
   } catch(e){
@@ -1150,11 +1202,8 @@ $("parseApplyBtn").onclick = () => {
     const data = extractJsonRobust($("copilotResponse").value);
     const savedProds = [];
     if(Array.isArray(data.products)){
-      for(const p of data.products){
-        savedProds.push(upsertLibraryProduct(p));
-      }
+      for(const p of data.products) savedProds.push(upsertLibraryProduct(p));
     }
-    // Podpinanie nowo odczytanych produktów pod scenariusze
     for(const s of state.scenarios){
       for(const sp of s.products){
         if(sp.source !== "lib"){
@@ -1183,7 +1232,7 @@ $("parseApplyBtn").onclick = () => {
     saveState();
     renderScenariosUI();
     renderLibraryUI();
-    $("parseStatus").innerHTML = `<div class="notice ok">Wczytano poprawnie (${savedProds.length} KCh zapisano w bibliotece) i przeliczono ocenę ryzyka.</div>`;
+    $("parseStatus").innerHTML = `<div class="notice ok">Wczytano poprawnie (${savedProds.length} KCh zapisano w bibliotece) i przeliczono 3-etapową ocenę ryzyka.</div>`;
     goPage("step3");
   } catch(err){
     $("parseStatus").innerHTML = `<div class="notice err"><b>Nie udało się wczytać JSON:</b> ${esc(err.message)}</div>`;
@@ -1208,11 +1257,11 @@ $("offlineRunBtn").onclick = () => {
 };
 
 /* ============================================================================
-   5. DETERMINISTYCZNY SILNIK OCENY RYZYKA (4 TORY + ALERTY PRAWNE 2024+)
+   5. DETERMINISTYCZNY SILNIK OCENY RYZYKA v3.1 (3 ETAPY + INTELIGENTNE ŚOI)
 ============================================================================ */
 function getHazardBand(codes){
   const has = list => list.some(c => codes.includes(c));
-  if(has(["H340","H350","H350i","H360","H360F","H360D","H360FD","H360Fd","H360Df","H334","H300","H310","H330","H370","H372","EUH380","EUH440","EUH450"])) return {band:"E", score:5, label:"E (Ekstremalne / Stop-Trigger)"};
+  if(has([...CMR_CODES,"H334","H300","H310","H330","H370","H372","EUH380","EUH440","EUH450"])) return {band:"E", score:5, label:"E (Ekstremalne / Stop-Trigger)"};
   if(has(["H301","H311","H331","H341","H351","H361","H361f","H361d","H361fd","H362","H371","H373","H314","H318","H317","EUH070","EUH071","EUH381"])) return {band:"D", score:4, label:"D (Wysokie)"};
   if(has(["H302","H312","H332","H315","H319","H335","H336","H304","EUH066","EUH204","EUH208"])) return {band:"C", score:3, label:"C (Średnie)"};
   if(codes.some(c => /^H[234]/.test(c))) return {band:"B", score:2, label:"B (Umiarkowane)"};
@@ -1229,7 +1278,6 @@ function getVolatilityScore(prod, temp){
     if(st.includes("pył")) return {score:3.0, desc:"Pył o średniej pylistości"};
     return {score:1.5, desc:"Ciało stałe (niskie pylenie)"};
   }
-  // Ciecz - wg EMKG / COSHH: T.wrz <50°C Wysoka, 50-150°C Średnia, >150°C Niska (z korektą temperatury procesu)
   const bp = prod.boilingPointC;
   const vp = prod.vaporPressureKPa;
   if(bp !== null){
@@ -1263,11 +1311,25 @@ function checkKchStatus(dateStr){
   return {ok:true, status:`Aktualna (${dateStr})`, level:"ok"};
 }
 
-function analyzePpeGaps(prods, scen){
+/* Inteligentna analiza luk ŚOI sterowana ryzykiem po środkach T */
+function analyzePpeSmart(prods, scen, afterTech, shiftMin){
   const actualTxt = ([...scen.ppeActual, scen.ppeCustom].join(" ")).toLowerCase();
-  const gaps = [];
+  const gaps = { inh:[], skin:[], eye:[] };
+  const waivers = [];
   const reqSummary = [];
   const allCodes = [...new Set(prods.flatMap(p => [...p.hCodes, ...p.euhCodes]))];
+  const hasRespAlarm = allCodes.some(c => RESP_ALARM_CODES.includes(c));
+  const hasSevereEye = allCodes.some(c => EYE_FLOOR_CODES.includes(c));
+  const hasSevereSkin = allCodes.some(c => ["H310","H311","H314","H317"].includes(c));
+  const hasSkinNote = prods.some(p => (p.ingredients||[]).some(i => i.skinNote));
+
+  const hasAnyRespPpe = actualTxt.includes("półmaska") || actualTxt.includes("maska pełnotwarzowa") || actualTxt.includes("nawiew");
+  const hasCartridge = actualTxt.includes("pochłaniacz") || actualTxt.includes("maska pełnotwarzowa");
+  const hasDustMask = actualTxt.includes("ffp") || actualTxt.includes("maska pełnotwarzowa");
+  const hasChemGloves = actualTxt.includes("nitrylow") || actualTxt.includes("butylow") || actualTxt.includes("neoprenow") || actualTxt.includes("viton");
+  const hasBadGloves = actualTxt.includes("zwykłe") || actualTxt.includes("lateks");
+  const hasOpenGlasses = actualTxt.includes("okulary");
+  const hasGoggles = actualTxt.includes("gogle") || actualTxt.includes("przyłbic");
 
   for(const p of prods){
     const r = p.ppeRequired || {};
@@ -1278,35 +1340,139 @@ function analyzePpeGaps(prods, scen){
     if(r.body) parts.push(`Ciało: ${r.body}`);
     reqSummary.push(`${p.name}: ${parts.join("; ") || "wg Sekcji 8 KCh"}`);
 
-    // Kontrola rękawic
-    const mat = (r.glovesMaterial||"").toLowerCase();
-    if((mat || allCodes.some(c=>["H310","H311","H314","H315","H317"].includes(c))) && scen.skinArea !== "none"){
-      if(!actualTxt.includes("rękawic")) gaps.push(`Brak zadeklarowanych rękawic ochronnych dla ${p.name} (KCh wymaga: ${r.glovesMaterial||r.gloves||"chemoodpornych"}).`);
-      else if(actualTxt.includes("zwykłe") || actualTxt.includes("lateks")){
-        gaps.push(`Na stanowisku używane są rękawice zwykłe/lateksowe, a KCh dla ${p.name} wymaga: ${r.glovesMaterial||"rękawic chemoodpornych EN ISO 374"}.`);
-      } else if((mat.includes("butyl") || mat.includes("viton") || mat.includes("neopren")) && actualTxt.includes("nitryl") && !actualTxt.includes("butyl") && !actualTxt.includes("neopren")){
-        gaps.push(`Rozbieżność materiału rękawic dla ${p.name}: KCh wskazuje ${r.glovesMaterial}, a na stanowisku są rękawice nitrylowe.`);
-      }
-    }
-    // Kontrola oczu
-    if(allCodes.some(c=>["H314","H318"].includes(c)) && scen.routes.eye){
-      if(!actualTxt.includes("gogle") && !actualTxt.includes("przyłbic")){
-        gaps.push(`Dla substancji żrącej/uszkadzającej oczy (${p.name}) wymagane są szczelne gogle lub przyłbica (zwykłe okulary otwarte nie wystarczą).`);
-      }
-    } else if(allCodes.includes("H319") && scen.routes.eye && !actualTxt.includes("okular") && !actualTxt.includes("gogle")){
-      gaps.push(`Brak ochrony oczu dla ${p.name} (H319 — drażniący dla oczu).`);
-    }
-    // Kontrola dróg oddechowych
-    const fType = (r.filterType||"").toLowerCase();
-    if(fType && (scen.routes.vap || scen.routes.aer || scen.routes.dust)){
-      if(fType.includes("a") && !actualTxt.includes("pochłaniacz") && !actualTxt.includes("maska pełnotwarzowa")){
-        if(scen.vent === "none" || scen.vent === "natural" || scen.vent === "general" || !scen.levOk){
-          gaps.push(`KCh dla ${p.name} wskazuje filtr typu ${r.filterType}, a na stanowisku brak półmaski z pochłaniaczem (przy braku potwierdzonego odciągu).`);
+    // 1. INHALACJA — Risk-Driven Gating
+    const kchMentionsResp = !!(r.filterType || (r.respiratory && !/nie wymagan|brak/i.test(r.respiratory)));
+    if(afterTech.inhActive){
+      if(afterTech.inhScore < 6.0 && !hasRespAlarm){
+        // Ryzyko po warunkach (np. na zewnątrz / 3 min) jest już NISKIE — nie zgłaszaj braku maski!
+        if(kchMentionsResp && !hasAnyRespPpe){
+          waivers.push(`Ochrona dróg oddechowych (${p.name}): KCh wskazuje ${r.filterType||r.respiratory} (zazwyczaj dla pracy ciągłej / słabej wentylacji). W ocenionych warunkach rzeczywistych (${VENT_LABELS[scen.vent]}, ${shiftMin} min/zmianę, ryzyko po warunkach T: ${afterTech.inhScore.toFixed(2)} pkt — NISKIE) oraz przy braku czynników CMR/H330/H334 stosowanie maski uznano za nieuzasadnione.`);
+        }
+      } else {
+        // Ryzyko >= ŚREDNIE lub kody alarmowe
+        const fType = (r.filterType||"").toLowerCase();
+        if((fType.includes("a") || fType.includes("b") || fType.includes("e") || fType.includes("k") || scen.routes.vap) && (afterTech.inhScore >= 14.0 || hasRespAlarm || (kchMentionsResp && afterTech.inhScore >= 6.0))){
+          if(!hasCartridge){
+            gaps.inh.push(`Dla ${p.name} przy ryzyku inhalacyjnym ${getRiskLevel(afterTech.inhScore,true).label} (${afterTech.inhScore.toFixed(2)} pkt) brak półmaski z pochłaniaczem (${r.filterType||"wg Sekcji 8 KCh"}).`);
+          }
+        } else if(scen.routes.dust && !hasDustMask && (afterTech.inhScore >= 6.0 || hasRespAlarm)){
+          gaps.inh.push(`Dla pyłu (${p.name}) brak półmaski przeciwpyłowej FFP2/FFP3.`);
         }
       }
     }
+
+    // 2. SKÓRA
+    const mat = (r.glovesMaterial||"").toLowerCase();
+    if(afterTech.skinActive){
+      if(hasBadGloves && (hasSevereSkin || hasSkinNote || afterTech.skinScore >= 6.0)){
+        gaps.skin.push(`Dla ${p.name} stosowane są zwykłe rękawice robocze/lateksowe zamiast chemoodpornych (${r.glovesMaterial||"EN ISO 374"}).`);
+      } else if((mat.includes("butyl") || mat.includes("viton") || mat.includes("neopren")) && actualTxt.includes("nitryl") && !actualTxt.includes("butyl") && !actualTxt.includes("neopren") && !actualTxt.includes("viton")){
+        if(hasSevereSkin || hasSkinNote || afterTech.skinScore >= 6.0){
+          gaps.skin.push(`Rozbieżność materiału rękawic dla ${p.name}: Sekcja 8 KCh wymaga ${r.glovesMaterial}, a na stanowisku używane są rękawice nitrylowe.`);
+        }
+      } else if(!hasChemGloves && !hasBadGloves){
+        if(hasSevereSkin || hasSkinNote || afterTech.skinScore >= 6.0){
+          gaps.skin.push(`Brak zadeklarowanych rękawic chemoodpornych dla ${p.name} (KCh wskazuje: ${r.glovesMaterial||r.gloves||"EN ISO 374"}).`);
+        } else if(r.glovesMaterial || r.gloves){
+          waivers.push(`Ochrona rąk (${p.name}): kontakt śladowy (${SKIN_AREA_LABELS[scen.skinArea]}, ryzyko skórne NISKIE: ${afterTech.skinScore.toFixed(2)} pkt, brak kodów żrących/uczulających) — pełne rękawice chemoodporne nie są bezwzględnie konieczne, zalecana higiena rąk.`);
+        }
+      }
+    } else if(r.glovesMaterial || r.gloves){
+      waivers.push(`Ochrona rąk (${p.name}): brak przewidywanego kontaktu ze skórą w tej czynności — odstępstwo od rękawic z Sekcji 8 KCh.`);
+    }
+
+    // 3. OCZY (czas trwania NIE zwalnia przy H314/H318 ani przy aerozolu!)
+    if(afterTech.eyeActive){
+      if(hasSevereEye && !hasGoggles){
+        gaps.eye.push(`Dla substancji żrącej / poważnie uszkadzającej oczy (${p.name}: H314/H318) wymagane są szczelne gogle lub przyłbica EN 166 (zwykłe okulary otwarte są niewystarczające).`);
+      } else if((allCodes.includes("H319") || scen.routes.aer || afterTech.eyeScore >= 6.0) && !hasOpenGlasses && !hasGoggles){
+        gaps.eye.push(`Dla ${p.name} (ryzyko podrażnienia oczu lub rozprysku/aerozolu) brak ochrony oczu (minimum okulary ochronne EN 166).`);
+      }
+    }
   }
-  return {gaps:[...new Set(gaps)], reqSummary};
+
+  const allGaps = [...new Set([...gaps.inh, ...gaps.skin, ...gaps.eye])];
+  return {
+    inh: [...new Set(gaps.inh)],
+    skin: [...new Set(gaps.skin)],
+    eye: [...new Set(gaps.eye)],
+    all: allGaps,
+    waivers: [...new Set(waivers)],
+    reqSummary
+  };
+}
+
+function computePpeReduction(track, scoreAfterT, active, scen, allCodes, trackGaps, hasSkinNote){
+  if(!active) return {mult:1.0, finalScore:0, floorHit:false, note:"Nie dotyczy"};
+  const actualTxt = ([...scen.ppeActual, scen.ppeCustom].join(" ")).toLowerCase();
+  const reg = scen.ppeRegime || {kch:false, change:false, superv:false};
+  const regimeConfirmed = !!(reg.kch && reg.change && reg.superv);
+
+  // Wykrywanie faktycznie zaznaczonego ŚOI na danym torze
+  let candidateMult = 1.0;
+  let ppeName = "Brak ŚOI na tym torze";
+
+  if(track === "inh"){
+    if(actualTxt.includes("maska pełnotwarzowa") || actualTxt.includes("nawiew")){
+      candidateMult = 0.25; ppeName = "Maska pełnotwarzowa / aparat nawiewowy";
+    } else if(actualTxt.includes("pochłaniacz") && (scen.routes.vap || scen.routes.aer)){
+      candidateMult = 0.50; ppeName = "Półmaska z pochłaniaczem";
+    } else if(actualTxt.includes("ffp") && (scen.routes.dust || scen.routes.aer)){
+      candidateMult = 0.50; ppeName = "Półmaska przeciwpyłowa FFP2/FFP3";
+    }
+  } else if(track === "skin"){
+    const hasChem = actualTxt.includes("nitrylow") || actualTxt.includes("butylow") || actualTxt.includes("neoprenow") || actualTxt.includes("viton");
+    const hasBody = actualTxt.includes("odzież") || actualTxt.includes("fartuch");
+    if(hasChem){
+      candidateMult = (scen.skinArea === "large" && !hasBody) ? 0.45 : 0.30;
+      ppeName = actualTxt.includes("butylow")||actualTxt.includes("neoprenow")||actualTxt.includes("viton") ? "Rękawice butylowe/neoprenowe/Viton" : "Rękawice nitrylowe";
+      if(scen.skinArea === "large" && !hasBody) ppeName += " (bez fartucha przy dużym kontakcie)";
+    } else if(actualTxt.includes("zwykłe") || actualTxt.includes("lateks")){
+      return {mult:1.0, finalScore:scoreAfterT, floorHit:false, note:"Rękawice zwykłe/lateksowe — redukcja modelowa ZABLOKOWANA (×1,00)"};
+    }
+  } else if(track === "eye"){
+    if(actualTxt.includes("gogle") || actualTxt.includes("przyłbic")){
+      candidateMult = 0.30; ppeName = "Gogle szczelne / przyłbica EN 166";
+    } else if(actualTxt.includes("okulary")){
+      if(allCodes.some(c => EYE_FLOOR_CODES.includes(c))){
+        return {mult:1.0, finalScore:scoreAfterT, floorHit:false, note:"Okulary otwarte niewystarczające dla H314/H318 — redukcja ZABLOKOWANA (×1,00)"};
+      }
+      candidateMult = 0.50; ppeName = "Okulary ochronne EN 166";
+    }
+  }
+
+  if(candidateMult === 1.0){
+    return {mult:1.0, finalScore:scoreAfterT, floorHit:false, note:`${ppeName} (×1,00)`};
+  }
+  if(trackGaps.length > 0){
+    return {mult:1.0, finalScore:scoreAfterT, floorHit:false, note:`${ppeName} — redukcja ZABLOKOWANA (×1,00) z powodu niezgodności z Sekcją 8 KCh`};
+  }
+  if(!regimeConfirmed){
+    return {mult:1.0, finalScore:scoreAfterT, floorHit:false, note:`${ppeName} — redukcja 0% (×1,00): brak pełnego potwierdzenia reżimu ŚOI (dobór/wymiana/nadzór)`};
+  }
+
+  // Zastosowanie redukcji + kontrola podłogi bezpieczeństwa (min. 6,00 pkt = ŚREDNIE)
+  let rawFinal = +(scoreAfterT * candidateMult).toFixed(2);
+  let needFloor = false;
+  if(track === "inh" && allCodes.some(c => RESP_ALARM_CODES.includes(c))) needFloor = true;
+  if(track === "skin" && (allCodes.some(c => SKIN_FLOOR_CODES.includes(c)) || (hasSkinNote && allCodes.some(c => CMR_CODES.includes(c))))) needFloor = true;
+  if(track === "eye" && allCodes.some(c => EYE_FLOOR_CODES.includes(c))) needFloor = true;
+
+  let floorHit = false;
+  let finalScore = rawFinal;
+  if(needFloor && scoreAfterT >= 6.0 && rawFinal < 6.0){
+    finalScore = 6.00;
+    floorHit = true;
+  }
+
+  const pctRed = scoreAfterT > 0 ? Math.round((1 - finalScore / scoreAfterT) * 100) : 0;
+  const floorMsg = floorHit ? "; aktywna podłoga bezpieczeństwa min. ŚREDNIE (6,00 pkt) dla H314/H318/H310/H330/CMR" : "";
+  return {
+    mult: candidateMult,
+    finalScore,
+    floorHit,
+    note: `${ppeName} (×${candidateMult.toFixed(2)}, red. ${pctRed}%${floorMsg})`
+  };
 }
 
 function computeFullAssessment(){
@@ -1332,38 +1498,47 @@ function computeFullAssessment(){
     const allCodes = [...new Set(prods.flatMap(p => [...p.hCodes, ...p.euhCodes]))];
     const haz = getHazardBand(allCodes);
 
-    // Normalizacja ilości do g / ml
     const normAmt = (scen.unit === "l" || scen.unit === "kg") ? scen.amt * 1000 : scen.amt;
     const amtScore = normAmt <= 100 ? 1.0 : normAmt <= 1000 ? 1.3 : normAmt <= 10000 ? 1.7 : 2.1;
-    const shiftMin = scen.min * scen.ops;
-    const durScore = shiftMin <= 15 ? 0.8 : shiftMin <= 60 ? 1.1 : shiftMin <= 240 ? 1.5 : 1.9;
+    const shiftMin = +(scen.min * scen.ops).toFixed(1);
+    const durScore = shiftMin <= 5 ? 0.6 : shiftMin <= 15 ? 0.8 : shiftMin <= 60 ? 1.1 : shiftMin <= 240 ? 1.5 : 1.9;
     const freqMult = scen.days <= 1 ? 0.7 : scen.days <= 3 ? 0.85 : scen.days <= 5 ? 1.0 : 1.1;
     const relScore = scen.release === "low" ? 1.0 : scen.release === "medium" ? 1.5 : 2.0;
     const contMult = {open:1.0, partial:0.7, closed_open:0.5, closed:0.2}[scen.containment] || 1.0;
 
-    // 1. TOR INHALACYJNY
+    // --- ETAP 1 & 2: PIERWOTNE ORAZ PO WARUNKACH I ŚRODKACH TECHNICZNYCH (S+T) ---
+
+    // 1. INHALACJA
     const inhActive = scen.routes.vap || scen.routes.aer || scen.routes.dust;
     let worstVol = {score:1.5, desc:"Niska lotność"};
     for(const p of prods){
       const v = getVolatilityScore(p, scen.temp);
       if(v.score > worstVol.score) worstVol = v;
     }
-    if(scen.routes.aer && worstVol.score < 4.0) worstVol = {score:4.0, desc:"Tworzenie aerozolu/mgły w procesie (natrysk)"};
+    if(scen.routes.aer && worstVol.score < 4.0) worstVol = {score:4.0, desc:"Tworzenie aerozolu/mgły w procesie"};
 
     const expFactor = ((amtScore + durScore) / 2) * freqMult;
     const inhInitial = inhActive ? +(haz.score * worstVol.score * relScore * expFactor).toFixed(2) : 0;
 
-    let ventMult = {none:1.0, natural:0.85, general:0.7, lev:0.25, booth:0.15, closed_ext:0.1}[scen.vent] || 1.0;
-    let ventNote = VENT_LABELS[scen.vent];
-    if((scen.vent === "lev" || scen.vent === "booth") && !scen.levOk){
-      ventMult = scen.vent === "booth" ? 0.55 : 0.75; // brak potwierdzenia = ograniczona redukcja!
-      ventNote += " (BRAK potwierdzenia skuteczności — ograniczona redukcja modelowa)";
+    let ventMult = {none:1.0, natural:0.85, outdoor:0.25, general:0.7, lev:0.25, booth:0.15, closed_ext:0.1}[scen.vent] ?? 1.0;
+    let ventNote = VENT_LABELS[scen.vent] || scen.vent;
+    if(scen.vent === "outdoor"){
+      if(scen.routes.aer || scen.routes.dust || scen.release === "high"){
+        ventMult = 0.40;
+        ventNote = "Praca na zewnątrz (otwarta przestrzeń, aerozol/pył — częściowe rozcieńczenie w strefie oddychania)";
+      } else {
+        ventMult = 0.25;
+        ventNote = "Praca na zewnątrz (otwarta przestrzeń — szybkie rozcieńczenie par)";
+      }
+    } else if((scen.vent === "lev" || scen.vent === "booth") && !scen.levOk){
+      ventMult = scen.vent === "booth" ? 0.55 : 0.75;
+      ventNote += " (BRAK pomiarowego potwierdzenia skuteczności — ograniczona redukcja)";
       addAction("WYSOKI", "Techniczne", `Potwierdzić pomiarowo skuteczność wentylacji (${VENT_LABELS[scen.vent]}) w czynności „${scen.name}”.`, "Protokół pomiaru prędkości przepływu / wydajności odciągu");
     }
-    const inhCombMult = +(contMult * ventMult).toFixed(3);
-    const inhResidual = inhActive ? +(inhInitial * inhCombMult).toFixed(2) : 0;
+    const inhTechMult = +(contMult * ventMult).toFixed(3);
+    const inhAfterT = inhActive ? +(inhInitial * inhTechMult).toFixed(2) : 0;
 
-    // 2. TOR SKÓRNY
+    // 2. SKÓRA
     const hasSkinNote = prods.some(p => (p.ingredients||[]).some(i => i.skinNote));
     const skinActive = scen.routes.skin && scen.skinArea !== "none";
     let skinHaz = 1.5;
@@ -1377,26 +1552,25 @@ function computeFullAssessment(){
     if(skinActive && allCodes.some(c=>["H310","H314"].includes(c))){
       skinInitial = Math.max(skinInitial, (scen.skinArea === "small" && scen.skinTime === "immediate") ? 15.0 : 26.0);
     }
-    // Redukcja skórna TYLKO przez zamknięcie procesu; ŚOI = 0% redukcji modelowej
-    const skinResidual = skinActive ? +(skinInitial * contMult).toFixed(2) : 0;
+    const skinAfterT = skinActive ? +(skinInitial * contMult).toFixed(2) : 0;
 
-    // 3. TOR OCZY (osobny tor!)
+    // 3. OCZY
     const eyeActive = scen.routes.eye;
     let eyeHaz = 1.0;
-    if(allCodes.some(c=>["H314","H318","EUH070"].includes(c))) eyeHaz = 5;
+    if(allCodes.some(c=>EYE_FLOOR_CODES.includes(c))) eyeHaz = 5;
     else if(allCodes.includes("H319")) eyeHaz = 3;
     else if(allCodes.includes("H315")) eyeHaz = 2;
     const splashScore = scen.release === "high" || scen.routes.aer ? 3.0 : scen.release === "medium" ? 2.0 : 1.2;
     let eyeInitial = eyeActive ? +(eyeHaz * splashScore * 1.2).toFixed(2) : 0;
-    if(eyeActive && allCodes.some(c=>["H314","H318"].includes(c))){
+    if(eyeActive && allCodes.some(c=>EYE_FLOOR_CODES.includes(c))){
       eyeInitial = Math.max(eyeInitial, scen.release === "high" ? 26.0 : 16.0);
       if(!scen.orgActual.some(o => o.toLowerCase().includes("myjka"))){
-        addAction("KRYTYCZNY", "Techniczne / Ratunkowe", `Zapewnić myjkę do oczu / prysznic bezpieczeństwa bezpośrednio przy stanowisku dla czynności „${scen.name}” (występują kody H314/H318).`, "Odbiór techniczny i przegląd sprawności myjki do oczu");
+        addAction("KRYTYCZNY", "Techniczne / Ratunkowe", `Zapewnić myjkę do oczu / prysznic bezpieczeństwa przy stanowisku dla czynności „${scen.name}” (kody H314/H318).`, "Odbiór techniczny i okresowa kontrola sprawności myjki");
       }
     }
-    const eyeResidual = eyeActive ? +(eyeInitial * contMult).toFixed(2) : 0;
+    const eyeAfterT = eyeActive ? +(eyeInitial * contMult).toFixed(2) : 0;
 
-    // 4. TOR POŻAR / WYBUCH (ATEX)
+    // 4. POŻAR / ATEX
     const minFlash = prods.map(p=>p.flashPointC).filter(v=>v!==null).reduce((a,b)=>Math.min(a,b), Infinity);
     const hasFlamCode = allCodes.some(c => /^H22[0-8]|^H24[0-2]|^H25[0-2]|EUH018|H26[01]|H27[0-2]/.test(c));
     const nearFlash = minFlash !== Infinity && scen.temp >= (minFlash - 15);
@@ -1409,27 +1583,50 @@ function computeFullAssessment(){
 
     const fireAmt = normAmt <= 100 ? 1.0 : normAmt <= 1000 ? 1.4 : normAmt <= 10000 ? 1.9 : 2.4;
     const fireIgnFactor = scen.ign === "present" ? 2.4 : scen.ign === "possible" ? 1.9 : 1.3;
-    const fireInitial = fireActive ? +(fireHaz * fireAmt * fireIgnFactor).toFixed(2) : 0;
-
-    // Redukcja pożaru WYŁĄCZNIE przy potwierdzonej kontroli źródeł zapłonu!
+    let fireInitial = fireActive ? +(fireHaz * fireAmt * fireIgnFactor).toFixed(2) : 0;
+    if(fireActive && scen.vent === "outdoor" && normAmt <= 100){
+      // Mała puszka aerozolu na dworze — rozcieńczenie par obniża ryzyko wybuchu przestrzeni zamkniętej, ale pozostaje ryzyko płomienia przy zapłonie
+      fireInitial = +(fireInitial * 0.65).toFixed(2);
+    }
     const fireRedMult = (scen.ign === "controlled") ? +(contMult * Math.min(1, ventMult + 0.15)).toFixed(2) : 1.0;
-    const fireResidual = fireActive ? +(fireInitial * fireRedMult).toFixed(2) : 0;
+    const fireAfterT = fireActive ? +(fireInitial * fireRedMult).toFixed(2) : 0;
 
     if(fireActive && scen.ign !== "controlled"){
-      addAction("KRYTYCZNY", "Techniczne (ATEX)", `Wyeliminować/skontrolować źródła zapłonu, zapewnić uziemienie i przeprowadzić ocenę zagrożenia wybuchem (DZPW) dla czynności „${scen.name}”.`, "Ocena zagrożenia wybuchem / DZPW, protokół uziemienia");
+      const isTinyOutdoor = scen.vent === "outdoor" && normAmt <= 100;
+      addAction(isTinyOutdoor ? "ŚREDNI" : "KRYTYCZNY", "Techniczne (ATEX)", isTinyOutdoor
+        ? `Zachować zakaz otwartego ognia, iskrzenia i gorących powierzchni podczas użycia produktu palnego w czynności „${scen.name}”.`
+        : `Wyeliminować/skontrolować źródła zapłonu, zapewnić uziemienie i przeprowadzić ocenę zagrożenia wybuchem (DZPW) dla czynności „${scen.name}”.`,
+        isTinyOutdoor ? "Instruktaż stanowiskowy / nadzór mistrza" : "Ocena zagrożenia wybuchem / DZPW, protokół uziemienia");
     }
 
-    // Analiza luk ŚOI
-    const ppeGap = analyzePpeGaps(prods, scen);
-    for(const g of ppeGap.gaps) addAction("WYSOKI", "ŚOI", `[${scen.name}] ${g}`, "Karta wydania właściwych ŚOI wg Sekcji 8 KCh");
+    // --- INTELIGENTNA ANALIZA LUK ŚOI (STEROWANA WYNIKIEM PO ŚRODKACH T) ---
+    const ppeSmart = analyzePpeSmart(prods, scen, {inhActive, inhScore:inhAfterT, skinActive, skinScore:skinAfterT, eyeActive, eyeScore:eyeAfterT}, shiftMin);
+    for(const g of ppeSmart.all) addAction("WYSOKI", "ŚOI", `[${scen.name}] ${g}`, "Karta wydania właściwych ŚOI wg Sekcji 8 KCh");
 
-    // Narracja z AI (lub deterministyczny fallback offline)
+    // --- ETAP 3: WARUNKOWA REDUKCJA MODELOWA PRZEZ FAKTYCZNIE STOSOWANE ŚOI ---
+    const inhPpe = computePpeReduction("inh", inhAfterT, inhActive, scen, allCodes, ppeSmart.inh, hasSkinNote);
+    const skinPpe = computePpeReduction("skin", skinAfterT, skinActive, scen, allCodes, ppeSmart.skin, hasSkinNote);
+    const eyePpe = computePpeReduction("eye", eyeAfterT, eyeActive, scen, allCodes, ppeSmart.eye, hasSkinNote);
+
+    const reg = scen.ppeRegime || {kch:false, change:false, superv:false};
+    const regOk = !!(reg.kch && reg.change && reg.superv);
+    if(scen.ppeActual.length > 0 && !regOk && (inhAfterT >= 6 || skinAfterT >= 6 || eyeAfterT >= 6)){
+      addAction("ŚREDNI", "ŚOI / Organizacyjne", `Potwierdzić i udokumentować reżim stosowania ŚOI w czynności „${scen.name}” (zgodność materiału/filtra z KCh, czas przebicia/wymiany, nadzór), aby formalnie zaliczyć ich redukcję.`, "Tabela doboru ŚOI + harmonogram wymiany");
+    }
+
+    // Narracja z AI (lub deterministyczny fallback)
     const aiSc = state.aiNarrative?.scenarioAnalysis?.find(x => x.scenarioId === scen.id) || null;
+    const autoGapBlocks = [];
+    if(ppeSmart.all.length) autoGapBlocks.push("Wykryte luki: " + ppeSmart.all.join(" "));
+    if(ppeSmart.waivers.length) autoGapBlocks.push("Uzasadnione odstępstwa od nadmiarowych zapisów KCh: " + ppeSmart.waivers.join(" "));
+    if(scen.ppeJust) autoGapBlocks.push("Uwaga oceniającego: " + scen.ppeJust);
+    if(!autoGapBlocks.length) autoGapBlocks.push("Faktycznie stosowane ŚOI są proporcjonalne i zgodne z ocenionym poziomem narażenia.");
+
     const stopFallback = {
       substitution: haz.score >= 4 ? "Przeanalizować możliwość zastąpienia produktu substancją o niższej klasie zagrożenia (obowiązkowe dla CMR/uczulaczy)." : "Rozważyć preparaty wodne lub niskoemisyjne przy kolejnych zakupach.",
-      technical: `Utrzymać/wzmocnić: ${VENT_LABELS[scen.vent]}; ${prods.map(p=>p.techRequired).filter(Boolean).join(" ") || "zapewnić szczelne pojemniki i wentylację zgodną z KCh."}`,
+      technical: `Utrzymać warunki: ${VENT_LABELS[scen.vent]}; ${prods.map(p=>p.techRequired).filter(Boolean).join(" ") || "zapewnić szczelne pojemniki i kontrolę emisji."}`,
       organizational: prods.map(p=>p.orgRequired).filter(Boolean).join(" ") || "Zapewnić dostępność KCh, instrukcję stanowiskową, zakaz jedzenia/picia i higienę rąk.",
-      ppe: ppeGap.reqSummary.join(" | ")
+      ppe: scen.ppeActual.length ? `Stosować faktycznie dobrane ŚOI: ${[...scen.ppeActual, scen.ppeCustom].filter(Boolean).join(", ")}.` : ppeSmart.reqSummary.join(" | ")
     };
 
     const scenRes = {
@@ -1437,24 +1634,46 @@ function computeFullAssessment(){
       products: prods,
       allCodes,
       haz,
-      params: {normAmt, amtScore, shiftMin, durScore, freqMult, relScore, contMult, ventMult, ventNote, worstVol, hasSkinNote, minFlash},
+      params: {normAmt, amtScore, shiftMin, durScore, freqMult, relScore, contMult, ventMult, ventNote, worstVol, hasSkinNote, minFlash, regOk},
       tracks: {
-        inh: {active:inhActive, initial:inhInitial, residual:inhResidual, mult:inhCombMult, initLvl:getRiskLevel(inhInitial, inhActive), resLvl:getRiskLevel(inhResidual, inhActive), formula: inhActive ? `${inhInitial.toFixed(2)} × ${inhCombMult.toFixed(2)} = ${inhResidual.toFixed(2)} (red. ${Math.round((1-inhCombMult)*100)}%)` : "Nie dotyczy"},
-        skin: {active:skinActive, initial:skinInitial, residual:skinResidual, mult:contMult, initLvl:getRiskLevel(skinInitial, skinActive), resLvl:getRiskLevel(skinResidual, skinActive), formula: skinActive ? `${skinInitial.toFixed(2)} × ${contMult.toFixed(2)} = ${skinResidual.toFixed(2)} (ŚOI: 0% red. modelowej)` : "Nie dotyczy"},
-        eye: {active:eyeActive, initial:eyeInitial, residual:eyeResidual, mult:contMult, initLvl:getRiskLevel(eyeInitial, eyeActive), resLvl:getRiskLevel(eyeResidual, eyeActive), formula: eyeActive ? `${eyeInitial.toFixed(2)} × ${contMult.toFixed(2)} = ${eyeResidual.toFixed(2)} (ŚOI: 0% red. modelowej)` : "Nie dotyczy"},
-        fire: {active:fireActive, initial:fireInitial, residual:fireResidual, mult:fireRedMult, initLvl:getRiskLevel(fireInitial, fireActive), resLvl:getRiskLevel(fireResidual, fireActive), formula: fireActive ? `${fireInitial.toFixed(2)} × ${fireRedMult.toFixed(2)} = ${fireResidual.toFixed(2)}${scen.ign!=='controlled'?' (blokada redukcji: brak kontroli zapłonu)':''}` : "Brak zagrożenia palnością"}
+        inh: {
+          active:inhActive, initial:inhInitial, afterT:inhAfterT, final:inhPpe.finalScore,
+          initLvl:getRiskLevel(inhInitial, inhActive), tLvl:getRiskLevel(inhAfterT, inhActive), resLvl:getRiskLevel(inhPpe.finalScore, inhActive),
+          techFormula: inhActive ? `${inhInitial.toFixed(2)} × ${inhTechMult.toFixed(2)} = ${inhAfterT.toFixed(2)}` : "Nie dotyczy",
+          ppeNote: inhPpe.note, ppeMult: inhPpe.mult, floorHit: inhPpe.floorHit
+        },
+        skin: {
+          active:skinActive, initial:skinInitial, afterT:skinAfterT, final:skinPpe.finalScore,
+          initLvl:getRiskLevel(skinInitial, skinActive), tLvl:getRiskLevel(skinAfterT, skinActive), resLvl:getRiskLevel(skinPpe.finalScore, skinActive),
+          techFormula: skinActive ? `${skinInitial.toFixed(2)} × ${contMult.toFixed(2)} = ${skinAfterT.toFixed(2)}` : "Nie dotyczy",
+          ppeNote: skinPpe.note, ppeMult: skinPpe.mult, floorHit: skinPpe.floorHit
+        },
+        eye: {
+          active:eyeActive, initial:eyeInitial, afterT:eyeAfterT, final:eyePpe.finalScore,
+          initLvl:getRiskLevel(eyeInitial, eyeActive), tLvl:getRiskLevel(eyeAfterT, eyeActive), resLvl:getRiskLevel(eyePpe.finalScore, eyeActive),
+          techFormula: eyeActive ? `${eyeInitial.toFixed(2)} × ${contMult.toFixed(2)} = ${eyeAfterT.toFixed(2)}` : "Nie dotyczy",
+          ppeNote: eyePpe.note, ppeMult: eyePpe.mult, floorHit: eyePpe.floorHit
+        },
+        fire: {
+          active:fireActive, initial:fireInitial, afterT:fireAfterT, final:fireAfterT,
+          initLvl:getRiskLevel(fireInitial, fireActive), tLvl:getRiskLevel(fireAfterT, fireActive), resLvl:getRiskLevel(fireAfterT, fireActive),
+          techFormula: fireActive ? `${fireInitial.toFixed(2)} × ${fireRedMult.toFixed(2)} = ${fireAfterT.toFixed(2)}` : "Brak zagrożenia palnością",
+          ppeNote: fireActive ? (scen.ign==="controlled" ? "Źródła zapłonu kontrolowane (odzież ESD bez osobnego mnożnika)" : "Blokada redukcji: brak pełnej kontroli źródeł zapłonu") : "Nie dotyczy",
+          ppeMult: 1.0, floorHit: false
+        }
       },
-      ppeGap,
+      ppeSmart,
       narrative: {
-        exposureNotes: aiSc?.exposureNotes || `Czynność „${scen.name}” (${scen.method}) prowadzona przez ${shiftMin} min/zmianę (${scen.days} dni/tydz.) w układzie: ${CONT_LABELS[scen.containment]}, wentylacja: ${VENT_LABELS[scen.vent]}.`,
-        ppeGapComment: aiSc?.ppeGapComment || (ppeGap.gaps.length ? ppeGap.gaps.join(" ") : "Nie wykryto krytycznych rozbieżności automatycznych — potwierdzić czas przebicia rękawic i termin wymiany filtrów z Sekcją 8 KCh."),
+        exposureNotes: aiSc?.exposureNotes || `Czynność „${scen.name}” (${scen.method}) prowadzona przez ${shiftMin} min/zmianę (${scen.days} dni/tydz.), ilość ${scen.amt} ${scen.unit}, układ: ${CONT_LABELS[scen.containment]}, miejsce/wentylacja: ${VENT_LABELS[scen.vent]}.`,
+        ppeGapComment: [aiSc?.ppeGapComment, ...autoGapBlocks].filter(Boolean).join("\n"),
         stop: aiSc?.stop || stopFallback,
         emergencyProcedure: aiSc?.emergencyProcedure || prods.map(p=>`${p.name} — Pierwsza pomoc: ${p.firstAid||"wg Sekcji 4 KCh"}. Rozlanie/pożar: ${p.spillFire||"wg Sekcji 5-6 KCh"}. Odpady: ${p.disposal||"wg Sekcji 13 KCh"}.`).join(" ")
       }
     };
 
-    if(scenRes.tracks.inh.resLvl.code === "high" || scenRes.tracks.inh.resLvl.code === "sig"){
-      addAction(scenRes.tracks.inh.resLvl.code==="high"?"KRYTYCZNY":"WYSOKI", "Techniczne / Pomiary", `Obniżyć narażenie inhalacyjne w czynności „${scen.name}” (odciąg miejscowy/zamknięcie) i wykonać pomiary NDS/NDSCh.`, "Sprawozdanie z badań akredytowanego laboratorium");
+    // Jeśli po środkach T inhalacja nadal ISTOTNA/WYSOKA — nadal wymagaj działań technicznych (nie chowaj za maską!)
+    if(scenRes.tracks.inh.tLvl.code === "high" || scenRes.tracks.inh.tLvl.code === "sig"){
+      addAction(scenRes.tracks.inh.tLvl.code==="high"?"KRYTYCZNY":"WYSOKI", "Techniczne / Pomiary", `Obniżyć narażenie inhalacyjne środkami technicznymi (odciąg/zamknięcie) w czynności „${scen.name}” (poziom po S+T: ${scenRes.tracks.inh.tLvl.label}) i wykonać pomiary NDS/NDSCh.`, "Sprawozdanie z badań akredytowanego laboratorium");
     }
     return scenRes;
   });
@@ -1462,8 +1681,8 @@ function computeFullAssessment(){
   const usedProds = [...usedProdsMap.values()];
   const globalCodes = [...new Set(usedProds.flatMap(p => [...p.hCodes, ...p.euhCodes]))];
 
-  // GLOBALNE ALERTY PRAWNE (STOP-TRIGGERS PL/UE 2024+)
-  const cmrCodes = globalCodes.filter(c => ["H340","H350","H350i","H360","H360F","H360D","H360FD","H360Fd","H360Df"].includes(c));
+  // GLOBALNE ALERTY PRAWNE
+  const cmrCodes = globalCodes.filter(c => CMR_CODES.includes(c));
   if(cmrCodes.length){
     alerts.push({level:"err", tag:"CMR / REPRO 2024", text:`Wykryto czynniki rakotwórcze, mutagenne lub reprotoksyczne kat. 1A/1B (${cmrCodes.join(", ")}). Model przesiewowy NIE WYSTARCZA! Obowiązuje rozporządzenie MZ z 26.07.2024 r.: analiza substytucji, rejestr prac i pracowników, informacja do PIS/PIP, częstsze pomiary stężeń i profilaktyczne badania lekarskie.`});
     addAction("KRYTYCZNY", "Substytucja / Prawne", `Wdrożyć pełny reżim CMR/Repro (rozp. MZ z 26.07.2024 r.) dla kodów ${cmrCodes.join(", ")}: udokumentować analizę substytucji, założyć rejestr prac i pracowników oraz zgłosić do PIS/PIP.`, "Rejestr CMR/Repro + analiza substytucji + sprawozdanie PIS");
@@ -1490,9 +1709,12 @@ function computeFullAssessment(){
 
   const ndsIngs = usedProds.flatMap(p => (p.ingredients||[]).filter(i => i.nds && !/brak|nie ustal/i.test(i.nds)).map(i => `${i.name} (${i.cas||"CAS?"}: NDS ${i.nds})`));
   const hasMeasurements = state.scenarios.some(s => s.orgActual.some(o => o.includes("pomiary NDS")));
+  const anyNonLowInh = scenarioResults.some(sr => sr.tracks.inh.afterT >= 6.0);
   if(ndsIngs.length && !hasMeasurements){
-    alerts.push({level:"warn", tag:"POMIARY NDS", text:`W KCh zidentyfikowano składniki z określonymi wartościami NDS (${ndsIngs.slice(0,4).join("; ")}${ndsIngs.length>4?"...":""}), a nie potwierdzono aktualnych pomiarów środowiska pracy (rozp. MZ z 2.02.2011 r.).`});
-    addAction("WYSOKI", "Organizacyjne / Pomiary", "Zlecić akredytowane badania i pomiary stężeń czynników szkodliwych (NDS/NDSCh) dla składników z Sekcji 8.1 KCh.", "Sprawozdanie z pomiarów środowiska pracy + wpis do rejestru");
+    alerts.push({level: anyNonLowInh ? "warn" : "info", tag:"POMIARY NDS", text:`W KCh zidentyfikowano składniki z określonymi wartościami NDS (${ndsIngs.slice(0,4).join("; ")}${ndsIngs.length>4?"...":""}). ${anyNonLowInh ? "Nie potwierdzono aktualnych pomiarów środowiska pracy (rozp. MZ z 2.02.2011 r.)." : "Ze względu na incydentalny charakter / otwartą przestrzeń rozważ dokumentacyjne wykazanie znikomego narażenia lub pomiary wstępne wg rozp. MZ z 2.02.2011 r."}`});
+    if(anyNonLowInh){
+      addAction("WYSOKI", "Organizacyjne / Pomiary", "Zlecić akredytowane badania i pomiary stężeń czynników szkodliwych (NDS/NDSCh) dla składników z Sekcji 8.1 KCh.", "Sprawozdanie z pomiarów środowiska pracy + wpis do rejestru");
+    }
   }
 
   for(const p of usedProds){
@@ -1510,7 +1732,6 @@ function computeFullAssessment(){
     alerts.push({level:"info", tag:"EFEKT ADDYTYWNY", text:`Na stanowisku stosuje się ${usedProds.length} różne produkty chemiczne. W pomiarach NDS należy ocenić łączne działanie (sumę ilorazów stężeń do NDS) oraz zweryfikować niezgodności magazynowe (Sekcja 10 KCh).`});
   }
 
-  // Dodaj rekomendacje z AI
   if(state.aiNarrative?.extraActions){
     for(const a of state.aiNarrative.extraActions){
       addAction(a.priority||"ŚREDNI", a.stopLevel||"Organizacyjne", a.action, a.verification||"Potwierdzenie kierownika");
@@ -1519,20 +1740,21 @@ function computeFullAssessment(){
   const prioRank = {KRYTYCZNY:1, WYSOKI:2, "ŚREDNI":3, NISKI:4, UTRZYMANIE:5};
   masterActions.sort((a,b) => (prioRank[a.priority]||9) - (prioRank[b.priority]||9));
 
-  // Wyznaczenie najwyższego ryzyka rezydualnego na stanowisku
   const rankMap = {na:0, low:1, med:2, sig:3, high:4};
-  let maxRes = {code:"low", label:"NISKIE", badge:"b-low"};
+  let maxRes = {code:"low", label:"NISKIE", badge:"b-low", fill:"DFF5E9"};
+  let maxTech = {code:"low", label:"NISKIE", badge:"b-low", fill:"DFF5E9"};
   for(const sr of scenarioResults){
     for(const k of ["inh","skin","eye","fire"]){
-      const lvl = sr.tracks[k].resLvl;
-      if(rankMap[lvl.code] > rankMap[maxRes.code]) maxRes = lvl;
+      if(rankMap[sr.tracks[k].resLvl.code] > rankMap[maxRes.code]) maxRes = sr.tracks[k].resLvl;
+      if(rankMap[sr.tracks[k].tLvl.code] > rankMap[maxTech.code]) maxTech = sr.tracks[k].tLvl;
     }
   }
 
+  const actualPpeUnion = [...new Set(state.scenarios.flatMap(s => [...s.ppeActual, s.ppeCustom].filter(Boolean)))];
   const defaultWorkerCard = {
     mainHazards: globalCodes.slice(0,5).map(c => `${c}: ${CLP_DICT[c]||"Zagrożenie wg KCh"}`),
-    mandatoryPpe: [...new Set(usedProds.flatMap(p => [p.ppeRequired.glovesMaterial?`Rękawice: ${p.ppeRequired.glovesMaterial}`:"", p.ppeRequired.eyes?`Oczy: ${p.ppeRequired.eyes}`:"", p.ppeRequired.filterType?`Ochrona oddechowa: filtr ${p.ppeRequired.filterType}`:""]).filter(Boolean))],
-    doList: ["Włącz wentylację/odciąg przed otwarciem pojemnika.","Zamykaj szczelnie opakowania natychmiast po użyciu.","Myj ręce przed przerwą, posiłkiem i po zakończeniu pracy.","Sprawdź stan rękawic przed użyciem i wymieniaj je regularnie."],
+    mandatoryPpe: actualPpeUnion.length ? actualPpeUnion : [...new Set(usedProds.flatMap(p => [p.ppeRequired.glovesMaterial?`Rękawice: ${p.ppeRequired.glovesMaterial}`:"", p.ppeRequired.eyes?`Oczy: ${p.ppeRequired.eyes}`:""]).filter(Boolean))],
+    doList: ["Włącz wentylację/odciąg (lub pracuj z wiatrem na zewnątrz) przed otwarciem pojemnika.","Zamykaj szczelnie opakowania natychmiast po użyciu.","Myj ręce przed przerwą, posiłkiem i po zakończeniu pracy.","Sprawdź stan rękawic/okularów przed użyciem i wymieniaj je zgodnie z harmonogramem."],
     dontList: ["Nie jedz, nie pij i nie pal na stanowisku pracy.","Nie przelewaj chemikaliów do nieoznakowanych butelek.","Nie wykonuj prac iskrzących w pobliżu produktów palnych.","Nie używaj rozpuszczalników do mycia rąk."],
     firstAid: usedProds.map(p=>`${p.name}: ${p.firstAid||"Oczy płukać wodą min. 15 min; skórę umyć wodą z mydłem; przy wdychaniu wyjść na świeże powietrze."}`).join(" | "),
     spillAction: usedProds.map(p=>`${p.name}: ${p.spillFire||"Usunąć źródła zapłonu, przewietrzyć, zebrać sorbentem i przekazać jako odpad niebezpieczny."}`).join(" | ")
@@ -1547,8 +1769,9 @@ function computeFullAssessment(){
     alerts,
     masterActions,
     maxRes,
-    executiveSummary: state.aiNarrative?.executiveSummary || `Przeprowadzono scenariuszową ocenę ryzyka chemicznego dla stanowiska „${state.job.name}” (${scenarioResults.length} czynności, ${usedProds.length} produktów). Najwyższy wyznaczony poziom ryzyka rezydualnego: ${maxRes.label}. Zidentyfikowano ${alerts.filter(a=>a.level==='err').length} alertów krytycznych oraz ${masterActions.length} działań w planie STOP.`,
-    incompatibilityWarning: state.aiNarrative?.incompatibilityWarning || (usedProds.map(p=>p.incompatibilities?`${p.name}: ${p.incompatibilities}`:"").filter(Boolean).join(" | ") || "Zweryfikować wzajemne niezgodności magazynowe w Sekcji 10 KCh (szczególnie kwasy, zasady, utleniacze)."),
+    maxTech,
+    executiveSummary: state.aiNarrative?.executiveSummary || `Przeprowadzono 3-etapową, scenariuszową ocenę ryzyka chemicznego dla stanowiska „${state.job.name}” (${scenarioResults.length} czynności, ${usedProds.length} produktów). Najwyższy poziom ryzyka po środkach technicznych: ${maxTech.label}; po uwzględnieniu potwierdzonych ŚOI: ${maxRes.label}. Zidentyfikowano ${alerts.filter(a=>a.level==='err').length} alertów krytycznych oraz ${masterActions.length} działań w planie STOP.`,
+    incompatibilityWarning: state.aiNarrative?.incompatibilityWarning || (usedProds.map(p=>p.incompatibilities?`${p.name}: ${p.incompatibilities}`:"").filter(Boolean).join(" | ") || "Zweryfikować wzajemne niezgodności magazynowe w Sekcji 10 KCh."),
     workerCard: state.aiNarrative?.workerCard || defaultWorkerCard,
     hasCmr: cmrCodes.length > 0,
     hasAtex: scenarioResults.some(sr => sr.tracks.fire.active)
@@ -1556,7 +1779,7 @@ function computeFullAssessment(){
 }
 
 /* ============================================================================
-   6. RENDEROWANIE KROKU 3 (AUDIT GATE + PODGLĄD) I KROKU 4 (BIBLIOTEKA)
+   6. RENDEROWANIE KROKU 3 (AUDIT GATE + PODGLĄD 3-ETAPOWY) I KROKU 4
 ============================================================================ */
 function renderAssessmentUI(){
   const A = state.lastAssessment;
@@ -1573,7 +1796,7 @@ function renderAssessmentUI(){
 
   const critAlerts = A.alerts.filter(a=>a.level==="err").length;
   $("resKpis").innerHTML = `
-    <div class="kpi-card ${A.maxRes.code==='high'||A.maxRes.code==='sig'?'alert':''}"><div class="kpi-val"><span class="badge ${A.maxRes.badge}" style="font-size:17px;padding:6px 13px">${A.maxRes.label}</span></div><div class="kpi-lbl">Maks. ryzyko rezydualne</div></div>
+    <div class="kpi-card ${A.maxRes.code==='high'||A.maxRes.code==='sig'?'alert':''}"><div class="kpi-val"><span class="badge ${A.maxRes.badge}" style="font-size:16px;padding:5px 12px">${A.maxRes.label}</span></div><div class="kpi-lbl">Maks. ryzyko końcowe (z ŚOI)<br><span class="muted">Po środkach T: ${A.maxTech.label}</span></div></div>
     <div class="kpi-card ${critAlerts?'alert':''}"><div class="kpi-val">${critAlerts}</div><div class="kpi-lbl">Alerty krytyczne (CMR/ATEX/KCh)</div></div>
     <div class="kpi-card"><div class="kpi-val">${A.scenarioResults.length} / ${A.usedProds.length}</div><div class="kpi-lbl">Scenariusze / Produkty KCh</div></div>
     <div class="kpi-card"><div class="kpi-val">${A.masterActions.length}</div><div class="kpi-lbl">Działania w Planie STOP</div></div>
@@ -1599,12 +1822,17 @@ function renderAssessmentUI(){
 
   $("resSummaryBody").innerHTML = A.scenarioResults.map(sr => {
     const t = sr.tracks;
-    const cell = tr => tr.active ? `<span class="badge ${tr.initLvl.badge}">${tr.initLvl.label}</span> → <span class="badge ${tr.resLvl.badge}">${tr.resLvl.label}</span>` : `<span class="badge b-na">Nie dotyczy</span>`;
+    const cell3 = tr => tr.active
+      ? `<div class="stage-chain"><span class="badge ${tr.initLvl.badge}">${tr.initLvl.label}</span>→<span class="badge ${tr.tLvl.badge}">${tr.tLvl.label}</span>→<span class="badge ${tr.resLvl.badge}">${tr.resLvl.label}</span></div>`
+      : `<span class="badge b-na">Nie dotyczy</span>`;
+    const cell2 = tr => tr.active
+      ? `<div class="stage-chain"><span class="badge ${tr.initLvl.badge}">${tr.initLvl.label}</span>→<span class="badge ${tr.resLvl.badge}">${tr.resLvl.label}</span></div>`
+      : `<span class="badge b-na">Nie dotyczy</span>`;
     return `<tr>
       <td><b>${esc(sr.scenario.name)}</b></td>
       <td>${sr.products.map(p=>esc(p.name)).join(", ")}</td>
       <td>${sr.params.shiftMin} min (${sr.scenario.days} d/t)</td>
-      <td>${cell(t.inh)}</td><td>${cell(t.skin)}</td><td>${cell(t.eye)}</td><td>${cell(t.fire)}</td>
+      <td>${cell3(t.inh)}</td><td>${cell3(t.skin)}</td><td>${cell3(t.eye)}</td><td>${cell2(t.fire)}</td>
     </tr>`;
   }).join("");
 
@@ -1612,33 +1840,41 @@ function renderAssessmentUI(){
     const t = sr.tracks;
     const rows = [
       ["Inhalacja", t.inh, `${CONT_LABELS[sr.scenario.containment]}; ${sr.params.ventNote}`],
-      ["Skóra", t.skin, `Kontakt: ${SKIN_AREA_LABELS[sr.scenario.skinArea]} (${SKIN_TIME_LABELS[sr.scenario.skinTime]}). ŚOI nie obniżają punktacji bez potwierdzenia czasu przebicia.`],
-      ["Oczy", t.eye, `Potencjał rozprysku: ${REL_LABELS[sr.scenario.release]}. ŚOI (gogle) weryfikowane oddzielnie w analizie luk.`],
-      ["Pożar / Wybuch (ATEX)", t.fire, `${IGN_LABELS[sr.scenario.ign]}${sr.params.minFlash!==Infinity?`; min. T.zapłonu ${sr.params.minFlash}°C`:""}`]
+      ["Skóra", t.skin, `${SKIN_AREA_LABELS[sr.scenario.skinArea]} (${SKIN_TIME_LABELS[sr.scenario.skinTime]})`],
+      ["Oczy", t.eye, `Potencjał rozprysku: ${REL_LABELS[sr.scenario.release]}`],
+      ["Pożar / ATEX", t.fire, `${IGN_LABELS[sr.scenario.ign]}${sr.params.minFlash!==Infinity?`; min. T.zapłonu ${sr.params.minFlash}°C`:""}`]
     ];
     return `<div class="card">
-      <div class="section-kicker">Scenariusz ${idx+1} · Pasmo zagrożenia ${sr.haz.label}</div>
+      <div class="section-kicker">Scenariusz ${idx+1} · Pasmo zagrożenia ${sr.haz.label} · Reżim ŚOI: ${sr.params.regOk ? "POTWIERDZONY" : "NIEPOTWIERDZONY"}</div>
       <h2>${esc(sr.scenario.name)}</h2>
       <p class="muted">${esc(sr.narrative.exposureNotes)}</p>
       <div class="table-wrap"><table>
-        <thead><tr><th>Tor narażenia</th><th>Ryzyko pierwotne</th><th>Zastosowane środki / Uwagi</th><th>Wzór przesiewowy</th><th>Ryzyko rezydualne</th></tr></thead>
-        <tbody>${rows.map(([lbl,tr,note])=>`<tr class="${tr.resLvl.row}">
-          <td><b>${lbl}</b></td>
-          <td><span class="badge ${tr.initLvl.badge}">${tr.initLvl.label}</span> ${tr.active?`(${tr.initial})`:""}</td>
-          <td>${esc(note)}</td>
-          <td><code>${esc(tr.formula)}</code></td>
-          <td><span class="badge ${tr.resLvl.badge}">${tr.resLvl.label}</span> ${tr.active?`(${tr.residual})`:""}</td>
+        <thead>
+          <tr>
+            <th>Tor narażenia</th>
+            <th>1. Ryzyko pierwotne</th>
+            <th>2. Po warunkach i środkach T</th>
+            <th>3. Warunkowa redukcja ŚOI</th>
+            <th>4. Ryzyko końcowe</th>
+          </tr>
+        </thead>
+        <tbody>${rows.map(([lbl,tr,cond])=>`<tr class="${tr.resLvl.row}">
+          <td><b>${lbl}</b><br><span class="muted">${esc(cond)}</span></td>
+          <td><span class="badge ${tr.initLvl.badge}">${tr.initLvl.label}</span>${tr.active?`<br><small>${tr.initial.toFixed(2)} pkt</small>`:""}</td>
+          <td><span class="badge ${tr.tLvl.badge}">${tr.tLvl.label}</span>${tr.active?`<br><small><code>${esc(tr.techFormula)}</code></small>`:""}</td>
+          <td><small>${esc(tr.ppeNote)}</small></td>
+          <td><span class="badge ${tr.resLvl.badge}">${tr.resLvl.label}</span>${tr.active?`<br><small><b>${tr.final.toFixed(2)} pkt</b></small>`:""}</td>
         </tr>`).join("")}</tbody>
       </table></div>
       <div class="grid" style="margin-top:12px">
-        <div class="notice ${sr.ppeGap.gaps.length?'warn':'ok'}" style="margin:0"><b>Analiza luk ŚOI (KCh vs Stanowisko):</b><br>${esc(sr.narrative.ppeGapComment)}</div>
+        <div class="notice ${sr.ppeSmart.all.length?'warn':'ok'}" style="margin:0;white-space:pre-line"><b>Analiza ŚOI i odstępstw od Sekcji 8 KCh:</b>\n${esc(sr.narrative.ppeGapComment)}</div>
         <div class="notice info" style="margin:0"><b>Postępowanie awaryjne:</b><br>${esc(sr.narrative.emergencyProcedure)}</div>
       </div>
       <div class="grid-4" style="margin-top:10px">
         <div class="notice" style="margin:0"><b>S · Substytucja</b><br>${esc(sr.narrative.stop.substitution)}</div>
         <div class="notice" style="margin:0"><b>T · Techniczne</b><br>${esc(sr.narrative.stop.technical)}</div>
         <div class="notice" style="margin:0"><b>O · Organizacyjne</b><br>${esc(sr.narrative.stop.organizational)}</div>
-        <div class="notice" style="margin:0"><b>P · ŚOI (KCh)</b><br>${esc(sr.narrative.stop.ppe)}</div>
+        <div class="notice" style="margin:0"><b>P · ŚOI (dla tej czynności)</b><br>${esc(sr.narrative.stop.ppe)}</div>
       </div>
     </div>`;
   }).join("");
@@ -1738,7 +1974,6 @@ $("clearLibBtn").onclick = () => {
   state.library = []; saveState(); renderLibraryUI();
 };
 
-// Backup / Restore pliku .json
 $("exportBackupBtn").onclick = () => {
   syncJobFromUI();
   const blob = new Blob([JSON.stringify(state, null, 2)], {type:"application/json"});
@@ -1752,7 +1987,9 @@ $("importBackupFile").onchange = e => {
     try{
       const parsed = JSON.parse(r.result);
       if(!parsed.config || !Array.isArray(parsed.library)) throw new Error("Nieprawidłowy plik kopii ChemRisk.");
-      state = parsed; saveState(); syncUIToState();
+      state = parsed;
+      state.scenarios = (state.scenarios||[]).map(s => Object.assign({ppeRegime:{kch:false,change:false,superv:false}, ppeJust:""}, s));
+      saveState(); syncUIToState();
       alert("Wczytano bazę ChemRisk (" + state.library.length + " produktów w bibliotece).");
     }catch(err){ alert("Błąd wczytywania pliku: " + err.message); }
   };
@@ -1761,7 +1998,7 @@ $("importBackupFile").onchange = e => {
 };
 
 /* ============================================================================
-   7. PROFESJONALNY GENERATOR DOCX (UTF-8 ZIP + OOXML + PION/POZIOM + STYLE)
+   7. PROFESJONALNY GENERATOR DOCX (UTF-8 ZIP + OOXML + 3-ETAPOWE TABELE)
 ============================================================================ */
 function xmlEsc(s){
   return String(s ?? "")
@@ -1769,7 +2006,6 @@ function xmlEsc(s){
     .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");
 }
 
-// Prawidłowy CRC32 + ZIP z użyciem TextEncoder (pełna obsługa polskich znaków UTF-8!)
 const CRC_TABLE = (() => {
   const t = new Uint32Array(256);
   for(let n=0;n<256;n++){
@@ -1788,8 +2024,7 @@ function crc32(bytes){
 
 function buildZip(files){
   const enc = new TextEncoder();
-  const localParts = [];
-  const centralParts = [];
+  const localParts = [], centralParts = [];
   let offset = 0;
 
   for(const f of files){
@@ -1801,8 +2036,8 @@ function buildZip(files){
     const lv = new DataView(lh.buffer);
     lv.setUint32(0, 0x04034b50, true);
     lv.setUint16(4, 20, true);
-    lv.setUint16(6, 0x0800, true); // UTF-8 flag
-    lv.setUint16(8, 0, true); // STORE
+    lv.setUint16(6, 0x0800, true);
+    lv.setUint16(8, 0, true);
     lv.setUint32(14, crc, true);
     lv.setUint32(18, dataBytes.length, true);
     lv.setUint32(22, dataBytes.length, true);
@@ -1840,7 +2075,6 @@ function buildZip(files){
   return new Blob([...localParts, ...centralParts, eocd], {type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
 }
 
-// Helpery OOXML (akapity, nagłówki, callouty, tabele z w:tblHeader i w:cantSplit)
 function wRun(text, opts={}){
   const rPr = [];
   if(opts.bold) rPr.push("<w:b/>");
@@ -1852,7 +2086,6 @@ function wRun(text, opts={}){
 
 function wPara(text, opts={}){
   const pPr = [];
-  if(opts.style) pPr.push(`<w:pStyle w:val="${opts.style}"/>`);
   if(opts.align) pPr.push(`<w:jc w:val="${opts.align}"/>`);
   if(opts.keepNext) pPr.push("<w:keepNext/>");
   if(opts.before !== undefined || opts.after !== undefined){
@@ -1897,8 +2130,8 @@ function wTable(rows, colWidthsPct=null, headerBg="0B2B4B"){
       const bold = obj.bold !== undefined ? obj.bold : isHead;
       const wAttr = colWidthsPct ? `<w:tcW w:w="${Math.round(colWidthsPct[cIdx]*50)}" w:type="pct"/>` : `<w:tcW w:w="0" w:type="auto"/>`;
       const lines = String(obj.text ?? "").split("\n");
-      const content = lines.map(l => `<w:p><w:pPr><w:spacing w:before="20" w:after="20" w:line="240" w:lineRule="auto"/>${obj.align?`<w:jc w:val="${obj.align}"/>`:""}</w:pPr>${wRun(l, {bold, color, size: isHead ? 18 : (obj.size||18)})}</w:p>`).join("");
-      return `<w:tc><w:tcPr>${wAttr}<w:shd w:val="clear" w:fill="${fill}"/><w:vAlign w:val="top"/><w:tcMar><w:top w:w="80" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:left w:w="100" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tcMar></w:tcPr>${content}</w:tc>`;
+      const content = lines.map(l => `<w:p><w:pPr><w:spacing w:before="20" w:after="20" w:line="240" w:lineRule="auto"/>${obj.align?`<w:jc w:val="${obj.align}"/>`:""}</w:pPr>${wRun(l, {bold, color, size: isHead ? 18 : (obj.size||17)})}</w:p>`).join("");
+      return `<w:tc><w:tcPr>${wAttr}<w:shd w:val="clear" w:fill="${fill}"/><w:vAlign w:val="top"/><w:tcMar><w:top w:w="75" w:type="dxa"/><w:bottom w:w="75" w:type="dxa"/><w:left w:w="95" w:type="dxa"/><w:right w:w="95" w:type="dxa"/></w:tcMar></w:tcPr>${content}</w:tc>`;
     }).join("");
     return `<w:tr><w:trPr><w:cantSplit/>${isHead?"<w:tblHeader/>":""}</w:trPr>${tds}</w:tr>`;
   }).join("");
@@ -1926,7 +2159,7 @@ function buildFooterXml(A){
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
   <w:p><w:pPr><w:jc w:val="center"/><w:pBdr><w:top w:val="single" w:sz="4" w:space="4" w:color="C5D4E3"/></w:pBdr></w:pPr>
-    ${wRun(`ChemRisk v3 · Data oceny: ${A.job.date} · Strona `, {size:16, color:"5C6F82"})}
+    ${wRun(`ChemRisk v3.1 · Data oceny: ${A.job.date} · Strona `, {size:16, color:"5C6F82"})}
     <w:r><w:rPr><w:sz w:val="16"/><w:color w:val="5C6F82"/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r>
     <w:r><w:rPr><w:sz w:val="16"/><w:color w:val="5C6F82"/></w:rPr><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r>
     <w:r><w:rPr><w:sz w:val="16"/><w:color w:val="5C6F82"/></w:rPr><w:fldChar w:fldCharType="end"/></w:r>
@@ -1949,8 +2182,8 @@ function buildWorkerCardBodyXml(A){
   ], [36, 42, 22], "125994");
   b += wH2("1. GŁÓWNE ZAGROŻENIA (CZEGO SIĘ STRZEC)");
   (wc.mainHazards||[]).forEach(x => b += wBullet(x));
-  b += wH2("2. OBOWIĄZKOWE ŚRODKI OCHRONY INDYWIDUALNEJ (ZAŁÓŻ PRZED PRACĄ)");
-  (wc.mandatoryPpe && wc.mandatoryPpe.length ? wc.mandatoryPpe : ["Stosuj ŚOI zgodne z Sekcją 8 KCh dostępnej na stanowisku."]).forEach(x => b += wBullet(x));
+  b += wH2("2. WYMAGANE ŚRODKI OCHRONY INDYWIDUALNEJ NA TYM STANOWISKU");
+  (wc.mandatoryPpe && wc.mandatoryPpe.length ? wc.mandatoryPpe : ["Stosuj ŚOI zgodne z oceną ryzyka i Sekcją 8 KCh."]).forEach(x => b += wBullet(x));
   b += wPara("");
   b += wTable([
     [{text:"TAK — ZAWSZE RÓB", fill:"137A52", color:"FFFFFF", bold:true}, {text:"NIE — ZAKAZANE", fill:"B02A37", color:"FFFFFF", bold:true}],
@@ -1966,7 +2199,7 @@ function buildWorkerCardBodyXml(A){
 function buildFullReportXml(A){
   let b = "";
 
-  // ===== SEKCJA 1 (PION): STRONA TYTUŁOWA + METRYCZKA + EXECUTIVE SUMMARY + REJESTR KCh =====
+  // ===== SEKCJA 1 (PION): STRONA TYTUŁOWA + METRYCZKA + EXECUTIVE SUMMARY + REJESTR =====
   b += wTable([[{text:"OCENA RYZYKA ZAWODOWEGO\nCZYNNIKI CHEMICZNE W ŚRODOWISKU PRACY", bold:true, size:28, color:"FFFFFF", fill:"0B2B4B", align:"center"}]], [100]);
   b += wPara("");
   const groupsStr = [A.job.pregnant?"Kobiety w ciąży/karmiące":"", A.job.youth?"Młodociani":"", A.job.single?"Praca w pojedynkę":""].filter(Boolean).join(", ") || "Brak zgłoszonych grup szczególnego ryzyka";
@@ -1980,8 +2213,8 @@ function buildFullReportXml(A){
     ["Liczba pracowników / Grupy wrażliwe", `${A.job.workers} os. | ${groupsStr}`],
     ["Data sporządzenia / Planowany przegląd", `${A.job.date}  /  ${A.job.reviewDate || "za 12 miesięcy lub po zmianie"}`],
     ["Sporządził(a) / Zatwierdził(a)", `${A.config.assessor || "—"}  |  ${A.config.approver || "—"}`],
-    ["Maksymalny poziom ryzyka rezydualnego", {text:A.maxRes.label, bold:true, fill:A.maxRes.fill}]
-  ], [38, 62], "125994");
+    ["Maksymalne ryzyko (Po środkach T / Końcowe z ŚOI)", {text:`Po T: ${A.maxTech.label}  →  Końcowe: ${A.maxRes.label}`, bold:true, fill:A.maxRes.fill}]
+  ], [40, 60], "125994");
 
   b += wH1("PODSUMOWANIE ZARZĄDCZE I ALERTY PRAWNE");
   b += wPara(A.executiveSummary, {fill:"F2F7FC", borderLeft:"125994"});
@@ -2014,47 +2247,71 @@ function buildFullReportXml(A){
   b += wTable(prodRows, [18, 16, 16, 26, 24]);
   b += wPara([wRun("Niezgodności chemiczne i efekt addytywny: ", {bold:true}), wRun(A.incompatibilityWarning)], {before:100});
 
-  // PRZEJŚCIE DO SEKCJI 2 (POZIOM — LANDSCAPE)
   b += wSectBreak("portrait");
 
-  // ===== SEKCJA 2 (POZIOM): ZBIORCZA MAPA + KARTY SCENARIUSZY + PLAN STOP =====
-  b += wH1("2. ZBIORCZA MAPA RYZYKA STANOWISKA");
-  const sumRows = [["Czynność (Scenariusz)", "Produkty", "Czas / zm.", "Inhalacja (Pierw. → Rez.)", "Skóra (Pierw. → Rez.)", "Oczy (Pierw. → Rez.)", "Pożar / ATEX (Pierw. → Rez.)"]];
+  // ===== SEKCJA 2 (POZIOM): ZBIORCZA MAPA + KARTY SCENARIUSZY (3 ETAPY) + PLAN STOP =====
+  b += wH1("2. ZBIORCZA MAPA RYZYKA STANOWISKA (PIERWOTNE → PO ŚRODKACH T → KOŃCOWE Z ŚOI)");
+  const sumRows = [["Czynność (Scenariusz)", "Produkty", "Czas / zm.", "Inhalacja\n(Pierw. → T → Końc.)", "Skóra\n(Pierw. → T → Końc.)", "Oczy\n(Pierw. → T → Końc.)", "Pożar / ATEX\n(Pierw. → Końc.)"]];
   for(const sr of A.scenarioResults){
-    const fmt = tr => ({text: tr.active ? `${tr.initLvl.label} (${tr.initial})\n→ ${tr.resLvl.label} (${tr.residual})` : "Nie dotyczy", fill:tr.resLvl.fill, bold:tr.active});
+    const fmt3 = tr => ({text: tr.active ? `${tr.initLvl.label} (${tr.initial})\n→ T: ${tr.tLvl.label} (${tr.afterT})\n→ Końc.: ${tr.resLvl.label} (${tr.final})` : "Nie dotyczy", fill:tr.resLvl.fill, bold:tr.active});
+    const fmt2 = tr => ({text: tr.active ? `${tr.initLvl.label} (${tr.initial})\n→ Końc.: ${tr.resLvl.label} (${tr.final})` : "Nie dotyczy", fill:tr.resLvl.fill, bold:tr.active});
     sumRows.push([
       `${sr.scenario.name}\n(${sr.scenario.method})`,
       sr.products.map(p=>p.name).join(", "),
-      `${sr.params.shiftMin} min\n${sr.scenario.days} d/tydz.`,
-      fmt(sr.tracks.inh), fmt(sr.tracks.skin), fmt(sr.tracks.eye), fmt(sr.tracks.fire)
+      `${sr.params.shiftMin} min\n${sr.scenario.days} d/t`,
+      fmt3(sr.tracks.inh), fmt3(sr.tracks.skin), fmt3(sr.tracks.eye), fmt2(sr.tracks.fire)
     ]);
   }
-  b += wTable(sumRows, [18, 16, 10, 14, 14, 14, 14]);
+  b += wTable(sumRows, [16, 14, 8, 16, 16, 16, 14]);
 
-  b += wH1("3. SZCZEGÓŁOWE KARTY SCENARIUSZY NARAŻENIA");
+  b += wH1("3. SZCZEGÓŁOWE KARTY SCENARIUSZY NARAŻENIA (MODEL 3-ETAPOWY)");
   A.scenarioResults.forEach((sr, idx) => {
     if(idx > 0) b += wPageBreak();
     const s = sr.scenario, t = sr.tracks;
-    b += wH2(`Scenariusz ${idx+1}: ${s.name}  [Pasmo zagrożenia: ${sr.haz.label}]`);
+    b += wH2(`Scenariusz ${idx+1}: ${s.name}  [Pasmo: ${sr.haz.label} · Reżim ŚOI: ${sr.params.regOk?"POTWIERDZONY":"NIEPOTWIERDZONY"}]`);
     b += wPara(sr.narrative.exposureNotes);
 
     b += wTable([
-      ["Tor narażenia", "Ryzyko pierwotne", "Środki techniczne / Warunki przyjęte", "Wzór redukcji modelowej", "Ryzyko rezydualne"],
-      ["Inhalacja", {text:`${t.inh.initLvl.label}${t.inh.active?` (${t.inh.initial})`:""}`, fill:t.inh.initLvl.fill, bold:true}, `${CONT_LABELS[s.containment]}; ${sr.params.ventNote}; lotność: ${sr.params.worstVol.desc}`, t.inh.formula, {text:`${t.inh.resLvl.label}${t.inh.active?` (${t.inh.residual})`:""}`, fill:t.inh.resLvl.fill, bold:true}],
-      ["Skóra", {text:`${t.skin.initLvl.label}${t.skin.active?` (${t.skin.initial})`:""}`, fill:t.skin.initLvl.fill, bold:true}, `Powierzchnia: ${SKIN_AREA_LABELS[s.skinArea]}; czas: ${SKIN_TIME_LABELS[s.skinTime]}. ŚOI oceniane oddzielnie (0% automatycznej redukcji).`, t.skin.formula, {text:`${t.skin.resLvl.label}${t.skin.active?` (${t.skin.residual})`:""}`, fill:t.skin.resLvl.fill, bold:true}],
-      ["Oczy", {text:`${t.eye.initLvl.label}${t.eye.active?` (${t.eye.initial})`:""}`, fill:t.eye.initLvl.fill, bold:true}, `Potencjał rozprysku: ${REL_LABELS[s.release]}. Ochrona oczu i myjka weryfikowane w analizie luk.`, t.eye.formula, {text:`${t.eye.resLvl.label}${t.eye.active?` (${t.eye.residual})`:""}`, fill:t.eye.resLvl.fill, bold:true}],
-      ["Pożar / Wybuch (ATEX)", {text:`${t.fire.initLvl.label}${t.fire.active?` (${t.fire.initial})`:""}`, fill:t.fire.initLvl.fill, bold:true}, `${IGN_LABELS[s.ign]}${sr.params.minFlash!==Infinity?`; min. T.zapłonu: ${sr.params.minFlash}°C`:""}; T.procesu: ${s.temp}°C`, t.fire.formula, {text:`${t.fire.resLvl.label}${t.fire.active?` (${t.fire.residual})`:""}`, fill:t.fire.resLvl.fill, bold:true}]
-    ], [14, 13, 35, 25, 13]);
+      ["Tor narażenia", "1. Ryzyko pierwotne", "2. Po warunkach i środkach T (S+T)", "3. Warunkowa redukcja ŚOI i warunki", "4. Ryzyko końcowe (rezydualne)"],
+      [
+        `Inhalacja\n(${sr.params.worstVol.desc})`,
+        {text:`${t.inh.initLvl.label}${t.inh.active?`\n(${t.inh.initial} pkt)`:""}`, fill:t.inh.initLvl.fill, bold:true},
+        {text:`${t.inh.tLvl.label}${t.inh.active?`\n${t.inh.techFormula}`:""}\n${CONT_LABELS[s.containment]}; ${sr.params.ventNote}`, fill:t.inh.tLvl.fill},
+        t.inh.ppeNote,
+        {text:`${t.inh.resLvl.label}${t.inh.active?`\n(${t.inh.final} pkt)`:""}`, fill:t.inh.resLvl.fill, bold:true}
+      ],
+      [
+        `Skóra\n(${SKIN_AREA_LABELS[s.skinArea]})`,
+        {text:`${t.skin.initLvl.label}${t.skin.active?`\n(${t.skin.initial} pkt)`:""}`, fill:t.skin.initLvl.fill, bold:true},
+        {text:`${t.skin.tLvl.label}${t.skin.active?`\n${t.skin.techFormula}`:""}\nCzas na skórze: ${SKIN_TIME_LABELS[s.skinTime]}`, fill:t.skin.tLvl.fill},
+        t.skin.ppeNote,
+        {text:`${t.skin.resLvl.label}${t.skin.active?`\n(${t.skin.final} pkt)`:""}`, fill:t.skin.resLvl.fill, bold:true}
+      ],
+      [
+        `Oczy\n(rozprysk: ${REL_LABELS[s.release]})`,
+        {text:`${t.eye.initLvl.label}${t.eye.active?`\n(${t.eye.initial} pkt)`:""}`, fill:t.eye.initLvl.fill, bold:true},
+        {text:`${t.eye.tLvl.label}${t.eye.active?`\n${t.eye.techFormula}`:""}`, fill:t.eye.tLvl.fill},
+        t.eye.ppeNote,
+        {text:`${t.eye.resLvl.label}${t.eye.active?`\n(${t.eye.final} pkt)`:""}`, fill:t.eye.resLvl.fill, bold:true}
+      ],
+      [
+        `Pożar / ATEX\n(T.proc: ${s.temp}°C)`,
+        {text:`${t.fire.initLvl.label}${t.fire.active?`\n(${t.fire.initial} pkt)`:""}`, fill:t.fire.initLvl.fill, bold:true},
+        {text:`${t.fire.tLvl.label}${t.fire.active?`\n${t.fire.techFormula}`:""}\n${IGN_LABELS[s.ign]}${sr.params.minFlash!==Infinity?`; min. T.zapłonu ${sr.params.minFlash}°C`:""}`, fill:t.fire.tLvl.fill},
+        t.fire.ppeNote,
+        {text:`${t.fire.resLvl.label}${t.fire.active?`\n(${t.fire.final} pkt)`:""}`, fill:t.fire.resLvl.fill, bold:true}
+      ]
+    ], [14, 12, 24, 36, 14]);
 
     b += wPara("");
     b += wTable([
-      ["Parametry wejściowe scenariusza", "Faktyczne ŚOI i organizacja na stanowisku", "Analiza luk ŚOI (KCh vs Stanowisko)"],
+      ["Parametry wejściowe scenariusza", "Faktyczne ŚOI i organizacja na stanowisku", "Analiza luk ŚOI i uzasadnienie odstępstw od KCh"],
       [
-        `Produkty: ${sr.products.map(p=>p.name).join(", ")}\nIlość: ${s.amt} ${s.unit} (${sr.params.amtScore} pkt) | Czas: ${sr.params.shiftMin} min (${sr.params.durScore} pkt)\nCzęstotliwość: ${s.days} d/t (×${sr.params.freqMult}) | Uwalnianie: ${REL_LABELS[s.release]} (${sr.params.relScore} pkt)\nZamknięcie: ×${sr.params.contMult} | Wentylacja: ×${sr.params.ventMult}`,
-        `ŚOI na stanowisku: ${[...s.ppeActual, s.ppeCustom].filter(Boolean).join(", ") || "brak zadeklarowanych"}\nŚrodki organizacyjne: ${s.orgActual.join(", ") || "brak potwierdzonych"}`,
-        {text:sr.narrative.ppeGapComment, fill:sr.ppeGap.gaps.length?"FFF7E0":"EFFAF4"}
+        `Produkty: ${sr.products.map(p=>p.name).join(", ")}\nIlość: ${s.amt} ${s.unit} (${sr.params.amtScore} pkt) | Czas: ${sr.params.shiftMin} min (${sr.params.durScore} pkt)\nCzęstotliwość: ${s.days} d/t (×${sr.params.freqMult}) | Uwalnianie: ${REL_LABELS[s.release]} (${sr.params.relScore} pkt)\nZamknięcie: ×${sr.params.contMult} | Miejsce/Went.: ×${sr.params.ventMult}`,
+        `Faktyczne ŚOI: ${[...s.ppeActual, s.ppeCustom].filter(Boolean).join(", ") || "brak"}\nReżim ŚOI: dobór KCh [${s.ppeRegime?.kch?"TAK":"NIE"}], wymiana [${s.ppeRegime?.change?"TAK":"NIE"}], nadzór [${s.ppeRegime?.superv?"TAK":"NIE"}]\nOrganizacja: ${s.orgActual.join(", ") || "brak"}`,
+        {text:sr.narrative.ppeGapComment, fill:sr.ppeSmart.all.length?"FFF7E0":"EFFAF4"}
       ]
-    ], [33, 33, 34], "2D5275");
+    ], [30, 32, 38], "2D5275");
 
     b += wPara([wRun("Zalecenia wg hierarchii STOP:", {bold:true, color:"0B1F33"})], {before:100, after:40});
     b += wBullet(sr.narrative.stop.substitution, "Substytucja (S):");
@@ -2077,28 +2334,29 @@ function buildFullReportXml(A){
   }
   b += wTable(actRows, [11, 13, 34, 20, 11, 11]);
 
-  // PRZEJŚCIE DO SEKCJI 3 (PION — PORTRAIT)
   b += wSectBreak("landscape");
 
   // ===== SEKCJA 3 (PION): METODA, PROGI, PODSTAWA PRAWNA, PODPISY + ZAŁĄCZNIKI =====
   b += wH1("5. METODYKA, LEGENDA PROGÓW I PODSTAWA PRAWNA");
-  b += wPara("Ocenę przeprowadzono metodą przesiewową control banding (ChemRisk v3) inspirowaną wytycznymi BAuA EMKG oraz HSE COSHH Essentials, z niezależną oceną czterech torów zagrożeń: inhalacji (z uwzględnieniem lotności/pylistości), skóry, oczu oraz pożaru/wybuchu (ATEX).");
+  b += wPara("Ocenę przeprowadzono 3-etapową metodą przesiewową control banding (ChemRisk v3.1) inspirowaną wytycznymi BAuA EMKG oraz HSE COSHH Essentials, z niezależną oceną czterech torów zagrożeń (inhalacja z lotnością/pylistością i rozróżnieniem pracy na zewnątrz, skóra, oczy, pożar/ATEX).");
   b += wTable([
     ["Poziom ryzyka", "Zakres punktowy", "Interpretacja i wymagane działania"],
     [{text:"NISKIE", fill:"DFF5E9", bold:true}, "< 6,00 pkt", "Ryzyko akceptowalne. Utrzymać stosowane zabezpieczenia, higienę pracy i przegląd okresowy."],
-    [{text:"ŚREDNIE", fill:"FFF5CC", bold:true}, "6,00 – 13,99 pkt", "Ryzyko tolerowane warunkowo. Zweryfikować dobór ŚOI z KCh i wdrożyć usprawnienia STOP."],
+    [{text:"ŚREDNIE", fill:"FFF5CC", bold:true}, "6,00 – 13,99 pkt", "Ryzyko tolerowane warunkowo. Zweryfikować dobór ŚOI z KCh i rozważyć usprawnienia S+T."],
     [{text:"ISTOTNE", fill:"FFE5C7", bold:true}, "14,00 – 24,99 pkt", "Wymagane zaplanowane działania techniczne/organizacyjne, weryfikacja odciągu i/lub pomiary NDS/NDSCh."],
     [{text:"WYSOKIE", fill:"FAD7DC", bold:true}, "≥ 25,00 pkt", "Ryzyko nieakceptowalne. Konieczne natychmiastowe ograniczenie narażenia, substytucja lub wstrzymanie pracy."]
   ], [18, 18, 64], "2D5275");
 
-  b += wPara("Zastrzeżenie metodologiczne: Procent redukcji oznacza zmianę punktacji w modelu przesiewowym i NIE jest wynikiem pomiaru stężeń w powietrzu ani potwierdzeniem dotrzymania wartości NDS/NDSCh. Środki ochrony indywidualnej (ŚOI) nie obniżają automatycznie punktacji ryzyka bez potwierdzonego doboru materiału, czasu przebicia, dopasowania i reżimu wymiany. Dokument wymaga weryfikacji i zatwierdzenia przez osobę kompetentną; nie zastępuje akredytowanych badań środowiska pracy ani Dokumentu Zabezpieczenia Przed Wybuchem (DZPW).", {fill:"F5F8FB", borderLeft:"5C6F82", before:100});
+  b += wPara("Zasady warunkowej redukcji ŚOI i odstępstw od Sekcji 8 KCh: Faktycznie stosowane ŚOI mogą obniżyć punktację modelową (inhalacja: półmaska ×0,50, maska pełnotwarzowa/nawiew ×0,25; skóra: rękawice chemoodporne zgodne z KCh ×0,30–0,45; oczy: okulary EN 166 ×0,50, gogle/przyłbica ×0,30) WYŁĄCZNIE po potwierdzeniu reżimu ich stosowania (dobór z KCh, czas przebicia/harmonogram wymiany, nadzór) i przy braku wykrytej niezgodności na danym torze. Dla substancji żrących/uszkadzających oczy (H314, H318, EUH070), śmiertelnie toksycznych (H310, H330), uczulaczy dróg oddechowych (H334, EUH204) oraz CMR kat. 1A/1B obowiązuje podłoga bezpieczeństwa: same ŚOI nie obniżają ryzyka poniżej ŚREDNIEGO (6,00 pkt). Odstępstwa od nadmiarowych zapisów Sekcji 8 KCh (np. brak maski przy krótkiej pracy na zewnątrz) są dopuszczalne wyłącznie przy wykazaniu NISKIEGO ryzyka po warunkach rzeczywistych i braku kodów alarmowych.", {fill:"F2F7FC", borderLeft:"125994", before:90});
+
+  b += wPara("Zastrzeżenie: Procent redukcji oznacza zmianę punktacji w modelu przesiewowym i NIE jest wynikiem pomiaru stężeń w powietrzu ani potwierdzeniem dotrzymania NDS/NDSCh. Dokument wymaga zatwierdzenia przez osobę kompetentną i nie zastępuje badań akredytowanego laboratorium ani DZPW.", {fill:"F5F8FB", borderLeft:"5C6F82", before:60});
 
   b += wH2("Podstawa prawna");
   b += wBullet("Ustawa z dnia 26 czerwca 1974 r. – Kodeks pracy (art. 221, art. 222, art. 226).");
   b += wBullet("Rozporządzenie Ministra Zdrowia z dnia 30 grudnia 2004 r. w sprawie BHP związanej z występowaniem w miejscu pracy czynników chemicznych.");
   if(A.hasCmr) b += wBullet("Rozporządzenie Ministra Zdrowia z dnia 26 lipca 2024 r. w sprawie substancji chemicznych, ich mieszanin, czynników lub procesów technologicznych o działaniu rakotwórczym, mutagennym lub reprotoksycznym w środowisku pracy.", "OBOWIĄZUJE NA STANOWISKU:");
   b += wBullet("Rozporządzenie (WE) nr 1272/2008 (CLP) wraz ze zmianami (UE) 2023/707 oraz Rozporządzenie (WE) nr 1907/2006 (REACH, załącznik II wg (UE) 2020/878).");
-  b += wBullet("Rozporządzenie MRPiPS w sprawie najwyższych dopuszczalnych stężeń i natężeń czynników szkodliwych dla zdrowia w środowisku pracy (NDS/NDSCh) oraz Rozp. MZ z 2.02.2011 r. w sprawie badań i pomiarów.");
+  b += wBullet("Rozporządzenie MRPiPS w sprawie NDS i NDN oraz Rozp. MZ z 2.02.2011 r. w sprawie badań i pomiarów czynników szkodliwych dla zdrowia w środowisku pracy.");
   if(A.hasAtex) b += wBullet("Rozporządzenie Ministra Gospodarki z dnia 8 lipca 2010 r. w sprawie minimalnych wymagań dotyczących BHP, związanych z możliwością wystąpienia w miejscu pracy atmosfery wybuchowej (ATEX).");
 
   b += wH2("Zatwierdzenie dokumentu");
@@ -2107,7 +2365,6 @@ function buildFullReportXml(A){
     [`${A.config.assessor||""}\n\nData i podpis:\n\n______________________`, `\n\nData i podpis:\n\n______________________`, `${A.config.approver||""}\n\nData i podpis:\n\n______________________`]
   ], [33, 34, 33], "125994");
 
-  // ZAŁĄCZNIK A: KARTA ZAPOZNANIA PRACOWNIKÓW
   b += wPageBreak();
   b += wH1("ZAŁĄCZNIK A · KARTA ZAPOZNANIA PRACOWNIKÓW Z OCENĄ RYZYKA");
   b += wPara(`Oświadczam, że zgodnie z art. 226 pkt 2 Kodeksu pracy zostałem(-am) poinformowany(-a) o ryzyku zawodowym związanym z czynnikami chemicznymi na stanowisku „${A.job.name}” (dokument nr ${A.job.docNumber||"—"}), o zasadach ochrony przed zagrożeniami, wymaganych ŚOI oraz lokalizacji Kart Charakterystyk.`);
@@ -2115,7 +2372,6 @@ function buildFullReportXml(A){
   for(let i=1;i<=12;i++) signRows.push([String(i), "", "", ""]);
   b += wTable(signRows, [8, 40, 20, 32], "125994");
 
-  // ZAŁĄCZNIK B: 1-STRONICOWA KARTA STANOWISKOWA
   b += wPageBreak();
   b += buildWorkerCardBodyXml(A);
 
@@ -2133,7 +2389,7 @@ function packageDocx(A, documentXml, subtitle){
   return buildZip([
     {name:"[Content_Types].xml", data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/><Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/></Types>`},
     {name:"_rels/.rels", data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`},
-    {name:"word/_rels/document.xml.rels", data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/></Relationships>`},
+    {name:"word/_rels/document.xml.rels", data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/></Relationships>`},
     {name:"word/styles.xml", data:buildStylesXml()},
     {name:"word/header1.xml", data:buildHeaderXml(A, subtitle)},
     {name:"word/footer1.xml", data:buildFooterXml(A)},
