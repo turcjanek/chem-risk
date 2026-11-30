@@ -1,147 +1,2179 @@
-<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ChemRisk</title>
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChemRisk v3 · Ocena Ryzyka Chemicznego</title>
 <style>
-:root{--navy:#0b1f33;--blue:#1267a8;--blue2:#2b86d1;--cyan:#2bb7b3;--green:#16855b;--amber:#b86f00;--red:#b83845;--ink:#152436;--muted:#66768a;--line:#dce4ec;--bg:#edf3f8;--shadow:0 12px 36px #0d2a461a;--radius:18px;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(circle at 5% 0%,#2bb7b31f,transparent 30%),radial-gradient(circle at 95% 5%,#2b86d129,transparent 28%),var(--bg)}.app{max-width:1280px;margin:auto;padding:22px 22px 54px}header{position:relative;overflow:hidden;background:linear-gradient(125deg,#0b2845,#115d98 58%,#168e98);color:#fff;padding:30px 34px;border-radius:26px;box-shadow:0 20px 50px #0b284533}header:after{content:"";position:absolute;width:290px;height:290px;border-radius:50%;right:-75px;top:-145px;border:44px solid #ffffff14}header h1{font-size:clamp(29px,4vw,47px);letter-spacing:-1.4px;margin:0 0 7px}header p{max-width:800px;margin:0;color:#e8f4ff;line-height:1.55}.brand{display:flex;gap:14px;align-items:center}.brandmark{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#ffffff24;font-size:25px;border:1px solid #ffffff38}.pill{display:inline-flex;margin-top:16px;padding:7px 11px;border-radius:999px;background:#ffffff21;font-size:12px;border:1px solid #ffffff2e}nav{position:sticky;top:10px;z-index:15;display:flex;gap:7px;margin:16px 0 20px;padding:7px;background:#ffffffdc;border:1px solid #d7e1eb;box-shadow:0 8px 26px #102d491a;backdrop-filter:blur(15px);border-radius:16px;overflow-x:auto}button{font:inherit;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;background:#e8eef5;color:#23364a;font-weight:700;transition:.18s;white-space:nowrap}button:hover{transform:translateY(-1px)}button.primary,nav button.active{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 6px 16px #1267a838}button.danger{background:#fff0f1;color:#9e2633;border:1px solid #f3c8cd}.page{display:none}.page.active{display:block;animation:fade .22s}@keyframes fade{from{opacity:0;transform:translateY(7px)}}.card{background:#fffffff2;border:1px solid #d7e1eb;border-radius:var(--radius);padding:21px;margin:13px 0;box-shadow:var(--shadow)}.card h2{margin:0 0 16px;font-size:21px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.full{grid-column:1/-1}label{display:block;font-weight:700;margin-bottom:6px;color:#2b4056;font-size:13px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #c9d5e0;border-radius:10px;background:#fff;color:var(--ink);font:inherit}input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:none;box-shadow:0 0 0 4px #1267a82e;border-color:var(--blue)}textarea{resize:vertical;line-height:1.45}.notice{padding:12px 14px;border-radius:11px;margin:10px 0;border-left:4px solid #8a9bac;background:#f2f5f8}.ok{background:#e8f7f0;color:#115e41;border-left-color:var(--green)}.warn{background:#fff6e2;color:#684508;border-left-color:#e4a126}.err{background:#fff0f1;color:#8f2632;border-left-color:var(--red)}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.cards .card{position:relative;overflow:hidden;min-height:122px;margin:0}.cards .card:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(var(--blue2),var(--cyan))}.metric{font-size:36px;font-weight:850;color:#103e66}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:separate;border-spacing:0;min-width:800px;background:#fff}th,td{text-align:left;padding:11px;border-bottom:1px solid #e8edf2;vertical-align:top}th{background:#edf3f8;color:#40566d;font-size:11px;text-transform:uppercase;letter-spacing:.55px}tbody tr:hover td{filter:brightness(.98)}.check-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 14px}.check-list label{font-weight:500;display:flex;gap:8px;padding:8px;border-radius:9px}.check-list input{width:17px;height:17px;accent-color:var(--blue)}.info{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-left:5px;border-radius:50%;background:var(--blue);color:#fff;font-size:11px;cursor:help;position:relative}.info:hover:after,.info:focus:after{content:attr(data-tip);position:absolute;z-index:30;left:23px;top:-9px;width:min(330px,75vw);padding:11px;border-radius:10px;background:#10273d;color:#fff;font-size:12px;font-weight:400;line-height:1.45;box-shadow:0 8px 22px #0005}.scenario-box{border:1px solid #cbd9e6;border-radius:14px;padding:14px;margin:10px 0;background:linear-gradient(145deg,#fbfdff,#f3f8fc)}.scenario-result{border-top:4px solid #168e98;margin-top:24px;padding-top:16px}.risk-table td,.risk-table th{padding:10px}.low td{background:#e8f7ef;color:#145c3d}.medium td{background:#fff7d9;color:#6b5100}.significant td{background:#fff0dc;color:#804600}.high td{background:#fde8ea;color:#8a2632}.na td{background:#f2f5f8;color:#5f6c79}.badge{display:inline-block;padding:4px 9px;border-radius:999px;font-weight:800}.badge.low{background:#cbedda}.badge.medium{background:#f9e99e}.badge.significant{background:#ffd4a5}.badge.high{background:#f5bcc2}.method{font-size:11px;color:#566576;background:#f5f8fb;border:1px solid #dce5ed;border-left:4px solid #4d86b5;border-radius:9px;padding:10px;margin:12px 0}.chip{display:inline-block;margin:2px;padding:3px 7px;border-radius:999px;background:#e8f1f8;color:#244f70;font-size:11px;font-weight:700}.section{color:#557085;font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px}a.action{display:inline-block;padding:10px 14px;border-radius:10px;background:#e8eef5;color:#23364a;font-weight:700;text-decoration:none}@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.check-list{grid-template-columns:1fr}}@media(max-width:760px){.app{padding:12px}.grid,.cards{grid-template-columns:1fr}.full{grid-column:auto}.card{padding:16px}button{width:100%}nav button{width:auto}}
-</style></head><body><div class="app"><header><div class="brand"><div class="brandmark">⚗</div><div><h1>ChemRisk</h1><p>Scenariuszowa ocena ryzyka chemicznego. Dane z KCh, warunki rzeczywiste, środki kontroli i gotowy raport w jednym miejscu.</p></div></div><div class="pill">Model przesiewowy control banding · EMKG / COSHH Essentials</div></header>
-<nav id="nav"><button class="active" data-page="dashboard">⌂ Pulpit</button><button data-page="products">▣ Produkty i KCh</button><button data-page="jobs">◎ Stanowiska</button><button data-page="scenarios">≋ Scenariusze</button><button data-page="assessment">✓ Ocena</button></nav>
-<section id="dashboard" class="page active"><div class="cards"><div class="card"><div class="metric" id="pc">0</div>Produkty</div><div class="card"><div class="metric" id="jc">0</div>Stanowiska</div><div class="card"><div class="metric" id="sc">0</div>Scenariusze</div><div class="card"><div class="metric" id="rc">0</div>KCh do weryfikacji</div></div></section>
-<section id="products" class="page"><div class="card"><div class="section">Krok 1 · dane z KCh</div><h2>Dodaj produkt</h2><div class="grid"><div><label>Nazwa produktu</label><input id="pn"></div><div><label>Producent</label><input id="pm"></div><div><label>Stan skupienia</label><select id="ps"><option>Ciecz</option><option>Aerozol</option><option>Gaz</option><option>Ciało stałe</option><option>Pył</option></select></div><div><label>Wersja KCh</label><input id="pv"></div><div><label>Data KCh</label><input type="date" id="pd"></div><div><label>Plik KCh</label><input type="file" id="pf" accept=".pdf"></div><div class="full"><div class="card" style="background:#f7f9fc;box-shadow:none"><h3>Odczyt KCh z Copilot</h3><ol><li>Otwórz Copilot w osobnej karcie i dodaj PDF.</li><li>Kliknij „Kopiuj prompt”, wklej go w Copilot i wyślij.</li><li>Skopiuj zwrócony JSON, wklej poniżej i wczytaj dane.</li><li>Sprawdź dane z oryginalną KCh. Pola można poprawić ręcznie.</li></ol><textarea id="prompt" rows="9" readonly></textarea><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="copyPrompt" class="primary">Kopiuj prompt</button><a class="action" target="_blank" rel="noopener" href="https://m365.cloud.microsoft/chat">Otwórz Copilot</a></div><textarea id="cj" rows="9" placeholder="Wklej JSON z Copilot"></textarea><button id="applyJson" class="primary">Wczytaj dane</button><div id="ci"></div></div></div><div><label>Zwroty H</label><textarea id="ph"></textarea></div><div><label>Zwroty EUH</label><textarea id="pe"></textarea></div><div><label>ŚOI wg KCh</label><textarea id="pp" rows="4"></textarea></div><div><label>Środki techniczne wg KCh</label><textarea id="pt" rows="4"></textarea></div><div class="full"><label>Zalecenia organizacyjne i higieniczne z KCh</label><textarea id="po" rows="4"></textarea></div><div class="full"><button id="addP" class="primary">Dodaj produkt</button></div></div></div><div class="card"><div class="table-wrap"><table><thead><tr><th>Produkt</th><th>Producent</th><th>Stan</th><th>Wersja</th><th>Data</th><th>H/EUH</th><th></th></tr></thead><tbody id="pTable"></tbody></table></div></div></section>
-<section id="jobs" class="page"><div class="card"><div class="section">Krok 2 · stanowisko</div><h2>Dodaj stanowisko</h2><div class="grid"><div><label>Nazwa</label><input id="jn"></div><div><label>Lokalizacja</label><input id="jl"></div><div><label>Liczba pracowników</label><input type="number" id="jw"></div><div><label>Opis</label><textarea id="jd"></textarea></div><div class="full"><button id="addJ" class="primary">Dodaj stanowisko</button></div></div></div><div class="card"><div class="table-wrap"><table><thead><tr><th>Nazwa</th><th>Lokalizacja</th><th>Pracownicy</th><th></th></tr></thead><tbody id="jTable"></tbody></table></div></div></section>
-<section id="scenarios" class="page"><div class="card"><div class="section">Krok 3 · warunki rzeczywiste</div><h2>Dodaj scenariusz</h2><p class="notice warn">Każdą kolejną czynność, np. odtłuszczanie i malowanie, zapisz jako osobny scenariusz.</p><div class="grid"><div><label>Nazwa czynności</label><input id="sn"></div><div><label>Rodzaj czynności <span class="info" tabindex="0" data-tip="To, co faktycznie robi pracownik. Kolejne etapy pracy zapisuj osobno.">i</span></label><select id="sm"><option>Ręczne nakładanie / przecieranie</option><option>Mycie / odtłuszczanie</option><option>Dozowanie</option><option>Przelewanie / napełnianie</option><option>Mieszanie</option><option>Natrysk / rozpylanie</option><option>Smarowanie</option><option>Podgrzewanie</option><option>Inna czynność</option></select></div><div class="full"><label>Opis</label><textarea id="sd"></textarea></div><div><label>Stopień zamknięcia <span class="info" tabindex="0" data-tip="Czy substancja ma kontakt z otoczeniem. Malowanie ogrodzenia to proces otwarty.">i</span></label><select id="scon"><option>Proces otwarty</option><option>Częściowo osłonięty</option><option>Zamknięty z okresowym otwieraniem</option><option>Całkowicie zamknięty</option></select></div><div><label>Potencjał uwalniania <span class="info" tabindex="0" data-tip="Niski: nanoszenie punktowe. Średni: pędzel, wałek, przelewanie. Wysoki: natrysk, pył, podgrzewanie.">i</span></label><select id="sr"><option>Niski</option><option selected>Średni</option><option>Wysoki</option></select></div><div><label>Ilość na operację</label><input type="number" min="0" step=".01" id="sav"></div><div><label>Jednostka</label><select id="sau"><option>ml</option><option>l</option><option>g</option><option>kg</option></select></div><div><label>Czas operacji [min]</label><input type="number" min=".1" value="5" id="smin"></div><div><label>Operacje na zmianę</label><input type="number" min="1" value="1" id="sops"></div><div><label>Dni w tygodniu</label><input type="number" min="0" max="7" value="1" id="sdays"></div><div><label>Temperatura procesu [°C] <span class="info" tabindex="0" data-tip="Temperatura produktu lub powierzchni. Bez podgrzewania wpisz typową temperaturę otoczenia.">i</span></label><input type="number" value="20" id="stemp"></div><div><label>Wentylacja <span class="info" tabindex="0" data-tip="Dla pracy na zewnątrz wybierz wentylację naturalną. Odciąg musi przechwytywać emisję u źródła.">i</span></label><select id="svent"><option>Brak kontrolowanej wentylacji</option><option>Wentylacja naturalna</option><option>Wentylacja ogólna mechaniczna</option><option>Wentylacja miejscowa przy źródle</option><option>Komora / dygestorium</option><option>Proces zamknięty z odciągiem</option></select></div><div><label>Skuteczność odciągu potwierdzona?</label><select id="slev"><option value="no">Nie / nie dotyczy</option><option value="yes">Tak</option></select></div><div class="full"><label>Drogi narażenia</label><div class="check-list"><label><input type="checkbox" id="rv">Pary/gazy</label><label><input type="checkbox" id="ra">Aerozol</label><label><input type="checkbox" id="rd">Pył</label><label><input type="checkbox" id="rs">Skóra</label><label><input type="checkbox" id="re">Oczy</label><label><input type="checkbox" id="ri">Połknięcie</label></div></div><div><label>Powierzchnia kontaktu ze skórą</label><select id="ssa"><option>Brak przewidywanego kontaktu</option><option>Mała: krople / końcówki palców</option><option>Średnia: jedna lub obie dłonie</option><option>Duża: dłonie, przedramiona lub większa powierzchnia</option></select></div><div><label>Czas na skórze</label><select id="sst"><option>Usuwane natychmiast</option><option>Do 15 min</option><option>15-60 min</option><option>Powyżej 60 min</option></select></div><div><label>Źródła zapłonu</label><select id="sig"><option>Brak / wyeliminowane</option><option>Możliwe</option><option>Obecne w pobliżu procesu</option></select></div><div><label>Awaria / rozlanie</label><select id="sem"><option>Mało prawdopodobna</option><option>Możliwa</option><option>Istotna / częste rozlania</option></select></div><div class="full"><h3>Środki organizacyjne faktycznie wdrożone</h3><div id="org" class="check-list"></div></div><div class="full"><label>Inne środki</label><textarea id="so"></textarea></div><div class="full"><button id="addS" class="primary">Dodaj scenariusz</button></div></div></div><div class="card"><div class="table-wrap"><table><thead><tr><th>Nazwa</th><th>Czynność</th><th>Proces</th><th>Ilość</th><th>Min/zmianę</th><th>Wentylacja</th><th></th></tr></thead><tbody id="sTable"></tbody></table></div></div></section>
-<section id="assessment" class="page"><div class="card"><div class="section">Krok 4 · wynik i raport</div><h2>Ocena stanowiskowa</h2><div class="grid"><div><label>Stanowisko</label><select id="aj"></select></div><div><label>Autor</label><input id="aa"></div><div><label>Data</label><input type="date" id="ad"></div><div><label>Termin przeglądu</label><input type="date" id="ard"></div><div><label>Numer / wersja</label><input id="ano"></div><div class="full"><label>Scenariusze i produkty</label><div id="as"></div></div><div class="full"><button id="gen" class="primary">Generuj ocenę</button></div></div><div id="result"></div><div id="exports" class="card" style="display:none"><h3>Gotowy dokument</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="htmlBtn">Pobierz HTML</button><button id="printBtn">Drukuj / PDF</button><button id="docxBtn" class="primary">Pobierz edytowalny DOCX</button><button id="jsonBtn">Pobierz JSON</button></div><div id="ei"></div></div></div></section></div>
-<script>
-const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const load=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch{return[]}},save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));let products=load('chemProducts'),jobs=load('chemJobs'),scenarios=load('chemScenarios'),last=null;
-const orgLabels={training:'Szkolenie pracowników',instruction:'Instrukcja pracy',sds:'Dostęp do KCh',noFood:'Zakaz jedzenia, picia i palenia',wash:'Możliwość mycia rąk',spill:'Procedura rozlania',waste:'Oznakowane odpady',emergency:'Postępowanie awaryjne',vent:'Aktualny przegląd wentylacji',ignition:'Kontrola źródeł zapłonu',storage:'Zasady przechowywania',access:'Dostęp ograniczony',gloves:'Zasady wymiany rękawic'};Object.entries(orgLabels).forEach(([k,v])=>$('org').insertAdjacentHTML('beforeend',`<label><input type="checkbox" data-org="${k}">${v}</label>`));
-$('nav').onclick=e=>{const b=e.target.closest('[data-page]');if(!b)return;document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===b.dataset.page));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));render()};
-const prompt=`Przeanalizuj załączoną kartę charakterystyki (KCh/SDS) i zwróć wyłącznie poprawny JSON, bez komentarza, bez objaśnień przed lub po JSON i bez bloków Markdown.
-
-ZASADY ODCZYTU:
-1. Nazwę produktu, producenta lub dostawcę pobierz z sekcji 1. Jeżeli występuje producent i osobny polski dystrybutor, producenta wpisz w manufacturer, a informację o dystrybutorze dodaj do warnings.
-2. Odczytaj CAŁĄ klasyfikację produktu lub mieszaniny z sekcji 2.1 oraz wszystkie elementy oznakowania z sekcji 2.2.
-3. Do hCodes wpisz wszystkie unikalne kody H dotyczące całego produktu, które występują w sekcji 2.1 LUB 2.2. Uwzględnij także kod obecny tylko przy klasie zagrożenia w sekcji 2.1, nawet jeżeli nie został powtórzony w wykazie zwrotów w sekcji 2.2.
-4. Do euhCodes wpisz wszystkie unikalne zwroty EUH dotyczące produktu z sekcji 2.2.
-5. Nie pobieraj do hCodes ani euhCodes kodów dotyczących wyłącznie składników z sekcji 3. Sekcję 16 wykorzystuj tylko pomocniczo do rozwinięcia treści kodów już przypisanych produktowi w sekcji 2, a nie do dodawania nowych kodów.
-6. Zachowaj pełne warianty kodów z literami, np. H350i, H360F, H360D, H360FD, H361f, H361d i H361fd. Zwróć kody wielkimi literami, bez duplikatów.
-7. Zalecenia organizacyjne, higieniczne, bezpieczne postępowanie i magazynowanie pobierz z sekcji 7, pomocniczo z sekcji 8. Nie twórz informacji o organizacji zakładu, których nie ma w KCh.
-8. Środki ochrony indywidualnej pobierz z sekcji 8.2. Podaj konkretnie rodzaj ochrony, materiał rękawic, grubość, czas przebicia, typ filtra i normę, jeżeli są podane.
-9. Techniczne środki kontroli pobierz z sekcji 8.2, np. wentylację ogólną, odciąg miejscowy, układ zamknięty lub utrzymywanie stężeń poniżej NDS/NDSCh.
-10. Stan skupienia produktu pobierz z sekcji 9. Jeżeli produkt jest aerozolem, a zawartość jest cieczą, physicalState ustaw na "Aerozol" i opisz rozbieżność w warnings.
-11. Datę aktualizacji i wersję KCh pobierz z nagłówka albo sekcji 16. Datę zwróć w formacie YYYY-MM-DD.
-12. Nie zgaduj. Brak danych oznacz jako null albo pustą tablicę.
-13. W warnings podaj rozbieżności, dane niepewne, brakujące sekcje oraz elementy wymagające ręcznej weryfikacji.
-14. Dla każdej grupy danych podaj stronę źródłową, jeżeli można ją ustalić.
-15. Przed zwróceniem JSON sprawdź ponownie sekcje 2.1 i 2.2 i upewnij się, że nie pominięto żadnego kodu H lub EUH dotyczącego całego produktu.
-
-Zwróć dokładnie tę strukturę:
-{
-  "productName": "",
-  "manufacturer": "",
-  "sdsVersion": "",
-  "revisionDate": "YYYY-MM-DD",
-  "physicalState": "Ciecz|Aerozol|Gaz|Ciało stałe|Pył",
-  "hCodes": [],
-  "euhCodes": [],
-  "sdsOrganisationalGuidance": [],
-  "ppe": [],
-  "technicalControls": [],
-  "sourcePages": {
-    "identity": null,
-    "classification": null,
-    "organisationalGuidance": null,
-    "ppe": null,
-    "technicalControls": null,
-    "physicalState": null,
-    "versionDate": null
-  },
-  "warnings": []
-}`;$('prompt').value=prompt;$('copyPrompt').onclick=async()=>{try{await navigator.clipboard.writeText(prompt);alert('Prompt skopiowany.')}catch{ $('prompt').select();document.execCommand('copy')}};
-$('applyJson').onclick=()=>{try{let t=$('cj').value.trim().replace(/^```json\s*/i,'').replace(/```$/,'');const d=JSON.parse(t),set=(id,v)=>{if(v!==null&&v!==undefined&&v!=='')$(id).value=Array.isArray(v)?v.join('\n'):v};set('pn',d.productName);set('pm',d.manufacturer);set('pv',d.sdsVersion);set('pd',d.revisionDate);set('ps',d.physicalState);set('ph',[...new Set((Array.isArray(d.hCodes)?d.hCodes:String(d.hCodes||'').split(/[,;\n]/)).map(x=>String(x).trim().toUpperCase()).filter(x=>/^H\d{3}[A-Z]{0,2}$/.test(x)))].join(', '));set('pe',[...new Set((Array.isArray(d.euhCodes)?d.euhCodes:String(d.euhCodes||'').split(/[,;\n]/)).map(x=>String(x).trim().toUpperCase()).filter(x=>/^EUH\d{3}[A-Z]?$/.test(x)))].join(', '));set('po',d.sdsOrganisationalGuidance);set('pp',d.ppe);set('pt',d.technicalControls);$('ci').innerHTML='<div class="notice ok">Dane wczytano. Sprawdź je z KCh.</div>'}catch(e){$('ci').innerHTML=`<div class="notice err">Błędny JSON: ${esc(e.message)}</div>`}};
-$('addP').onclick=()=>{const p={name:$('pn').value.trim(),manufacturer:$('pm').value.trim(),state:$('ps').value,version:$('pv').value,date:$('pd').value,h:$('ph').value,e:$('pe').value,ppe:$('pp').value,technical:$('pt').value,organisation:$('po').value};if(!p.name)return alert('Podaj nazwę.');products.push(p);save('chemProducts',products);render()};
-$('addJ').onclick=()=>{const j={name:$('jn').value.trim(),location:$('jl').value,workers:$('jw').value,description:$('jd').value};if(!j.name)return alert('Podaj nazwę.');jobs.push(j);save('chemJobs',jobs);render()};
-$('addS').onclick=()=>{const routes={vapour:$('rv').checked,aerosol:$('ra').checked,dust:$('rd').checked,skin:$('rs').checked,eyes:$('re').checked,ingestion:$('ri').checked};if(!Object.values(routes).some(Boolean))return alert('Wybierz drogę narażenia.');const org={};document.querySelectorAll('[data-org]').forEach(x=>org[x.dataset.org]=x.checked);const s={name:$('sn').value.trim(),method:$('sm').value,description:$('sd').value,containment:$('scon').value,release:$('sr').value,amountValue:+$('sav').value,amountUnit:$('sau').value,operationMinutes:+$('smin').value,operationsPerShift:+$('sops').value,daysPerWeek:+$('sdays').value,temperature:+$('stemp').value,vent:$('svent').value,levVerified:$('slev').value==='yes',routes,skinArea:$('ssa').value,skinTime:$('sst').value,ignition:$('sig').value,emergency:$('sem').value,organisational:org,additionalOrganisational:$('so').value};if(!s.name||s.amountValue<=0)return alert('Podaj nazwę i ilość.');scenarios.push(s);save('chemScenarios',scenarios);render()};
-document.onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;const a={p:products,j:jobs,s:scenarios}[b.dataset.del];a.splice(+b.dataset.i,1);save({p:'chemProducts',j:'chemJobs',s:'chemScenarios'}[b.dataset.del],a);render()};
-const bands={A:['H315','H319','H336'],B:['H302','H312','H332','H335','H371'],C:['H301','H311','H314','H317','H318','H331','H341','H361','H373'],D:['H300','H304','H310','H330','H351','H360','H370','H372'],E:['H334','H340','H350','H350I']};function hazard(h){let n=1;for(const c of h.match(/\bH\d{3}[A-Za-z]{0,2}\b/g)||[])for(const[k,v]of Object.entries(bands))if(v.includes(c.toUpperCase()))n=Math.max(n,{A:1,B:2,C:3,D:4,E:5}[k]);return n}
-const risk=x=>x>15?['Wysokie','high','🔴']:x>8?['Istotne','significant','🟠']:x>3?['Średnie','medium','🟡']:['Niskie','low','🟢'];function evaluate(s,ps){const hz=Math.max(...ps.map(p=>hazard(p.h))),state=Math.max(...ps.map(p=>({'Ciało stałe':1,Ciecz:2,Pył:4,Aerozol:4,Gaz:5}[p.state]||1))),rel={Niski:1,Średni:2,Wysoki:3}[s.release],mins=s.operationMinutes*s.operationsPerShift,dur=mins<=15?1:mins<=60?2:mins<=240?3:4,amt=((s.amountUnit==='ml'?s.amountValue/1000:s.amountUnit==='g'?s.amountValue/1000:s.amountValue)<=1?1:2),freq=s.daysPerWeek<=1?.6:s.daysPerWeek<=3?.85:1.15,con={'Proces otwarty':1,'Częściowo osłonięty':.8,'Zamknięty z okresowym otwieraniem':.55,'Całkowicie zamknięty':.25}[s.containment],vf={'Brak kontrolowanej wentylacji':1,'Wentylacja naturalna':.9,'Wentylacja ogólna mechaniczna':.75,'Wentylacja miejscowa przy źródle':.55,'Komora / dygestorium':.4,'Proces zamknięty z odciągiem':.3}[s.vent];let vent=(s.vent.includes('miejscowa')&&!s.levVerified)?Math.max(vf,.8):vf;const ia=s.routes.vapour||s.routes.aerosol||s.routes.dust,sa=s.routes.skin||s.routes.eyes,flamm=ps.some(p=>/H22\d|H280|H281/.test(p.h));const ii=ia?hz*((state+rel+dur+amt)/4)*freq:0,ir=ii*con*vent,ss={'Brak przewidywanego kontaktu':0,'Mała: krople / końcówki palców':1,'Średnia: jedna lub obie dłonie':2,'Duża: dłonie, przedramiona lub większa powierzchnia':3}[s.skinArea],st={'Usuwane natychmiast':.5,'Do 15 min':1,'15-60 min':2,'Powyżej 60 min':3}[s.skinTime],si=sa?hz*(ss+st)/2:0,fi=flamm?rel*amt*({'Brak / wyeliminowane':.5,'Możliwe':1,'Obecne w pobliżu procesu':1.5}[s.ignition]):0,fr=fi*con;const controls=[];if(con<1)controls.push(`${s.containment} × ${con}`);if(vent<1)controls.push(`${s.vent} × ${vent}`);if(mins<=15)controls.push('Czas do 15 min');if(s.daysPerWeek<=1)controls.push('Do 1 dnia/tydzień');const required=['training','instruction','sds','noFood','wash','spill','waste','emergency'];if(s.vent.includes('miejscowa'))required.push('vent');if(flamm)required.push('ignition','storage');const missing=required.filter(k=>!s.organisational[k]).map(k=>orgLabels[k]),actions=[];if(ia&&con===1)actions.push('Ograniczyć emisję przez osłonięcie lub zamknięcie procesu.');if(ia&&vent>=.9)actions.push('Rozważyć wentylację miejscową.');if(sa)actions.push('Zweryfikować dobór rękawic i ochrony oczu z sekcją 8 KCh.');if(flamm)actions.push('Kontrolować źródła zapłonu i zweryfikować ATEX.');missing.forEach(x=>actions.push(`Uzupełnić: ${x}.`));return{scenario:s,products:ps,hazardScore:hz,stateScore:state,releaseScore:rel,durationScore:dur,amountScore:amt,frequency:freq,containment:con,ventilation:vent,inhalationInitial:ii,inhalationResidual:ir,skinInitial:si,skinResidual:si,fireInitial:fi,fireResidual:fr,controls,actions,missing}}
-function row(name,a,b,active,controls,actions,calc){const r=risk(b);return`<tr class="${active?r[1]:'na'}"><td><b>${name}</b><br><small>${calc}</small></td><td>${active?`${risk(a)[2]} ${risk(a)[0]}<br><b>${a.toFixed(2)}</b>`:'Nie dotyczy'}</td><td>${controls.map(x=>`<span class="chip">${esc(x)}</span>`).join('')||'Brak'}</td><td>${active?`<span class="badge ${r[1]}">${r[2]} ${r[0]}</span><br><b>${b.toFixed(2)}</b>`:'Nie dotyczy'}</td><td>${actions.map(x=>`• ${esc(x)}`).join('<br>')||'Utrzymać środki'}</td></tr>`}
-function assessmentHtml(a){const s=a.scenario,ia=s.routes.vapour||s.routes.aerosol||s.routes.dust,sa=s.routes.skin||s.routes.eyes,fa=a.fireInitial>0;return`<section class="scenario-result"><h2>${esc(s.name)}</h2><p><b>Produkty:</b> ${a.products.map(p=>esc(p.name)).join(', ')} | <b>Czynność:</b> ${esc(s.method)}</p><div class="method"><b>Metoda i podstawa:</b> control banding inspirowane BAuA EMKG i HSE COSHH Essentials. Podstawa obowiązku: art. 226 Kodeksu pracy; rozporządzenie MZ z 30.12.2004 r.; dyrektywa 98/24/WE; REACH zał. II; CLP. Progi punktowe są modelem ChemRisk, nie NDS/NDSCh.</div><div class="table-wrap"><table class="risk-table"><thead><tr><th>Obszar i obliczenie</th><th>Przed środkami</th><th>Działania obniżające</th><th>Po środkach</th><th>Dalsze działania</th></tr></thead><tbody>${row('Inhalacja',a.inhalationInitial,a.inhalationResidual,ia,a.controls,a.actions,'zagrożenie × ekspozycja × częstotliwość')}${row('Skóra i oczy',a.skinInitial,a.skinResidual,sa,['ŚOI nie obniżają automatycznie wyniku'],a.actions,'zagrożenie × powierzchnia × czas')}${row('Pożar / wybuch',a.fireInitial,a.fireResidual,fa,a.controls,a.actions,'uwalnianie × ilość × zapłon')}</tbody></table></div><h3>Wartości przyjęte</h3><div class="table-wrap"><table><tbody><tr><td>Grupa zagrożenia</td><td>${a.hazardScore} pkt</td></tr><tr><td>Postać</td><td>${a.stateScore} pkt</td></tr><tr><td>Uwalnianie</td><td>${a.releaseScore} pkt</td></tr><tr><td>Czas</td><td>${a.durationScore} pkt</td></tr><tr><td>Ilość</td><td>${a.amountScore} pkt</td></tr><tr><td>Częstotliwość</td><td>× ${a.frequency}</td></tr><tr><td>Zamknięcie</td><td>× ${a.containment}</td></tr><tr><td>Wentylacja</td><td>× ${a.ventilation}</td></tr></tbody></table></div></section>`}
-$('gen').onclick=()=>{const j=jobs[+$('aj').value],selected=[...document.querySelectorAll('.pickS:checked')].map(x=>{const i=+x.value;return{scenario:scenarios[i],products:[...document.querySelectorAll(`.pickP[data-s="${i}"]:checked`)].map(y=>products[+y.value])}});if(!j||!selected.length||selected.some(x=>!x.products.length))return alert('Wybierz stanowisko, scenariusze i produkty.');const assessments=selected.map(x=>evaluate(x.scenario,x.products)),all=[...new Set(assessments.flatMap(x=>x.products))];$('result').innerHTML=`<div class="card"><h2>Ocena stanowiskowa: ${esc(j.name)}</h2>${assessments.map(assessmentHtml).join('')}<div class="notice warn">Każdy scenariusz oceniono oddzielnie. Wynik wymaga zatwierdzenia przez osobę kompetentną.</div></div>`;last={job:j,assessments,products:all,date:$('ad').value,reviewDate:$('ard').value,author:$('aa').value,documentNo:$('ano').value,generatedAt:new Date().toLocaleString('pl-PL'),resultHtml:$('result').innerHTML};$('exports').style.display='block'};
-function report(d){return`<!doctype html><meta charset="utf-8"><title>ChemRisk</title><style>body{font-family:Arial;max-width:1100px;margin:25px}table{width:100%;border-collapse:collapse;font-size:11px}td,th{border:1px solid #aaa;padding:6px}.low td{background:#e8f7ef}.medium td{background:#fff7d9}.significant td{background:#fff0dc}.high td{background:#fde8ea}.na td{background:#eee}.badge,.chip{font-weight:bold}.method{font-size:10px;background:#f3f6f9;padding:8px}.scenario-result{page-break-before:auto;margin-top:25px}h1,h2{color:#173b67}</style><h1>Ocena ryzyka chemicznego</h1><p><b>Stanowisko:</b> ${esc(d.job.name)} | <b>Data:</b> ${esc(d.date)} | <b>Autor:</b> ${esc(d.author)}</p>${d.resultHtml}<p><small>Wygenerowano ${esc(d.generatedAt)}. Dokument wymaga weryfikacji.</small></p>`}
-const dl=(content,type,name)=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};$('htmlBtn').onclick=()=>last&&dl(report(last),'text/html',`ChemRisk_${last.job.name}.html`);$('printBtn').onclick=()=>{if(!last)return;const w=open();w.document.write(report(last));w.document.close();setTimeout(()=>w.print(),300)};$('jsonBtn').onclick=()=>last&&dl(JSON.stringify(last,null,2),'application/json',`ChemRisk_${last.job.name}.json`);
-function crc32(b){let c=0xffffffff;for(const x of b){c^=x;for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0)}return(c^0xffffffff)>>>0}const u16=n=>[n&255,n>>>8&255],u32=n=>[n&255,n>>>8&255,n>>>16&255,n>>>24&255],cat=ps=>{const o=new Uint8Array(ps.reduce((s,p)=>s+p.length,0));let n=0;ps.forEach(p=>{o.set(p,n);n+=p.length});return o};function zip(fs){const e=new TextEncoder(),ls=[],cs=[];let off=0;for(const f of fs){const n=e.encode(f.name),d=e.encode(f.data),c=crc32(d),l=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0),...u16(0),...u16(0),...u16(0),...u32(c),...u32(d.length),...u32(d.length),...u16(n.length),...u16(0)]),lp=cat([l,n,d]);ls.push(lp);cs.push(cat([new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0),...u16(0),...u16(0),...u16(0),...u32(c),...u32(d.length),...u32(d.length),...u16(n.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),n]));off+=lp.length}const cd=cat(cs),end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(fs.length),...u16(fs.length),...u32(cd.length),...u32(off),...u16(0)]);return cat([...ls,cd,end])}
-const xe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c])),wp=t=>`<w:p><w:r><w:t xml:space="preserve">${xe(t)}</w:t></w:r></w:p>`,wc=(t,fill='')=>`<w:tc><w:tcPr>${fill?`<w:shd w:fill="${fill}"/>`:''}<w:tcMar><w:top w:w="80" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tcMar></w:tcPr>${wp(t)}</w:tc>`,wt=rows=>`<w:tbl><w:tblPr><w:tblBorders><w:top w:val="single" w:sz="4"/><w:left w:val="single" w:sz="4"/><w:bottom w:val="single" w:sz="4"/><w:right w:val="single" w:sz="4"/><w:insideH w:val="single" w:sz="3"/><w:insideV w:val="single" w:sz="3"/></w:tblBorders></w:tblPr>${rows.map(r=>`<w:tr>${r.map(x=>wc(x.text??x,x.fill)).join('')}</w:tr>`).join('')}</w:tbl>`;function pct(initial,residual){return initial>0?Math.max(0,Math.round((1-residual/initial)*100)):0}
-function levelText(value,active=true){if(!active)return'Nie dotyczy';const r=risk(value);return`${r[0]} (${Number(value||0).toFixed(2)})`}
-function levelFill(value,active=true){if(!active)return'E7E6E6';return{low:'D9EAD3',medium:'FFF2CC',significant:'FCE5CD',high:'F4CCCC'}[risk(value)[1]]||'E7E6E6'}
-function docXml(d){
- let b=wp('OCENA RYZYKA CHEMICZNEGO')+wt([
-  ['Stanowisko',d.job.name],['Lokalizacja',d.job.location||''],['Data oceny',d.date],['Termin przeglądu',d.reviewDate||'nie określono'],['Autor',d.author||'nie wskazano'],['Numer / wersja',d.documentNo||'dokument roboczy']
- ]);
- b+=wp('PRODUKTY UWZGLĘDNIONE W OCENIE');
- b+=wt([['Produkt','Producent','Stan','Wersja KCh','Data KCh','H / EUH'],...(d.products||[]).map(p=>[p.name,p.manufacturer||'',p.state||'',p.version||'',p.date||'',[p.h,p.e].filter(Boolean).join('; ')])]);
- for(const a of d.assessments){
-  const s=a.scenario||{}, inhalationActive=Boolean(s.routes?.vapour||s.routes?.aerosol||s.routes?.dust), skinActive=Boolean(s.routes?.skin||s.routes?.eyes), fireActive=(a.fireInitial||0)>0;
-  const technicalControls=a.controls&&a.controls.length?a.controls:['Nie uwzględniono potwierdzonych środków technicznych obniżających wynik'];
-  const inhalationActions=(a.actions||[]).filter(x=>/emisj|wentyl|odciąg|zamknię|inhal/i.test(x));
-  const skinActions=(a.actions||[]).filter(x=>/rękaw|ochrony oczu|skór/i.test(x));
-  const fireActions=(a.actions||[]).filter(x=>/zapłon|ATEX|pożar|przechowy/i.test(x));
-  const implemented=Object.entries(s.organisational||{}).filter(([,v])=>v).map(([k])=>orgLabels[k]||k);
-  b+=wp(`${s.name||'Scenariusz'} – ${s.method||''}`);
-  b+=wp(`Produkty: ${(a.products||[]).map(p=>p.name).join(', ')}`);
-  b+=wp(`Opis czynności: ${s.description||'brak'}`);
-  b+=wp('WYNIK PRZED I PO ZASTOSOWANYCH ŚRODKACH');
-  b+=wt([
-   ['Obszar','Ryzyko przed środkami','Zastosowane środki i współczynniki','Widoczne obliczenie / wpływ','Ryzyko po środkach','Dalsze działania'],
-   [
-    'Inhalacja',
-    {text:levelText(a.inhalationInitial,inhalationActive),fill:levelFill(a.inhalationInitial,inhalationActive)},
-    inhalationActive?technicalControls.join('; '):'Nie dotyczy',
-    inhalationActive?`${a.inhalationInitial.toFixed(2)} × ${a.containment} × ${a.ventilation} = ${a.inhalationResidual.toFixed(2)}; redukcja modelowa ${pct(a.inhalationInitial,a.inhalationResidual)}%`:'Nie dotyczy',
-    {text:levelText(a.inhalationResidual,inhalationActive),fill:levelFill(a.inhalationResidual,inhalationActive)},
-    inhalationActions.join('; ')||'Utrzymać środki i prowadzić okresową weryfikację'
-   ],
-   [
-    'Skóra i oczy',
-    {text:levelText(a.skinInitial,skinActive),fill:levelFill(a.skinInitial,skinActive)},
-    skinActive?'ŚOI i higiena pokazane oddzielnie. Brak automatycznego współczynnika redukcji bez potwierdzenia doboru, czasu przebicia, wymiany i stosowania.':'Nie dotyczy',
-    skinActive?`${a.skinInitial.toFixed(2)} × 1,00 = ${a.skinResidual.toFixed(2)}; redukcja modelowa 0%`:'Nie dotyczy',
-    {text:levelText(a.skinResidual,skinActive),fill:levelFill(a.skinResidual,skinActive)},
-    skinActions.join('; ')||'Zweryfikować dobór ŚOI z sekcją 8 KCh'
-   ],
-   [
-    'Pożar / wybuch',
-    {text:levelText(a.fireInitial,fireActive),fill:levelFill(a.fireInitial,fireActive)},
-    fireActive?`Stopień zamknięcia procesu: × ${a.containment}; potwierdzone działania: ${technicalControls.join('; ')}`:'Nie rozpoznano kodów palności',
-    fireActive?`${a.fireInitial.toFixed(2)} × ${a.containment} = ${a.fireResidual.toFixed(2)}; redukcja modelowa ${pct(a.fireInitial,a.fireResidual)}%`:'Nie dotyczy',
-    {text:levelText(a.fireResidual,fireActive),fill:levelFill(a.fireResidual,fireActive)},
-    fireActions.join('; ')||'Zweryfikować sekcje 2, 7 i 9 KCh oraz potrzebę oceny ATEX'
-   ]
-  ]);
-  b+=wp('WARTOŚCI PRZYJĘTE DO OCENY');
-  b+=wt([
-   ['Parametr','Wartość / punktacja','Podstawa przyjęcia'],
-   ['Grupa zagrożenia',`${a.hazardScore} pkt`,'Najwyższa grupa wynikająca ze zwrotów H wybranych produktów'],
-   ['Postać / możliwość unoszenia',`${a.stateScore} pkt`,(a.products||[]).map(p=>p.state).join(', ')],
-   ['Potencjał uwalniania',`${a.releaseScore} pkt`,s.release||''],
-   ['Łączny czas na zmianę',`${a.durationScore} pkt`,`${(s.operationMinutes||0)*(s.operationsPerShift||0)} min`],
-   ['Ilość na operację',`${a.amountScore} pkt`,`${s.amountValue||''} ${s.amountUnit||''}`],
-   ['Częstotliwość',`× ${a.frequency}`,`${s.daysPerWeek||''} dni/tydzień`],
-   ['Stopień zamknięcia',`× ${a.containment}`,s.containment||''],
-   ['Wentylacja',`× ${a.ventilation}`,`${s.vent||''}${s.vent?.includes('miejscowa')&&!s.levVerified?'; brak potwierdzenia skuteczności':''}`]
-  ]);
-  b+=wp('ŚRODKI ORGANIZACYJNE POTWIERDZONE NA STANOWISKU');
-  b+=wp(implemented.length?implemented.join('; '):'Nie potwierdzono żadnego środka organizacyjnego.');
-  b+=wp('BRAKI I DZIAŁANIA DO REALIZACJI');
-  b+=wp((a.actions&&a.actions.length)?a.actions.join('; '):'Utrzymać środki i prowadzić okresowy przegląd oceny.');
-  b+=wp('UWAGA O REDUKCJI MODELOWEJ');
-  b+=wp('Procent redukcji oznacza zmianę punktacji w modelu przesiewowym ChemRisk. Nie jest wynikiem pomiaru stężenia i nie potwierdza dotrzymania NDS lub NDSCh. ŚOI i ogólne środki organizacyjne nie obniżają automatycznie punktacji bez potwierdzenia ich skuteczności.');
- }
- b+=wp('METODA I PODSTAWA PRAWNA');
- b+=wp('Metoda przesiewowa control banding inspirowana BAuA EMKG i HSE COSHH Essentials. Ocenę prowadzono oddzielnie dla inhalacji, skóry i oczu oraz pożaru i wybuchu. Podstawa obowiązku: art. 226 Kodeksu pracy; rozporządzenie Ministra Zdrowia z 30 grudnia 2004 r. w sprawie BHP związanej z występowaniem czynników chemicznych w miejscu pracy; dyrektywa 98/24/WE; REACH, załącznik II; rozporządzenie CLP. Punkty i progi są wewnętrznym modelem przesiewowym ChemRisk, a nie wartością NDS/NDSCh ani normą prawną.');
- b+=wp('Dokument wymaga weryfikacji i zatwierdzenia przez osobę kompetentną. Nie zastępuje badań i pomiarów, oceny skuteczności wentylacji ani wymaganej dokumentacji ochrony przeciwwybuchowej.');
- b+=wt([['Sporządził(a)','Zatwierdził(a)'],['Data i podpis','Data i podpis']]);
- b+='<w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="600" w:right="500" w:bottom="600" w:left="500"/></w:sectPr>';
- return`<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${b}</w:body></w:document>`
+:root{
+  --navy:#0b1f33;--blue:#125994;--blue2:#237bc4;--cyan:#199ca3;
+  --green:#137a52;--amber:#a86200;--orange:#b84c00;--red:#b02a37;
+  --ink:#162536;--muted:#5c6f82;--line:#d6e0ea;--bg:#eef3f8;
+  --card:#ffffff;--shadow:0 10px 30px rgba(11,31,51,.08);--radius:16px;
+  font-family:"Segoe UI",Inter,system-ui,Arial,sans-serif;color:var(--ink);background:var(--bg)
 }
-function docx(d){return zip([{name:'[Content_Types].xml',data:'<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'},{name:'_rels/.rels',data:'<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'},{name:'word/document.xml',data:docXml(d)}])}
-$('docxBtn').onclick=()=>last&&dl(docx(last),'application/vnd.openxmlformats-officedocument.wordprocessingml.document',`ChemRisk_${last.job.name}.docx`);
-function render(){$('pc').textContent=products.length;$('jc').textContent=jobs.length;$('sc').textContent=scenarios.length;$('rc').textContent=products.filter(p=>!p.date||(Date.now()-new Date(p.date))/31557600000>=5).length;$('pTable').innerHTML=products.map((p,i)=>`<tr><td>${esc(p.name)}</td><td>${esc(p.manufacturer)}</td><td>${p.state}</td><td>${p.version}</td><td>${p.date}</td><td>${esc([p.h,p.e].filter(Boolean).join(', '))}</td><td><button class="danger" data-del="p" data-i="${i}">Usuń</button></td></tr>`).join('');$('jTable').innerHTML=jobs.map((j,i)=>`<tr><td>${esc(j.name)}</td><td>${esc(j.location)}</td><td>${j.workers}</td><td><button class="danger" data-del="j" data-i="${i}">Usuń</button></td></tr>`).join('');$('sTable').innerHTML=scenarios.map((s,i)=>`<tr><td>${esc(s.name)}</td><td>${s.method}</td><td>${s.containment}</td><td>${s.amountValue} ${s.amountUnit}</td><td>${s.operationMinutes*s.operationsPerShift}</td><td>${s.vent}</td><td><button class="danger" data-del="s" data-i="${i}">Usuń</button></td></tr>`).join('');$('aj').innerHTML=jobs.map((j,i)=>`<option value="${i}">${esc(j.name)}</option>`).join('');$('as').innerHTML=scenarios.map((s,i)=>`<div class="scenario-box"><label><input type="checkbox" class="pickS" value="${i}"> <b>${esc(s.name)}</b></label><small>${s.method} | ${s.vent}</small><div class="check-list">${products.map((p,j)=>`<label><input type="checkbox" class="pickP" data-s="${i}" value="${j}">${esc(p.name)}</label>`).join('')}</div></div>`).join('')||'<div class="notice warn">Dodaj scenariusze.</div>'}$('ad').value=$('ad').value||new Date().toISOString().slice(0,10);render();
-</script></body></html>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 0% 0%,rgba(25,156,163,.12),transparent 32%),radial-gradient(circle at 100% 0%,rgba(35,123,196,.14),transparent 30%),var(--bg)}
+.app{max-width:1280px;margin:auto;padding:20px 20px 60px}
+header{position:relative;overflow:hidden;background:linear-gradient(130deg,#0a243e,#125994 60%,#168691);color:#fff;padding:26px 30px;border-radius:22px;box-shadow:0 16px 40px rgba(10,36,62,.22)}
+header h1{margin:0 0 6px;font-size:clamp(26px,3.5vw,40px);letter-spacing:-1px}
+header p{margin:0;max-width:860px;color:#e4f1fc;line-height:1.5;font-size:14.5px}
+.head-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.brand{display:flex;gap:14px;align-items:center}
+.brandmark{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);font-size:24px;flex-shrink:0}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.22);font-size:12px}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap}
+.head-actions button{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.28);font-size:12.5px;padding:8px 12px}
+.head-actions button:hover{background:rgba(255,255,255,.26)}
+
+nav{position:sticky;top:10px;z-index:20;display:flex;gap:8px;margin:16px 0 18px;padding:7px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:15px;box-shadow:0 8px 24px rgba(11,31,51,.09);backdrop-filter:blur(12px);overflow-x:auto}
+nav button{display:flex;align-items:center;gap:8px;padding:10px 15px;border-radius:11px;background:transparent;color:#33495e;font-weight:700;font-size:13.5px}
+nav button .step-no{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e3ecf4;color:var(--navy);font-size:12px}
+nav button.active{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 6px 14px rgba(18,89,148,.28)}
+nav button.active .step-no{background:rgba(255,255,255,.24);color:#fff}
+
+.page{display:none}
+.page.active{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:14px 0;box-shadow:var(--shadow)}
+.card h2{margin:0 0 14px;font-size:19px;color:var(--navy)}
+.card h3{margin:0 0 10px;font-size:15.5px;color:#1b3b5a}
+.section-kicker{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.75px;color:var(--blue);margin-bottom:5px}
+.muted{color:var(--muted);font-size:13px;line-height:1.45}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.full{grid-column:1/-1}
+
+label{display:block;font-weight:700;margin-bottom:5px;color:#273d52;font-size:12.5px}
+input,select,textarea{width:100%;padding:10px 11px;border:1px solid #c6d3e0;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:13.5px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(18,89,148,.16)}
+textarea{resize:vertical;line-height:1.45}
+input[type="checkbox"]{width:16px;height:16px;accent-color:var(--blue);flex-shrink:0}
+
+button,a.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font:inherit;font-size:13.5px;font-weight:700;border:0;border-radius:10px;padding:10px 15px;cursor:pointer;background:#e6eef5;color:#1e344a;text-decoration:none;transition:.15s;white-space:nowrap}
+button:hover,a.btn:hover{transform:translateY(-1px);filter:brightness(.97)}
+button.primary,a.btn.primary{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 5px 14px rgba(18,89,148,.24)}
+button.success{background:linear-gradient(135deg,#127a51,#1a9c69);color:#fff;box-shadow:0 5px 14px rgba(18,122,81,.24)}
+button.warn-btn{background:#fff3d6;color:#784a00;border:1px solid #ecc67b}
+button.danger{background:#fff0f2;color:#9b222e;border:1px solid #f2c3c8}
+button.sm{padding:6px 10px;font-size:12px;border-radius:8px}
+.btn-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:10px}
+
+.preset-bar{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 14px}
+.preset-btn{background:#f0f6fb;color:#174770;border:1px solid #cbe0f2;font-size:12px;padding:7px 11px;border-radius:999px;font-weight:700}
+.preset-btn:hover{background:#dfeefb}
+
+.check-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px}
+.check-item{display:flex;align-items:flex-start;gap:8px;padding:7px 9px;border:1px solid #e3ebf2;border-radius:9px;background:#fafcfe;font-weight:500;font-size:13px;cursor:pointer;margin:0}
+.check-item:hover{background:#f0f6fc}
+
+.notice{padding:12px 14px;border-radius:11px;margin:10px 0;border-left:4px solid #7d92a6;background:#f3f6f9;font-size:13.5px;line-height:1.45}
+.notice.ok{background:#e8f7f0;color:#11573c;border-left-color:var(--green)}
+.notice.warn{background:#fff6e0;color:#6c4605;border-left-color:#e09a1e}
+.notice.err{background:#fdecef;color:#8a1f2b;border-left-color:var(--red)}
+.notice.info{background:#eaf4fc;color:#134770;border-left-color:var(--blue2)}
+
+.kpi-card{position:relative;overflow:hidden;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:#fff}
+.kpi-card:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(var(--blue2),var(--cyan))}
+.kpi-card.alert:before{background:var(--red)}
+.kpi-val{font-size:30px;font-weight:800;color:var(--navy);line-height:1.1}
+.kpi-lbl{font-size:12.5px;color:var(--muted);margin-top:4px;font-weight:600}
+
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:10px}
+table{width:100%;border-collapse:separate;border-spacing:0;min-width:740px;background:#fff;font-size:13px}
+th,td{text-align:left;padding:10px 11px;border-bottom:1px solid #e7edf3;vertical-align:top}
+th{background:#edf3f8;color:#395066;font-size:11px;text-transform:uppercase;letter-spacing:.55px;font-weight:800}
+
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.b-low{background:#d4f3e3;color:#12593a}
+.b-med{background:#fceca8;color:#6a4b00}
+.b-sig{background:#ffd7ad;color:#7c3800}
+.b-high{background:#fac2c8;color:#871c28}
+.b-na{background:#e8eef4;color:#526374}
+.b-crit{background:#b02a37;color:#fff}
+
+.row-low td{background:#effaf4}
+.row-med td{background:#fffbeb}
+.row-sig td{background:#fff4e8}
+.row-high td{background:#fef0f2}
+.row-na td{background:#f6f8fa;color:#627384}
+
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:#e6f0f8;color:#194870;font-size:12px;font-weight:700;margin:2px}
+.chip.pdf{background:#e7f6f4;color:#0e5f61;border:1px solid #bce3df}
+.chip.lib{background:#ede9fe;color:#4a2f91;border:1px solid #d4c8fa}
+.chip button{padding:0 4px;background:transparent;color:inherit;font-size:13px;border-radius:50%}
+
+.scen-item{border:1px solid #cddae7;border-radius:14px;padding:14px 16px;margin:10px 0;background:linear-gradient(160deg,#ffffff,#f6fafe)}
+.scen-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.details-box summary{cursor:pointer;font-weight:700;color:var(--blue);font-size:13.5px;padding:4px 0}
+.code-area{font-family:Consolas,"Courier New",monospace;font-size:12.5px;background:#f7fafc}
+.info-tip{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--blue2);color:#fff;font-size:10.5px;cursor:help;margin-left:4px;vertical-align:middle}
+.split-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+
+@media(max-width:920px){.grid-3,.grid-4,.check-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.grid,.grid-3,.grid-4,.check-grid{grid-template-columns:1fr}.app{padding:12px 12px 48px}}
+@media print{
+  nav,.no-print{display:none!important}
+  body{background:#fff}
+  .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header>
+  <div class="head-row">
+    <div class="brand">
+      <div class="brandmark">⚗</div>
+      <div>
+        <h1>ChemRisk v3</h1>
+        <p>Ocena ryzyka chemicznego „1-Pass Hybrid”: wpisujesz warunki rzeczywiste → 1 kurs do Microsoft 365 Copilot z plikami KCh → silnik przelicza 4 tory ryzyka i składa gotowy raport DOCX oraz 1-stronicową Kartę Stanowiskową.</p>
+      </div>
+    </div>
+    <div class="head-actions no-print">
+      <button id="exportBackupBtn" title="Zapisz bibliotekę KCh, ustawienia i bieżący projekt do pliku">💾 Zapisz bazę (.json)</button>
+      <button id="importBackupBtn" title="Wczytaj zapisaną wcześniej bazę z pliku">📂 Wczytaj bazę</button>
+      <input type="file" id="importBackupFile" accept=".json" style="display:none">
+    </div>
+  </div>
+  <div class="pill-row">
+    <span class="pill">Model EMKG / COSHH Essentials (4 tory)</span>
+    <span class="pill">CLP + CMR/Repro 2024 + ATEX</span>
+    <span class="pill">100% offline · bez API</span>
+    <span class="pill" id="libBadge">Biblioteka KCh: 0 produktów</span>
+  </div>
+</header>
+
+<nav id="nav" class="no-print">
+  <button class="active" data-page="step1"><span class="step-no">1</span> Warunki pracy i czynności</button>
+  <button data-page="step2"><span class="step-no">2</span> Prompt → Copilot → JSON</button>
+  <button data-page="step3"><span class="step-no">3</span> Weryfikacja i Ocena</button>
+  <button data-page="step4"><span class="step-no">4</span> Biblioteka KCh i Ustawienia</button>
+</nav>
+
+<!-- ===================== KROK 1: WARUNKI PRACY ===================== -->
+<section id="step1" class="page active">
+
+  <div class="card">
+    <div class="section-kicker">Krok 1A · Dane stanowiska i metryczka oceny</div>
+    <h2>Stanowisko pracy</h2>
+    <div class="grid-3">
+      <div><label>Nazwa stanowiska *</label><input id="jobName" placeholder="np. Lakiernik / Pracownik utrzymania ruchu"></div>
+      <div><label>Lokalizacja / Wydział *</label><input id="jobLoc" placeholder="np. Hala B, lakiernia"></div>
+      <div><label>Liczba pracowników</label><input type="number" id="jobWorkers" min="1" value="1"></div>
+      <div><label>Data oceny</label><input type="date" id="assessDate"></div>
+      <div><label>Planowana data przeglądu</label><input type="date" id="reviewDate"></div>
+      <div><label>Numer dokumentu</label><input id="docNumber" placeholder="np. ORCh/2026/01"></div>
+      <div class="full"><label>Krótki opis ogólny prac na stanowisku</label><textarea id="jobDesc" rows="2" placeholder="np. Przygotowanie powierzchni detali stalowych, odtłuszczanie, malowanie natryskowe i mycie pistoletu."></textarea></div>
+      <div class="full">
+        <label>Grupy szczególnego ryzyka obecne na stanowisku</label>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" id="grpPregnant"> Kobiety w ciąży lub karmiące piersią</label>
+          <label class="check-item"><input type="checkbox" id="grpYouth"> Pracownicy młodociani</label>
+          <label class="check-item"><input type="checkbox" id="grpSingle"> Praca w pojedynkę (ryzyko braku pomocy przy wypadku)</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-kicker">Krok 1B · Dodaj czynność (scenariusz narażenia)</div>
+    <h2>Dodaj czynność z użyciem chemikaliów</h2>
+    <p class="muted">Zacznij od kliknięcia presetu — wypełni typowe parametry techniczne. Uzupełnij głównie <b>ilość, czas, wentylację, faktyczne ŚOI oraz pliki KCh</b>. Każdą kolejną czynność (np. odtłuszczanie, potem malowanie) dodaj osobno.</p>
+
+    <div class="preset-bar" id="presetBar"></div>
+
+    <div class="grid-3">
+      <div><label>Nazwa czynności *</label><input id="sName" placeholder="np. Odtłuszczanie detali zmywaczem"></div>
+      <div>
+        <label>Rodzaj czynności</label>
+        <select id="sMethod">
+          <option>Ręczne nakładanie / przecieranie</option>
+          <option>Mycie / odtłuszczanie</option>
+          <option>Natrysk / rozpylanie</option>
+          <option>Przelewanie / dozowanie</option>
+          <option>Mieszanie / przygotowanie kąpieli</option>
+          <option>Mycie zanurzeniowe</option>
+          <option>Przesypywanie / dozowanie proszku</option>
+          <option>Smarowanie punktowe</option>
+          <option>Podgrzewanie / obróbka termiczna</option>
+          <option>Konserwacja / czyszczenie sprzętu</option>
+          <option>Inna czynność</option>
+        </select>
+      </div>
+      <div>
+        <label>Stopień zamknięcia procesu</label>
+        <select id="sContainment">
+          <option value="open">Proces otwarty</option>
+          <option value="partial">Częściowo osłonięty / kabina</option>
+          <option value="closed_open">Zamknięty z okresowym otwieraniem</option>
+          <option value="closed">Całkowicie zamknięty</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Potencjał uwalniania</label>
+        <select id="sRelease">
+          <option value="low">Niski (punktowe, wolne parowanie)</option>
+          <option value="medium" selected>Średni (pędzel, szmatka, przelewanie)</option>
+          <option value="high">Wysoki (natrysk, pył, podgrzewanie, mieszanie)</option>
+        </select>
+      </div>
+      <div><label>Ilość produktu na operację</label><input type="number" id="sAmt" min="0" step="0.01" value="200"></div>
+      <div>
+        <label>Jednostka</label>
+        <select id="sUnit"><option value="ml">ml</option><option value="l">l</option><option value="g">g</option><option value="kg">kg</option></select>
+      </div>
+
+      <div><label>Czas 1 operacji [min]</label><input type="number" id="sMin" min="0.5" step="0.5" value="15"></div>
+      <div><label>Liczba operacji na zmianę</label><input type="number" id="sOps" min="1" value="2"></div>
+      <div><label>Dni w tygodniu</label><input type="number" id="sDays" min="0.5" max="7" step="0.5" value="5"></div>
+
+      <div><label>Temperatura procesu / powierzchni [°C]</label><input type="number" id="sTemp" value="20"></div>
+      <div>
+        <label>Wentylacja w miejscu pracy</label>
+        <select id="sVent">
+          <option value="none">Brak kontrolowanej wentylacji</option>
+          <option value="natural">Wentylacja naturalna / praca na zewnątrz</option>
+          <option value="general">Wentylacja ogólna mechaniczna</option>
+          <option value="lev">Wentylacja miejscowa przy źródle (odciąg)</option>
+          <option value="booth">Kabina lakiernicza / dygestorium</option>
+          <option value="closed_ext">Instalacja zamknięta z odciągiem</option>
+        </select>
+      </div>
+      <div>
+        <label>Skuteczność odciągu / kabiny potwierdzona pomiarowo?</label>
+        <select id="sLevOk">
+          <option value="no">Nie / brak pomiaru / nie dotyczy</option>
+          <option value="yes">Tak — aktualny protokół skuteczności</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Powierzchnia kontaktu ze skórą</label>
+        <select id="sSkinArea">
+          <option value="none">Brak przewidywanego kontaktu</option>
+          <option value="small" selected>Mała: krople / końcówki palców</option>
+          <option value="medium">Średnia: jedna lub obie dłonie</option>
+          <option value="large">Duża: dłonie, przedramiona lub więcej</option>
+        </select>
+      </div>
+      <div>
+        <label>Czas pozostawania na skórze</label>
+        <select id="sSkinTime">
+          <option value="immediate">Usuwane natychmiast</option>
+          <option value="15" selected>Do 15 min</option>
+          <option value="60">15–60 min</option>
+          <option value="over60">Powyżej 60 min</option>
+        </select>
+      </div>
+      <div>
+        <label>Źródła zapłonu / ładunki elektrostatyczne</label>
+        <select id="sIgn">
+          <option value="present">Obecne (iskry, gorące powierzchnie, sprzęt nie-Ex)</option>
+          <option value="possible" selected>Możliwe / niezweryfikowane</option>
+          <option value="controlled">Kontrolowane (brak źródeł, uziemienie, strefa Ex)</option>
+        </select>
+      </div>
+
+      <div class="full">
+        <label>Przewidywane drogi narażenia</label>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" id="rVap" checked> Inhalacja — pary / gazy</label>
+          <label class="check-item"><input type="checkbox" id="rAer"> Inhalacja — aerozol / mgła</label>
+          <label class="check-item"><input type="checkbox" id="rDust"> Inhalacja — pył</label>
+          <label class="check-item"><input type="checkbox" id="rSkin" checked> Kontakt ze skórą</label>
+          <label class="check-item"><input type="checkbox" id="rEye" checked> Oczy (ryzyko odprysku / oparów)</label>
+          <label class="check-item"><input type="checkbox" id="rIng"> Połknięcie (np. brak higieny rąk)</label>
+        </div>
+      </div>
+
+      <div class="full">
+        <label>Faktycznie stosowane ŚOI na tym stanowisku (do analizy luk z Sekcją 8 KCh)</label>
+        <div class="check-grid" id="ppeChecks">
+          <label class="check-item"><input type="checkbox" value="Rękawice nitrylowe"> Rękawice nitrylowe</label>
+          <label class="check-item"><input type="checkbox" value="Rękawice neoprenowe / butylowe / Viton"> Rękawice butylowe / neoprenowe / Viton</label>
+          <label class="check-item"><input type="checkbox" value="Rękawice lateksowe / robocze (brak odporności chem.)"> Rękawice zwykłe / lateksowe</label>
+          <label class="check-item"><input type="checkbox" value="Okulary ochronne otwarte (EN 166)"> Okulary ochronne (EN 166)</label>
+          <label class="check-item"><input type="checkbox" value="Gogle szczelne lub przyłbica"> Gogle szczelne / przyłbica</label>
+          <label class="check-item"><input type="checkbox" value="Półmaska przeciwpyłowa FFP2/FFP3"> Półmaska przeciwpyłowa FFP2/FFP3</label>
+          <label class="check-item"><input type="checkbox" value="Półmaska z pochłaniaczem (np. A1/A2/ABEK)"> Półmaska z pochłaniaczem (A/ABEK)</label>
+          <label class="check-item"><input type="checkbox" value="Maska pełnotwarzowa / aparat nawiewowy"> Maska pełnotwarzowa / nawiew</label>
+          <label class="check-item"><input type="checkbox" value="Odzież ochronna chemoodporna / fartuch"> Odzież chemoodporna / fartuch</label>
+        </div>
+        <input id="sPpeCustom" style="margin-top:8px" placeholder="Dodatkowe szczegóły ŚOI (np. grubość rękawic 0,4 mm, typ filtra A2P3, częstotliwość wymiany)">
+      </div>
+
+      <div class="full">
+        <label>Środki organizacyjne i ratunkowe potwierdzone na stanowisku</label>
+        <div class="check-grid" id="orgChecks">
+          <label class="check-item"><input type="checkbox" value="Aktualne KCh dostępne na stanowisku" checked> KCh dostępne dla pracowników</label>
+          <label class="check-item"><input type="checkbox" value="Instrukcja bezpiecznej pracy przy stanowisku"> Instrukcja stanowiskowa na miejscu</label>
+          <label class="check-item"><input type="checkbox" value="Myjka do oczu / prysznic bezpieczeństwa w zasięgu"> Myjka do oczu / prysznic w zasięgu</label>
+          <label class="check-item"><input type="checkbox" value="Zestaw sorpcyjny do usuwania rozlań"> Sorbent / zestaw na rozlania</label>
+          <label class="check-item"><input type="checkbox" value="Oznakowane i zamykane pojemniki robocze" checked> Szczelne, opisane pojemniki</label>
+          <label class="check-item"><input type="checkbox" value="Potwierdzone szkolenie z pracy z chemikaliami" checked> Szkolenie stanowiskowe BHP</label>
+          <label class="check-item"><input type="checkbox" value="Aktualne pomiary NDS/NDSCh na stanowisku"> Aktualne pomiary NDS/NDSCh</label>
+          <label class="check-item"><input type="checkbox" value="Węzeł higieniczny (mycie rąk, szatnia brudna/czysta)" checked> Węzeł higieniczny i zakaz jedzenia</label>
+          <label class="check-item"><input type="checkbox" value="Wydzielona, wentylowana szafa / magazyn chemikaliów"> Szafa / magazyn z wanną wychwytową</label>
+        </div>
+      </div>
+
+      <div class="full">
+        <label>Produkty chemiczne (KCh) używane w tej czynności *</label>
+        <div class="grid">
+          <div style="background:#f5f9fc;padding:12px;border-radius:11px;border:1px solid #d5e2ee">
+            <label>A. Wskaż nowe pliki PDF (odczytam tylko ich nazwy do promptu)</label>
+            <input type="file" id="sPdfPicker" accept=".pdf" multiple>
+            <div class="btn-row" style="margin-top:8px">
+              <input id="sManualProd" placeholder="Lub wpisz nazwę produktu / pliku KCh" style="flex:1;min-width:160px">
+              <button type="button" id="addManualProdBtn" class="sm">+ Dodaj nazwę</button>
+            </div>
+          </div>
+          <div style="background:#f7f5fe;padding:12px;border-radius:11px;border:1px solid #ddd6fe">
+            <label>B. Lub wybierz już zapamiętany produkt z Biblioteki KCh</label>
+            <div style="display:flex;gap:8px">
+              <select id="sLibSelect" style="flex:1"></select>
+              <button type="button" id="addLibProdBtn" class="sm">+ Dodaj z biblioteki</button>
+            </div>
+            <div class="muted" style="margin-top:6px">Produkty z biblioteki nie wymagają ponownego załączania PDF w Copilot.</div>
+          </div>
+        </div>
+        <div id="sProdChips" style="margin-top:10px;min-height:28px"></div>
+      </div>
+
+      <div class="full">
+        <label>Dodatkowe uwagi praktyczne do tej czynności (opcjonalnie)</label>
+        <textarea id="sNotes" rows="2" placeholder="np. Pracownik pochyla się nad detalem; w pobliżu pracuje szlifierka kątowa; produkt przelewany z kanistra 20 l."></textarea>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" id="addScenarioBtn" class="primary">➕ Dodaj czynność do listy</button>
+      <button type="button" id="cancelEditBtn" style="display:none">Anuluj edycję</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-kicker">Lista dodanych czynności na stanowisku</div>
+    <h2>Scenariusze w tej ocenie (<span id="scenCount">0</span>)</h2>
+    <div id="scenarioList"></div>
+    <div class="split-bar">
+      <div class="muted" id="step1Status">Dodaj przynajmniej jedną czynność z przypisanym produktem.</div>
+      <button type="button" id="goStep2Btn" class="primary">Przejdź do Kroku 2: Generuj Master Prompt →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== KROK 2: PROMPT -> COPILOT -> JSON ===================== -->
+<section id="step2" class="page">
+  <div class="card">
+    <div class="section-kicker">Krok 2A · Jeden kurs do Microsoft 365 Copilot</div>
+    <h2>Master Prompt (warunki + lista KCh)</h2>
+    <div id="copilotChecklist"></div>
+
+    <div class="btn-row" style="margin-bottom:10px">
+      <button type="button" id="copyMasterPromptBtn" class="primary">📋 Kopiuj Master Prompt</button>
+      <a class="btn" href="https://m365.cloud.microsoft/chat" target="_blank" rel="noopener">↗ Otwórz Microsoft 365 Copilot</a>
+      <button type="button" id="offlineRunBtn" class="warn-btn" title="Gdy wszystkie produkty są już w bibliotece KCh">⚡ Policz bez Copilota (tryb offline)</button>
+    </div>
+
+    <textarea id="masterPromptBox" class="code-area" rows="13" readonly></textarea>
+  </div>
+
+  <div class="card">
+    <div class="section-kicker">Krok 2B · Wklej odpowiedź z Copilota</div>
+    <h2>Wczytaj zwrotny JSON i przelicz ocenę</h2>
+    <p class="muted">Wklej całą odpowiedź z Copilota — parser automatycznie wytnie sam blok JSON nawet jeśli Copilot dopisał komentarz przed lub po nim. Ryzyko zostanie przeliczone wyłącznie przez deterministyczny silnik ChemRisk.</p>
+
+    <textarea id="copilotResponse" class="code-area" rows="12" placeholder='Wklej tutaj odpowiedź z Microsoft 365 Copilot (zawierającą obiekt JSON { "products": [...], ... })'></textarea>
+
+    <div class="btn-row">
+      <button type="button" id="parseApplyBtn" class="success">✓ Wczytaj dane, zapisz KCh i przelicz ocenę</button>
+      <button type="button" id="copyContinueBtn" class="warn-btn" style="display:none">↻ Kopiuj prompt dokańczający (ucięty JSON)</button>
+    </div>
+    <div id="parseStatus"></div>
+  </div>
+</section>
+
+<!-- ===================== KROK 3: WERYFIKACJA I OCENA ===================== -->
+<section id="step3" class="page">
+  <div id="emptyAssessment" class="card">
+    <h2>Brak przeliczonej oceny</h2>
+    <p class="muted">Uzupełnij Krok 1, a następnie w Kroku 2 wklej JSON z Copilota (lub uruchom tryb offline dla produktów z biblioteki).</p>
+    <button type="button" class="primary" onclick="goPage('step1')">← Wróć do Kroku 1</button>
+  </div>
+
+  <div id="assessmentContent" style="display:none">
+    <div class="card">
+      <div class="head-row">
+        <div>
+          <div class="section-kicker">Krok 3 · Ekran Kontrolny (Audit Gate) i Eksport</div>
+          <h2 id="resTitle" style="margin-bottom:4px">Ocena ryzyka chemicznego</h2>
+          <div class="muted" id="resSub"></div>
+        </div>
+        <div class="btn-row no-print" style="margin-top:0">
+          <button type="button" id="dlFullDocxBtn" class="success">📄 Pobierz Pełny Raport (.docx)</button>
+          <button type="button" id="dlCardDocxBtn" class="primary">🪪 Pobierz 1-str. Kartę Stanowiskową (.docx)</button>
+          <button type="button" onclick="window.print()">🖨 Drukuj podgląd</button>
+        </div>
+      </div>
+      <div class="grid-4" id="resKpis" style="margin-top:14px"></div>
+    </div>
+
+    <div class="card" id="alertsCard">
+      <div class="section-kicker">Automatyczna weryfikacja prawna i formalna</div>
+      <h2>Alerty i punkty do sprawdzenia przed podpisaniem (5-sekundowy audyt)</h2>
+      <div id="alertsList"></div>
+    </div>
+
+    <div class="card" id="quickFixCard">
+      <div class="section-kicker">Szybka korekta odczytu z KCh</div>
+      <h2>Zweryfikowane produkty chemiczne (możesz poprawić dane przed pobraniem DOCX)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Produkt / Producent</th>
+              <th>KCh (wersja / data)</th>
+              <th>Fizykochemia (Stan / T.wrz / T.zapł / pH)</th>
+              <th>Zwroty H / EUH (słownik CLP)</th>
+              <th>Pewność / Akcja</th>
+            </tr>
+          </thead>
+          <tbody id="resProductsBody"></tbody>
+        </table>
+      </div>
+      <div id="editProdBox" style="display:none;margin-top:14px;padding:14px;border:1px solid #bcd3e8;border-radius:12px;background:#f5f9fd"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-kicker">Zbiorcza mapa ryzyka stanowiska</div>
+      <h2>Podsumowanie wszystkich scenariuszy (4 niezależne tory)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Czynność</th>
+              <th>Produkty</th>
+              <th>Czas/zmianę</th>
+              <th>Inhalacja (Pierw. → Rez.)</th>
+              <th>Skóra (Pierw. → Rez.)</th>
+              <th>Oczy (Pierw. → Rez.)</th>
+              <th>Pożar/ATEX (Pierw. → Rez.)</th>
+            </tr>
+          </thead>
+          <tbody id="resSummaryBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="resScenariosContainer"></div>
+
+    <div class="card">
+      <div class="section-kicker">Hierarchia STOP · Zbiorczy harmonogram</div>
+      <h2>Plan Działań Naprawczych</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Priorytet</th>
+              <th>Poziom STOP</th>
+              <th>Działanie do wdrożenia</th>
+              <th>Sposób weryfikacji</th>
+            </tr>
+          </thead>
+          <tbody id="resActionsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-kicker">Przejrzystość metodologiczna</div>
+      <h2>Legenda skali przesiewowej ChemRisk (EMKG / COSHH Essentials)</h2>
+      <div class="grid-4">
+        <div class="notice ok" style="margin:0"><b>NISKIE (&lt; 6,0 pkt)</b><br>Akceptowalne. Utrzymać obecne środki kontroli, higienę i okresowy przegląd.</div>
+        <div class="notice warn" style="margin:0"><b>ŚREDNIE (6,0–13,99 pkt)</b><br>Tolerowane warunkowo. Zweryfikować ŚOI z KCh i rozważyć ulepszenia techniczne/organizacyjne.</div>
+        <div class="notice" style="margin:0;background:#fff3e3;color:#7a3800;border-left-color:#d96b00"><b>ISTOTNE (14,0–24,99 pkt)</b><br>Wymagany plan działań STOP, weryfikacja odciągu i/lub pomiary stężeń NDS/NDSCh.</div>
+        <div class="notice err" style="margin:0"><b>WYSOKIE (≥ 25,0 pkt)</b><br>Nieakceptowalne bez natychmiastowych środków ograniczających, substytucji lub wyłączenia narażenia.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== KROK 4: BIBLIOTEKA I USTAWIENIA ===================== -->
+<section id="step4" class="page">
+  <div class="card">
+    <div class="section-kicker">Dane stałe zakładu (zapamiętywane w przeglądarce)</div>
+    <h2>Ustawienia firmy i stopki dokumentu</h2>
+    <div class="grid-3">
+      <div><label>Nazwa firmy / zakładu</label><input id="cfgCompany" placeholder="np. Zakład Produkcyjny Alfa Sp. z o.o."></div>
+      <div><label>Sporządził(a) / Zespół oceniający</label><input id="cfgAssessor" placeholder="np. Jan Kowalski, Specjalista ds. BHP"></div>
+      <div><label>Zatwierdzający (Pracodawca)</label><input id="cfgApprover" placeholder="np. Dyrektor Zakładu"></div>
+      <div><label>Zakładowy numer alarmowy (na Kartę Stanowiskową)</label><input id="cfgPhone" placeholder="np. 112 / Wewn. BHP: 555"></div>
+      <div><label>Prefiks numeracji dokumentów</label><input id="cfgPrefix" placeholder="np. ORCh"></div>
+      <div style="display:flex;align-items:flex-end"><button type="button" id="saveCfgBtn" class="primary" style="width:100%">💾 Zapisz ustawienia zakładu</button></div>
+    </div>
+    <div id="cfgStatus"></div>
+  </div>
+
+  <div class="card">
+    <div class="head-row">
+      <div>
+        <div class="section-kicker">Pamięć lokalna · ponowne użycie bez załączania PDF</div>
+        <h2>Biblioteka zapamiętanych kart charakterystyk (<span id="libCount">0</span>)</h2>
+      </div>
+      <button type="button" id="clearLibBtn" class="danger sm">🗑 Wyczyść bibliotekę</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Produkt</th>
+            <th>Producent</th>
+            <th>Stan / T.wrz / T.zapł</th>
+            <th>Data KCh (status 2020/878)</th>
+            <th>Zwroty H / EUH</th>
+            <th>Akcje</th>
+          </tr>
+        </thead>
+        <tbody id="libTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<script>
+/* ============================================================================
+   1. SŁOWNIK CLP (H / EUH) + PRESETY CZYNNOŚCI + KONFIGURACJA
+============================================================================ */
+const CLP_DICT = {
+  // Fizyczne / Pożar / Wybuch
+  H200:"Materiał wybuchowy niestabilny",H201:"Materiał wybuchowy; zagrożenie wybuchem masowym",H202:"Materiał wybuchowy; poważne zagrożenie rozrzutem",H203:"Materiał wybuchowy; zagrożenie pożarem, wybuchem lub rozrzutem",H204:"Zagrożenie pożarem lub rozrzutem",
+  H220:"Skrajnie łatwopalny gaz",H221:"Gaz łatwopalny",H222:"Skrajnie łatwopalny aerozol",H223:"Łatwopalny aerozol",H224:"Skrajnie łatwopalna ciecz i pary",H225:"Wysoce łatwopalna ciecz i pary",H226:"Łatwopalna ciecz i pary",H228:"Substancja stała łatwopalna",H229:"Pojemnik pod ciśnieniem: ogrzanie grozi wybuchem",
+  H240:"Ogrzanie grozi wybuchem",H241:"Ogrzanie może spowodować pożar lub wybuch",H242:"Ogrzanie może spowodować pożar",H250:"Zapala się samorzutnie w przypadku wystawienia na działanie powietrza",H251:"Substancja samonagrzewająca się: może się zapalić",H252:"Substancja samonagrzewająca się w dużych ilościach; może się zapalić",
+  H260:"W kontakcie z wodą uwalnia łatwopalne gazy ulegające samozapaleniu",H261:"W kontakcie z wodą uwalnia łatwopalne gazy",H270:"Może spowodować lub intensyfikować pożar; utleniacz",H271:"Może spowodować pożar lub wybuch; silny utleniacz",H272:"Może intensyfikować pożar; utleniacz",H280:"Zawiera gaz pod ciśnieniem; ogrzanie grozi wybuchem",H290:"Może powodować korozję metali",
+  // Zdrowie - ostra toksyczność / aspiracja
+  H300:"Połknięcie grozi śmiercią",H301:"Działa toksycznie po połknięciu",H302:"Działa szkodliwie po połknięciu",H304:"Połknięcie i dostanie się przez drogi oddechowe może grozić śmiercią",
+  H310:"Grozi śmiercią w kontakcie ze skórą",H311:"Działa toksycznie w kontakcie ze skórą",H312:"Działa szkodliwie w kontakcie ze skórą",
+  H330:"Wdychanie grozi śmiercią",H331:"Działa toksycznie w następstwie wdychania",H332:"Działa szkodliwie w następstwie wdychania",
+  // Skóra / Oczy / Uczulenie
+  H314:"Powoduje poważne oparzenia skóry oraz uszkodzenia oczu",H315:"Działa drażniąco na skórę",H317:"Może powodować reakcję alergiczną skóry",
+  H318:"Powoduje poważne uszkodzenie oczu",H319:"Działa drażniąco na oczy",H334:"Może powodować objawy alergii lub astmy lub trudności w oddychaniu w następstwie wdychania",
+  H335:"Może powodować podrażnienie dróg oddechowych",H336:"Może wywoływać uczucie senności lub zawroty głowy",
+  // CMR / STOT
+  H340:"Może powodować wady genetyczne (CMR 1A/1B)",H341:"Podejrzewa się, że powoduje wady genetyczne",
+  H350:"Może powodować raka (CMR 1A/1B)",H350i:"Wdychanie może spowodować raka (CMR 1A/1B)",H351:"Podejrzewa się, że powoduje raka",
+  H360:"Może działać szkodliwie na płodność lub na dziecko w łonie matki (Repro 1A/1B)",H360F:"Może działać szkodliwie na płodność",H360D:"Może działać szkodliwie na dziecko w łonie matki",H360FD:"Może działać szkodliwie na płodność i na dziecko w łonie matki",H360Fd:"Może działać szkodliwie na płodność; podejrzewa się szkodliwe działanie na dziecko",H360Df:"Może działać szkodliwie na dziecko w łonie matki; podejrzewa się szkodliwe działanie na płodność",
+  H361:"Podejrzewa się, że działa szkodliwie na płodność lub na dziecko w łonie matki",H361f:"Podejrzewa się, że działa szkodliwie na płodność",H361d:"Podejrzewa się, że działa szkodliwie na dziecko w łonie matki",H361fd:"Podejrzewa się, że działa szkodliwie na płodność lub na dziecko w łonie matki",H362:"Może działać szkodliwie na dzieci karmione piersią",
+  H370:"Powoduje uszkodzenie narządów",H371:"Może powodować uszkodzenie narządów",H372:"Powoduje uszkodzenie narządów poprzez długotrwałe lub powtarzane narażenie",H373:"Może powodować uszkodzenie narządów poprzez długotrwałe lub powtarzane narażenie",
+  // Środowisko
+  H400:"Działa bardzo toksycznie na organizmy wodne",H410:"Działa bardzo toksycznie na organizmy wodne, powodując długotrwałe skutki",H411:"Działa toksycznie na organizmy wodne, powodując długotrwałe skutki",H412:"Działa szkodliwie na organizmy wodne, powodując długotrwałe skutki",H413:"Może powodować długotrwałe szkodliwe skutki dla organizmów wodnych",
+  // EUH + nowe klasy CLP 2023/707
+  EUH014:"Reaguje gwałtownie z wodą",EUH018:"Podczas stosowania mogą powstawać łatwopalne lub wybuchowe mieszaniny par z powietrzem",EUH019:"Może tworzyć wybuchowe nadtlenki",EUH029:"W kontakcie z wodą uwalnia toksyczne gazy",EUH031:"W kontakcie z kwasami uwalnia toksyczne gazy",EUH032:"W kontakcie z kwasami uwalnia bardzo toksyczne gazy",EUH066:"Powtarzające się narażenie może powodować wysuszanie lub pękanie skóry",EUH070:"Działa toksycznie w kontakcie z oczami",EUH071:"Działa żrąco na drogi oddechowe",EUH204:"Zawiera izocyjaniany. Może powodować wystąpienie reakcji alergicznej",EUH208:"Zawiera substancję uczulającą. Może powodować wystąpienie reakcji alergicznej",
+  EUH380:"Może powodować zaburzenia endokrynologiczne u ludzi (kat. 1)",EUH381:"Podejrzewa się, że powoduje zaburzenia endokrynologiczne u ludzi (kat. 2)",EUH430:"Może powodować zaburzenia endokrynologiczne w środowisku",EUH440:"Ulega akumulacji w środowisku i organizmach żywych (PBT)",EUH441:"Ulega bardzo silnej akumulacji w środowisku (vPvB)",EUH450:"Może powodować długotrwałe i rozproszone zanieczyszczenie zasobów wodnych (PMT)",EUH451:"Może powodować bardzo długotrwałe zanieczyszczenie zasobów wodnych (vPvM)"
+};
+
+const PRESETS = [
+  {label:"🧽 Odtłuszczanie ręczne", name:"Odtłuszczanie powierzchni szmatką", method:"Mycie / odtłuszczanie", containment:"open", release:"medium", amt:150, unit:"ml", min:15, ops:3, days:5, temp:20, vent:"general", skinArea:"medium", skinTime:"15", routes:{vap:true,aer:false,dust:false,skin:true,eye:true,ing:false}},
+  {label:"🎨 Malowanie natryskowe", name:"Malowanie natryskowe w kabinie", method:"Natrysk / rozpylanie", containment:"partial", release:"high", amt:1.5, unit:"l", min:45, ops:2, days:5, temp:20, vent:"booth", skinArea:"small", skinTime:"15", routes:{vap:true,aer:true,dust:false,skin:true,eye:true,ing:false}},
+  {label:"🖌 Malowanie pędzlem/wałkiem", name:"Malowanie ręczne pędzlem / wałkiem", method:"Ręczne nakładanie / przecieranie", containment:"open", release:"medium", amt:0.5, unit:"l", min:30, ops:2, days:3, temp:20, vent:"natural", skinArea:"small", skinTime:"15", routes:{vap:true,aer:false,dust:false,skin:true,eye:true,ing:false}},
+  {label:"🛢 Przelewanie / dozowanie", name:"Przelewanie z beczki / dozowanie", method:"Przelewanie / dozowanie", containment:"open", release:"medium", amt:5, unit:"l", min:10, ops:2, days:5, temp:20, vent:"lev", skinArea:"small", skinTime:"immediate", routes:{vap:true,aer:false,dust:false,skin:true,eye:true,ing:false}},
+  {label:"🌫 Przesypywanie proszku", name:"Naważanie / przesypywanie proszku", method:"Przesypywanie / dozowanie proszku", containment:"open", release:"high", amt:500, unit:"g", min:10, ops:3, days:5, temp:20, vent:"lev", skinArea:"medium", skinTime:"15", routes:{vap:false,aer:false,dust:true,skin:true,eye:true,ing:true}},
+  {label:"🔧 Smarowanie punktowe", name:"Smarowanie elementów maszyn", method:"Smarowanie punktowe", containment:"open", release:"low", amt:50, unit:"g", min:10, ops:2, days:3, temp:20, vent:"general", skinArea:"small", skinTime:"15", routes:{vap:false,aer:false,dust:false,skin:true,eye:false,ing:false}},
+  {label:"🧪 Mycie zanurzeniowe", name:"Mycie detali w wannie myjącej", method:"Mycie zanurzeniowe", containment:"partial", release:"medium", amt:10, unit:"l", min:20, ops:2, days:5, temp:40, vent:"lev", skinArea:"medium", skinTime:"15", routes:{vap:true,aer:true,dust:false,skin:true,eye:true,ing:false}}
+];
+
+const CONT_LABELS = {open:"Proces otwarty",partial:"Częściowo osłonięty / kabina",closed_open:"Zamknięty z okresowym otwieraniem",closed:"Całkowicie zamknięty"};
+const REL_LABELS = {low:"Niski",medium:"Średni",high:"Wysoki"};
+const VENT_LABELS = {none:"Brak kontrolowanej wentylacji",natural:"Wentylacja naturalna / na zewnątrz",general:"Wentylacja ogólna mechaniczna",lev:"Wentylacja miejscowa przy źródle (odciąg)",booth:"Kabina lakiernicza / dygestorium",closed_ext:"Instalacja zamknięta z odciągiem"};
+const SKIN_AREA_LABELS = {none:"Brak przewidywanego kontaktu",small:"Mała (krople / palce)",medium:"Średnia (dłonie)",large:"Duża (dłonie, przedramiona+)"};
+const SKIN_TIME_LABELS = {immediate:"Usuwane natychmiast","15":"Do 15 min","60":"15–60 min",over60:"Powyżej 60 min"};
+const IGN_LABELS = {present:"Obecne źródła zapłonu",possible:"Możliwe / niezweryfikowane",controlled:"Kontrolowane (brak źródeł / uziemienie / Ex)"};
+
+/* ============================================================================
+   2. STAN APLIKACJI I PERSYSTENCJA (localStorage + Backup JSON)
+============================================================================ */
+const STORAGE_KEY = "chemrisk_v3_state";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+let state = {
+  config: { company:"", assessor:"", approver:"", phone:"112", prefix:"ORCh" },
+  library: [], // zapamiętane produkty z KCh
+  job: { name:"", location:"", workers:1, date:"", reviewDate:"", docNumber:"", desc:"", pregnant:false, youth:false, single:false },
+  scenarios: [], // bieżące scenariusze w ocenie
+  aiNarrative: null, // narracja z ostatniego JSON-a Copilota
+  lastAssessment: null // przeliczony wynik gotowy do DOCX
+};
+
+let draftProducts = []; // [{label, source:'pdf'|'lib', libId?}]
+let editingScenarioIdx = -1;
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      state = Object.assign(state, parsed);
+      state.config = Object.assign({company:"",assessor:"",approver:"",phone:"112",prefix:"ORCh"}, state.config||{});
+      state.library = Array.isArray(state.library) ? state.library : [];
+      state.scenarios = Array.isArray(state.scenarios) ? state.scenarios : [];
+    }
+  }catch(e){ console.warn("Błąd odczytu localStorage", e); }
+  const today = new Date().toISOString().slice(0,10);
+  const nextYear = new Date(Date.now() + 365*86400000).toISOString().slice(0,10);
+  if(!state.job.date) state.job.date = today;
+  if(!state.job.reviewDate) state.job.reviewDate = nextYear;
+  if(!state.job.docNumber) state.job.docNumber = `${state.config.prefix||'ORCh'}/${today.slice(0,4)}/01`;
+}
+
+function saveState(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+  $("libBadge").textContent = `Biblioteka KCh: ${state.library.length} prod.`;
+  $("libCount").textContent = state.library.length;
+}
+
+function syncJobFromUI(){
+  state.job = {
+    name: $("jobName").value.trim(),
+    location: $("jobLoc").value.trim(),
+    workers: Math.max(1, parseInt($("jobWorkers").value)||1),
+    date: $("assessDate").value,
+    reviewDate: $("reviewDate").value,
+    docNumber: $("docNumber").value.trim(),
+    desc: $("jobDesc").value.trim(),
+    pregnant: $("grpPregnant").checked,
+    youth: $("grpYouth").checked,
+    single: $("grpSingle").checked
+  };
+  saveState();
+}
+
+function syncUIToState(){
+  $("cfgCompany").value = state.config.company || "";
+  $("cfgAssessor").value = state.config.assessor || "";
+  $("cfgApprover").value = state.config.approver || "";
+  $("cfgPhone").value = state.config.phone || "112";
+  $("cfgPrefix").value = state.config.prefix || "ORCh";
+
+  $("jobName").value = state.job.name || "";
+  $("jobLoc").value = state.job.location || "";
+  $("jobWorkers").value = state.job.workers || 1;
+  $("assessDate").value = state.job.date || new Date().toISOString().slice(0,10);
+  $("reviewDate").value = state.job.reviewDate || "";
+  $("docNumber").value = state.job.docNumber || "";
+  $("jobDesc").value = state.job.desc || "";
+  $("grpPregnant").checked = !!state.job.pregnant;
+  $("grpYouth").checked = !!state.job.youth;
+  $("grpSingle").checked = !!state.job.single;
+
+  renderLibraryUI();
+  renderScenariosUI();
+  if(state.lastAssessment) renderAssessmentUI();
+}
+
+/* ============================================================================
+   3. NAWIGACJA I KROK 1 (PRESETY, SCENARIUSZE, PRODUKTY)
+============================================================================ */
+function goPage(pageId){
+  syncJobFromUI();
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === pageId));
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("active", b.dataset.page === pageId));
+  if(pageId === "step2") buildMasterPromptUI();
+  if(pageId === "step3" && state.lastAssessment) renderAssessmentUI();
+  if(pageId === "step4") renderLibraryUI();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+document.querySelectorAll("#nav button").forEach(b => b.onclick = () => goPage(b.dataset.page));
+
+function initPresets(){
+  $("presetBar").innerHTML = PRESETS.map((p,i)=>`<button type="button" class="preset-btn" data-p="${i}">${p.label}</button>`).join("");
+  $("presetBar").querySelectorAll(".preset-btn").forEach(btn=>{
+    btn.onclick = () => {
+      const p = PRESETS[+btn.dataset.p];
+      $("sName").value = p.name;
+      $("sMethod").value = p.method;
+      $("sContainment").value = p.containment;
+      $("sRelease").value = p.release;
+      $("sAmt").value = p.amt;
+      $("sUnit").value = p.unit;
+      $("sMin").value = p.min;
+      $("sOps").value = p.ops;
+      $("sDays").value = p.days;
+      $("sTemp").value = p.temp;
+      $("sVent").value = p.vent;
+      $("sSkinArea").value = p.skinArea;
+      $("sSkinTime").value = p.skinTime;
+      $("rVap").checked = p.routes.vap;
+      $("rAer").checked = p.routes.aer;
+      $("rDust").checked = p.routes.dust;
+      $("rSkin").checked = p.routes.skin;
+      $("rEye").checked = p.routes.eye;
+      $("rIng").checked = p.routes.ing;
+    };
+  });
+}
+
+function renderDraftProductChips(){
+  const box = $("sProdChips");
+  if(!draftProducts.length){
+    box.innerHTML = `<span class="muted">Nie wybrano jeszcze produktu do tej czynności.</span>`;
+    return;
+  }
+  box.innerHTML = draftProducts.map((p,i)=>`
+    <span class="chip ${p.source==='lib'?'lib':'pdf'}">
+      ${p.source==='lib'?'📚':'📄'} ${esc(p.label)}
+      <button type="button" data-rmchip="${i}" title="Usuń">×</button>
+    </span>`).join("");
+  box.querySelectorAll("[data-rmchip]").forEach(b => b.onclick = () => {
+    draftProducts.splice(+b.dataset.rmchip, 1);
+    renderDraftProductChips();
+  });
+}
+
+$("sPdfPicker").onchange = e => {
+  for(const f of e.target.files){
+    if(!draftProducts.some(x => x.label.toLowerCase() === f.name.toLowerCase())){
+      draftProducts.push({label:f.name, source:"pdf"});
+    }
+  }
+  e.target.value = "";
+  renderDraftProductChips();
+};
+
+$("addManualProdBtn").onclick = () => {
+  const v = $("sManualProd").value.trim();
+  if(!v) return;
+  if(!draftProducts.some(x => x.label.toLowerCase() === v.toLowerCase())){
+    draftProducts.push({label:v, source:"pdf"});
+  }
+  $("sManualProd").value = "";
+  renderDraftProductChips();
+};
+
+$("addLibProdBtn").onclick = () => {
+  const id = $("sLibSelect").value;
+  if(!id) return;
+  const prod = state.library.find(p => p.id === id);
+  if(prod && !draftProducts.some(x => x.libId === id)){
+    draftProducts.push({label:prod.name, source:"lib", libId:prod.id});
+    renderDraftProductChips();
+  }
+};
+
+function getCheckedValues(containerId){
+  return [...$(containerId).querySelectorAll("input:checked")].map(i => i.value);
+}
+function setCheckedValues(containerId, arr){
+  const set = new Set(arr||[]);
+  $(containerId).querySelectorAll("input").forEach(i => i.checked = set.has(i.value));
+}
+
+function resetScenarioForm(){
+  editingScenarioIdx = -1;
+  $("sName").value = "";
+  $("sNotes").value = "";
+  $("sPpeCustom").value = "";
+  draftProducts = [];
+  renderDraftProductChips();
+  $("addScenarioBtn").textContent = "➕ Dodaj czynność do listy";
+  $("cancelEditBtn").style.display = "none";
+}
+
+$("cancelEditBtn").onclick = resetScenarioForm;
+
+$("addScenarioBtn").onclick = () => {
+  const name = $("sName").value.trim();
+  if(!name) return alert("Podaj nazwę czynności.");
+  if(!draftProducts.length) return alert("Dodaj przynajmniej jeden produkt (plik PDF, nazwę lub produkt z biblioteki).");
+  const scen = {
+    id: editingScenarioIdx >= 0 ? state.scenarios[editingScenarioIdx].id : "sc_" + Date.now() + "_" + Math.floor(Math.random()*999),
+    name,
+    method: $("sMethod").value,
+    containment: $("sContainment").value,
+    release: $("sRelease").value,
+    amt: parseFloat($("sAmt").value)||0,
+    unit: $("sUnit").value,
+    min: parseFloat($("sMin").value)||5,
+    ops: parseInt($("sOps").value)||1,
+    days: parseFloat($("sDays").value)||1,
+    temp: parseFloat($("sTemp").value)||20,
+    vent: $("sVent").value,
+    levOk: $("sLevOk").value === "yes",
+    skinArea: $("sSkinArea").value,
+    skinTime: $("sSkinTime").value,
+    ign: $("sIgn").value,
+    routes: {
+      vap: $("rVap").checked, aer: $("rAer").checked, dust: $("rDust").checked,
+      skin: $("rSkin").checked, eye: $("rEye").checked, ing: $("rIng").checked
+    },
+    ppeActual: getCheckedValues("ppeChecks"),
+    ppeCustom: $("sPpeCustom").value.trim(),
+    orgActual: getCheckedValues("orgChecks"),
+    products: JSON.parse(JSON.stringify(draftProducts)),
+    notes: $("sNotes").value.trim()
+  };
+  if(editingScenarioIdx >= 0) state.scenarios[editingScenarioIdx] = scen;
+  else state.scenarios.push(scen);
+  saveState();
+  resetScenarioForm();
+  renderScenariosUI();
+};
+
+function renderScenariosUI(){
+  $("scenCount").textContent = state.scenarios.length;
+  const wrap = $("scenarioList");
+  if(!state.scenarios.length){
+    wrap.innerHTML = `<div class="notice warn">Brak dodanych czynności. Wybierz preset powyżej, przypisz produkty i kliknij „Dodaj czynność do listy”.</div>`;
+    $("step1Status").textContent = "Dodaj przynajmniej jedną czynność z przypisanym produktem.";
+    return;
+  }
+  wrap.innerHTML = state.scenarios.map((s,i)=>`
+    <div class="scen-item">
+      <div class="scen-head">
+        <div>
+          <b>${i+1}. ${esc(s.name)}</b> <span class="muted">(${esc(s.method)})</span>
+          <div class="muted" style="margin-top:3px">
+            Ilość: <b>${s.amt} ${s.unit}</b> · Czas/zmianę: <b>${(s.min*s.ops).toFixed(0)} min</b> (${s.ops}×${s.min} min) · ${s.days} dni/tydz. · Temp: ${s.temp}°C<br>
+            Zamknięcie: ${CONT_LABELS[s.containment]} · Wentylacja: ${VENT_LABELS[s.vent]} ${s.vent==='lev'||s.vent==='booth'?(s.levOk?'(potwierdzona)':'(NIEPOTWIERDZONA)'):''} · Zapłon: ${IGN_LABELS[s.ign]}
+          </div>
+          <div style="margin-top:6px">
+            ${s.products.map(p=>`<span class="chip ${p.source==='lib'?'lib':'pdf'}">${p.source==='lib'?'📚':'📄'} ${esc(p.label)}</span>`).join("")}
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:0">
+          <button type="button" class="sm" data-editsc="${i}">✏️ Edytuj</button>
+          <button type="button" class="danger sm" data-delsc="${i}">Usuń</button>
+        </div>
+      </div>
+    </div>`).join("");
+
+  wrap.querySelectorAll("[data-delsc]").forEach(b => b.onclick = () => {
+    state.scenarios.splice(+b.dataset.delsc, 1);
+    saveState(); renderScenariosUI();
+  });
+  wrap.querySelectorAll("[data-editsc]").forEach(b => b.onclick = () => {
+    const idx = +b.dataset.editsc, s = state.scenarios[idx];
+    editingScenarioIdx = idx;
+    $("sName").value = s.name; $("sMethod").value = s.method; $("sContainment").value = s.containment;
+    $("sRelease").value = s.release; $("sAmt").value = s.amt; $("sUnit").value = s.unit;
+    $("sMin").value = s.min; $("sOps").value = s.ops; $("sDays").value = s.days; $("sTemp").value = s.temp;
+    $("sVent").value = s.vent; $("sLevOk").value = s.levOk ? "yes" : "no";
+    $("sSkinArea").value = s.skinArea; $("sSkinTime").value = s.skinTime; $("sIgn").value = s.ign;
+    $("rVap").checked = s.routes.vap; $("rAer").checked = s.routes.aer; $("rDust").checked = s.routes.dust;
+    $("rSkin").checked = s.routes.skin; $("rEye").checked = s.routes.eye; $("rIng").checked = s.routes.ing;
+    setCheckedValues("ppeChecks", s.ppeActual);
+    $("sPpeCustom").value = s.ppeCustom || "";
+    setCheckedValues("orgChecks", s.orgActual);
+    $("sNotes").value = s.notes || "";
+    draftProducts = JSON.parse(JSON.stringify(s.products));
+    renderDraftProductChips();
+    $("addScenarioBtn").textContent = "💾 Zapisz zmiany w czynności";
+    $("cancelEditBtn").style.display = "inline-flex";
+    window.scrollTo({top:280, behavior:"smooth"});
+  });
+  $("step1Status").textContent = `Gotowe: ${state.scenarios.length} czynność(i). Możesz przejść do wygenerowania Master Promptu.`;
+}
+
+$("goStep2Btn").onclick = () => {
+  syncJobFromUI();
+  if(!state.job.name) return alert("Wpisz nazwę stanowiska w Kroku 1A.");
+  if(!state.scenarios.length) return alert("Dodaj przynajmniej jedną czynność w Kroku 1B.");
+  goPage("step2");
+};
+
+/* ============================================================================
+   4. KROK 2: GENERATOR MASTER PROMPTU I ODPORNY PARSER JSON
+============================================================================ */
+function collectPromptProducts(){
+  const newPdfs = [];
+  const cachedProds = [];
+  const seenNew = new Set(), seenLib = new Set();
+  for(const s of state.scenarios){
+    for(const p of s.products){
+      if(p.source === "lib" && p.libId){
+        if(!seenLib.has(p.libId)){
+          const found = state.library.find(x => x.id === p.libId);
+          if(found){ seenLib.add(p.libId); cachedProds.push(found); }
+        }
+      } else {
+        const key = p.label.toLowerCase();
+        if(!seenNew.has(key)){ seenNew.add(key); newPdfs.push(p.label); }
+      }
+    }
+  }
+  return {newPdfs, cachedProds};
+}
+
+function buildMasterPromptUI(){
+  const {newPdfs, cachedProds} = collectPromptProducts();
+  let infoHtml = "";
+  if(!state.scenarios.length){
+    infoHtml = `<div class="notice warn">Najpierw dodaj stanowisko i czynności w Kroku 1.</div>`;
+    $("masterPromptBox").value = "";
+    $("copilotChecklist").innerHTML = infoHtml;
+    return;
+  }
+
+  if(newPdfs.length > 3){
+    infoHtml += `<div class="notice warn"><b>Uwaga (limit kontekstu M365 Copilot):</b> Masz <b>${newPdfs.length}</b> nowych KCh. Copilot najdokładniej czyta <b>1–3 PDF-y naraz</b>. Jeśli odpowiedź będzie ucięta lub niepełna, użyj przycisku „Kopiuj prompt dokańczający” albo dodaj najpierw 2–3 produkty.</div>`;
+  }
+  if(newPdfs.length){
+    infoHtml += `<div class="notice info"><b>Co załączyć w Microsoft 365 Copilot (${newPdfs.length} plik(i) KCh):</b><br>${newPdfs.map(f=>`• <b>${esc(f)}</b>`).join("<br>")}${cachedProds.length?`<br><br><i>Pominięte PDF-y (już w bibliotece — dane są w prompcie): ${cachedProds.map(x=>esc(x.name)).join(", ")}</i>`:""}</div>`;
+  } else {
+    infoHtml += `<div class="notice ok"><b>Wszystkie produkty są już w Bibliotece KCh!</b> Nie musisz załączać żadnych PDF-ów — możesz wkleić prompt do Copilota po samą warstwę ekspercką STOP albo kliknąć <b>„Policz bez Copilota (tryb offline)”</b>.</div>`;
+  }
+  $("copilotChecklist").innerHTML = infoHtml;
+
+  const scenarioSummary = state.scenarios.map((s,idx)=>({
+    scenarioId: s.id,
+    nr: idx+1,
+    nazwaCzynnosci: s.name,
+    rodzaj: s.method,
+    zamkniecie: CONT_LABELS[s.containment],
+    potencjalUwalniania: REL_LABELS[s.release],
+    iloscNaOperacje: `${s.amt} ${s.unit}`,
+    czasNaZmianeMin: s.min * s.ops,
+    operacjeNaZmiane: s.ops,
+    dniWTygodniu: s.days,
+    tempProcesuC: s.temp,
+    wentylacja: VENT_LABELS[s.vent],
+    skutecznoscOdciaguPotwierdzona: s.levOk,
+    kontaktSkora: `${SKIN_AREA_LABELS[s.skinArea]}, czas: ${SKIN_TIME_LABELS[s.skinTime]}`,
+    zrodlaZaplonu: IGN_LABELS[s.ign],
+    faktyczneSOI: [...s.ppeActual, s.ppeCustom].filter(Boolean),
+    faktyczneSrodkiOrg: s.orgActual,
+    produkty: s.products.map(p => ({nazwaLubPlik: p.label, zBiblioteki: p.source === "lib"})),
+    uwagi: s.notes || ""
+  }));
+
+  const cachedCompact = cachedProds.map(p => ({
+    refName: p.name, manufacturer: p.manufacturer, state: p.state, sdsDate: p.sdsDate,
+    boilingPointC: p.boilingPointC, flashPointC: p.flashPointC, pH: p.pH,
+    hCodes: p.hCodes, euhCodes: p.euhCodes, ppeRequired: p.ppeRequired, incompatibilities: p.incompatibilities
+  }));
+
+  const prompt = `Jesteś starszym specjalistą BHP i higieny pracy (Polska / UE: CLP, REACH 2020/878, rozporządzenie MZ z 30.12.2004 r., rozporządzenie MZ z 26.07.2024 r. dot. CMR i reprotoksycznych).
+
+ZADANIE:
+1. Przeanalizuj załączone pliki PDF Kart Charakterystyk (KCh) dla NOWYCH produktów: ${newPdfs.length ? newPdfs.join(", ") : "BRAK NOWYCH PDF (użyj wyłącznie danych z biblioteki poniżej)"}.
+2. Uwzględnij przekazane warunki rzeczywiste na stanowisku i przygotuj profesjonalną warstwę ekspercką (luki ŚOI, zalecenia wg hierarchii STOP, procedury awaryjne, treść 1-stronicowej karty stanowiskowej).
+
+KRYTYCZNE ZASADY (BEZWZGLĘDNIE PRZESTRZEGAJ):
+- NIE obliczaj punktów ryzyka, procentów redukcji ani nie przypisuj końcowych poziomów ryzyka (Niskie/Średnie/Istotne/Wysokie) — robi to zewnętrzny deterministyczny silnik.
+- Wyciągaj wyłącznie fakty obecne w KCh. Jeśli czegoś brak w KCh, wpisz null lub "brak danych w KCh" i dodaj krótką notatkę z numerem sekcji KCh w polu "notes".
+- Kody H i EUH podaj jako czyste tablice kodów, np. ["H225","H319","H336"] oraz ["EUH066"].
+- Dla każdego produktu sprawdź Sekcję 9 (temperatura wrzenia w °C, prężność par w kPa w 20°C, temperatura zapłonu w °C, pH), Sekcję 3 i 8.1 (składniki z CAS i polskimi wartościami NDS/NDSCh oraz notą "skóra"), Sekcję 8.2 (konkretny materiał rękawic, grubość/czas przebicia, typ filtra dróg oddechowych, typ ochrony oczu), Sekcję 4, 5, 6, 10 i 13.
+- Zwróć WYŁĄCZNIE poprawny obiekt JSON w bloku \`\`\`json ... \`\`\`, bez komentarzy wewnątrz JSON.
+
+DANE STANOWISKA:
+${JSON.stringify({
+  stanowisko: state.job.name,
+  lokalizacja: state.job.location,
+  liczbaPracownikow: state.job.workers,
+  opis: state.job.desc,
+  grupyWrazliwe: {kobietyWCiazyLubKarmiace: state.job.pregnant, mlodociani: state.job.youth, pracaWPojedynke: state.job.single}
+}, null, 2)}
+
+SCENARIUSZE (WARUNKI RZECZYWISTE):
+${JSON.stringify(scenarioSummary, null, 2)}
+${cachedCompact.length ? `\nPRODUKTY JUŻ W BIBLIOTECE (nie trzeba czytać ich PDF — uwzględnij w analizie STOP i niezgodności):\n${JSON.stringify(cachedCompact, null, 2)}\n` : ""}
+WYMAGANY SCHEMAT ODPOWIEDZI JSON:
+{
+  "products": [
+    {
+      "matchedRef": "dokładna nazwa pliku PDF lub nazwa produktu z listy powyżej",
+      "name": "pełna nazwa handlowa z Sekcji 1.1",
+      "manufacturer": "producent / dostawca z Sekcji 1.3",
+      "sdsVersion": "numer wersji KCh",
+      "sdsDate": "YYYY-MM-DD (data aktualizacji KCh)",
+      "state": "Ciecz | Aerozol | Gaz | Ciało stałe | Pył",
+      "boilingPointC": 82,
+      "vaporPressureKPa": 4.3,
+      "flashPointC": 12,
+      "pH": "nie dotyczy lub wartość z Sekcji 9",
+      "dustiness": "Nie dotyczy | Niska | Średnia | Wysoka",
+      "hCodes": ["H225", "H319", "H336"],
+      "euhCodes": ["EUH066"],
+      "ingredients": [
+        {"name": "nazwa składnika", "cas": "67-63-0", "conc": "50-75%", "nds": "900 mg/m3", "ndsch": "1200 mg/m3", "skinNote": true}
+      ],
+      "ppeRequired": {
+        "gloves": "np. rękawice chemoodporne EN ISO 374",
+        "glovesMaterial": "np. kauczuk nitrylowy >= 0,4 mm lub butyl",
+        "breakthrough": "np. > 480 min (poziom 6)",
+        "eyes": "np. gogle szczelne EN 166",
+        "respiratory": "np. półmaska z pochłaniaczem przy słabej wentylacji",
+        "filterType": "np. A2 lub A2P3",
+        "body": "np. odzież antyelektrostatyczna / fartuch"
+      },
+      "techRequired": "środki techniczne z Sekcji 7 i 8.2 KCh",
+      "orgRequired": "zalecenia higieniczne i organizacyjne z Sekcji 7 i 8 KCh",
+      "incompatibilities": "materiały niezgodne i warunki do unikania z Sekcji 10 KCh",
+      "firstAid": "zwięzła pierwsza pomoc (wdychanie, skóra, oczy, połknięcie) z Sekcji 4 KCh",
+      "spillFire": "rozlanie i gaszenie (środki gaśnicze, sorbenty) z Sekcji 5 i 6 KCh",
+      "disposal": "postępowanie z odpadami z Sekcji 13 KCh",
+      "confidence": "high | medium | low",
+      "notes": ["ewentualne braki w KCh z numerem sekcji"]
+    }
+  ],
+  "executiveSummary": "3-5 zwięzłych zdań dla pracodawcy: najważniejsze zagrożenia stanowiska, kluczowe luki i priorytetowe obowiązki (bez wpisywania poziomów ryzyka).",
+  "incompatibilityWarning": "ocena wzajemnych niezgodności między produktami na stanowisku (np. kwasy + zasady/utleniacze) i potencjalnego efektu addytywnego par.",
+  "scenarioAnalysis": [
+    {
+      "scenarioId": "dokładne scenarioId z listy powyżej",
+      "exposureNotes": "merytoryczny opis mechanizmu narażenia w tych konkretnych warunkach pracy",
+      "ppeGapComment": "konkretne porównanie ŚOI wymaganych w Sekcji 8 KCh z faktycznymi ŚOI pracownika",
+      "stop": {
+        "substitution": "możliwość zastąpienia produktu/technologii mniej szkodliwą lub uzasadnienie",
+        "technical": "konkretne środki techniczne (odciąg, zamknięcie, uziemienie, pojemniki)",
+        "organizational": "środki organizacyjne (czas, rotacja, szkolenie, oznakowanie, pomiary)",
+        "ppe": "konkretna specyfikacja zalecanych ŚOI wraz z normami EN i zasadami wymiany"
+      },
+      "emergencyProcedure": "konkretny scenariusz postępowania przy rozlaniu, zachlapaniu oczu/skóry i pożarze dla tej czynności"
+    }
+  ],
+  "extraActions": [
+    {"priority": "WYSOKI", "stopLevel": "Techniczne", "action": "konkretne działanie", "verification": "dowód realizacji"}
+  ],
+  "workerCard": {
+    "mainHazards": ["krótki punkt językiem pracownika (max 5 punktów)"],
+    "mandatoryPpe": ["konkretne ŚOI do założenia przed pracą"],
+    "doList": ["co ZAWSZE robić (max 5 punktów)"],
+    "dontList": ["czego NIE WOLNO robić (max 5 punktów)"],
+    "firstAid": "zwięzła instrukcja pierwszej pomocy dla oczu, skóry i wdychania",
+    "spillAction": "co zrobić w razie rozlania lub pożaru"
+  }
+}`;
+
+  $("masterPromptBox").value = prompt;
+}
+
+$("copyMasterPromptBtn").onclick = async () => {
+  const txt = $("masterPromptBox").value;
+  if(!txt) return;
+  try{ await navigator.clipboard.writeText(txt); } catch(e){ $("masterPromptBox").select(); document.execCommand("copy"); }
+  $("copyMasterPromptBtn").textContent = "✓ Skopiowano prompt!";
+  setTimeout(()=> $("copyMasterPromptBtn").textContent = "📋 Kopiuj Master Prompt", 2000);
+};
+
+function extractJsonRobust(raw){
+  let s = (raw || "").trim();
+  if(!s) throw new Error("Pole odpowiedzi jest puste.");
+  const fence = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  if(fence) s = fence[1].trim();
+  const firstBrace = s.indexOf("{");
+  const lastBrace = s.lastIndexOf("}");
+  if(firstBrace === -1) throw new Error("Nie znaleziono obiektu JSON (brak znaku '{').");
+  if(lastBrace === -1 || lastBrace < firstBrace){
+    const err = new Error("Odpowiedź wygląda na uciętą przed zamknięciem JSON (brak końcowego '}').");
+    err.truncated = true;
+    throw err;
+  }
+  let candidate = s.slice(firstBrace, lastBrace + 1);
+  // usuwanie ewentualnych przecinków przed } lub ]
+  candidate = candidate.replace(/,\s*([}\]])/g, "$1");
+  try {
+    return JSON.parse(candidate);
+  } catch(e){
+    const err = new Error("Błąd składni JSON: " + e.message + ". Jeśli Copilot urwał koniec odpowiedzi, użyj przycisku dokańczania.");
+    err.truncated = true;
+    throw err;
+  }
+}
+
+$("copyContinueBtn").onclick = async () => {
+  const raw = $("copilotResponse").value.trim();
+  const tail = raw.slice(-140);
+  const p = `Twoja poprzednia odpowiedź JSON została ucięta. Kontynuuj DOKŁADNIE od miejsca, w którym się urwała (ostatni fragment to: "${tail}") aż do zamknięcia całego obiektu JSON. Nie powtarzaj początku.`;
+  try{ await navigator.clipboard.writeText(p); }catch(e){}
+  $("copyContinueBtn").textContent = "✓ Skopiowano prompt dokańczający!";
+  setTimeout(()=> $("copyContinueBtn").textContent = "↻ Kopiuj prompt dokańczający (ucięty JSON)", 2200);
+};
+
+function normalizeCodes(arr){
+  if(!arr) return [];
+  const raw = Array.isArray(arr) ? arr.join(" ") : String(arr);
+  const matches = raw.toUpperCase().match(/\b(?:EUH\d{3}[A-Z]*|H\d{3}[A-Z]{0,2})\b/g) || [];
+  return [...new Set(matches)];
+}
+
+function upsertLibraryProduct(p){
+  const norm = {
+    id: p.id || ("prod_" + Date.now() + "_" + Math.floor(Math.random()*9999)),
+    matchedRef: p.matchedRef || p.name || "",
+    name: p.name || p.matchedRef || "Produkt bez nazwy",
+    manufacturer: p.manufacturer || "brak danych w KCh",
+    sdsVersion: p.sdsVersion || "—",
+    sdsDate: (p.sdsDate && /^\d{4}-\d{2}-\d{2}$/.test(p.sdsDate)) ? p.sdsDate : "",
+    state: p.state || "Ciecz",
+    boilingPointC: (p.boilingPointC !== null && p.boilingPointC !== "" && !isNaN(Number(p.boilingPointC))) ? Number(p.boilingPointC) : null,
+    vaporPressureKPa: (p.vaporPressureKPa !== null && p.vaporPressureKPa !== "" && !isNaN(Number(p.vaporPressureKPa))) ? Number(p.vaporPressureKPa) : null,
+    flashPointC: (p.flashPointC !== null && p.flashPointC !== "" && !isNaN(Number(p.flashPointC))) ? Number(p.flashPointC) : null,
+    pH: p.pH || "brak danych",
+    dustiness: p.dustiness || "Nie dotyczy",
+    hCodes: normalizeCodes(p.hCodes),
+    euhCodes: normalizeCodes(p.euhCodes),
+    ingredients: Array.isArray(p.ingredients) ? p.ingredients : [],
+    ppeRequired: Object.assign({gloves:"",glovesMaterial:"",breakthrough:"",eyes:"",respiratory:"",filterType:"",body:""}, p.ppeRequired||{}),
+    techRequired: p.techRequired || "",
+    orgRequired: p.orgRequired || "",
+    incompatibilities: p.incompatibilities || "",
+    firstAid: p.firstAid || "",
+    spillFire: p.spillFire || "",
+    disposal: p.disposal || "",
+    confidence: p.confidence || "high",
+    notes: Array.isArray(p.notes) ? p.notes : []
+  };
+  const existingIdx = state.library.findIndex(x => x.name.toLowerCase() === norm.name.toLowerCase() || (norm.matchedRef && x.matchedRef.toLowerCase() === norm.matchedRef.toLowerCase()));
+  if(existingIdx >= 0){
+    norm.id = state.library[existingIdx].id;
+    state.library[existingIdx] = norm;
+  } else {
+    state.library.push(norm);
+  }
+  return norm;
+}
+
+$("parseApplyBtn").onclick = () => {
+  $("copyContinueBtn").style.display = "none";
+  try{
+    const data = extractJsonRobust($("copilotResponse").value);
+    const savedProds = [];
+    if(Array.isArray(data.products)){
+      for(const p of data.products){
+        savedProds.push(upsertLibraryProduct(p));
+      }
+    }
+    // Podpinanie nowo odczytanych produktów pod scenariusze
+    for(const s of state.scenarios){
+      for(const sp of s.products){
+        if(sp.source !== "lib"){
+          const match = savedProds.find(x =>
+            x.matchedRef.toLowerCase() === sp.label.toLowerCase() ||
+            x.name.toLowerCase() === sp.label.toLowerCase() ||
+            sp.label.toLowerCase().includes(x.name.toLowerCase()) ||
+            x.name.toLowerCase().includes(sp.label.replace(/\.pdf$/i,"").toLowerCase())
+          ) || state.library.find(x => x.matchedRef.toLowerCase() === sp.label.toLowerCase());
+          if(match){
+            sp.source = "lib";
+            sp.libId = match.id;
+            sp.label = match.name;
+          }
+        }
+      }
+    }
+    state.aiNarrative = {
+      executiveSummary: data.executiveSummary || "",
+      incompatibilityWarning: data.incompatibilityWarning || "",
+      scenarioAnalysis: Array.isArray(data.scenarioAnalysis) ? data.scenarioAnalysis : [],
+      extraActions: Array.isArray(data.extraActions) ? data.extraActions : [],
+      workerCard: data.workerCard || null
+    };
+    computeFullAssessment();
+    saveState();
+    renderScenariosUI();
+    renderLibraryUI();
+    $("parseStatus").innerHTML = `<div class="notice ok">Wczytano poprawnie (${savedProds.length} KCh zapisano w bibliotece) i przeliczono ocenę ryzyka.</div>`;
+    goPage("step3");
+  } catch(err){
+    $("parseStatus").innerHTML = `<div class="notice err"><b>Nie udało się wczytać JSON:</b> ${esc(err.message)}</div>`;
+    if(err.truncated) $("copyContinueBtn").style.display = "inline-flex";
+  }
+};
+
+$("offlineRunBtn").onclick = () => {
+  const missing = [];
+  for(const s of state.scenarios){
+    for(const sp of s.products){
+      if(sp.source !== "lib" || !state.library.some(x=>x.id === sp.libId)) missing.push(sp.label);
+    }
+  }
+  if(missing.length){
+    return alert("Tryb offline wymaga, aby wszystkie produkty były w Bibliotece KCh. Brakuje w bibliotece:\n• " + missing.join("\n• "));
+  }
+  state.aiNarrative = null;
+  computeFullAssessment();
+  saveState();
+  goPage("step3");
+};
+
+/* ============================================================================
+   5. DETERMINISTYCZNY SILNIK OCENY RYZYKA (4 TORY + ALERTY PRAWNE 2024+)
+============================================================================ */
+function getHazardBand(codes){
+  const has = list => list.some(c => codes.includes(c));
+  if(has(["H340","H350","H350i","H360","H360F","H360D","H360FD","H360Fd","H360Df","H334","H300","H310","H330","H370","H372","EUH380","EUH440","EUH450"])) return {band:"E", score:5, label:"E (Ekstremalne / Stop-Trigger)"};
+  if(has(["H301","H311","H331","H341","H351","H361","H361f","H361d","H361fd","H362","H371","H373","H314","H318","H317","EUH070","EUH071","EUH381"])) return {band:"D", score:4, label:"D (Wysokie)"};
+  if(has(["H302","H312","H332","H315","H319","H335","H336","H304","EUH066","EUH204","EUH208"])) return {band:"C", score:3, label:"C (Średnie)"};
+  if(codes.some(c => /^H[234]/.test(c))) return {band:"B", score:2, label:"B (Umiarkowane)"};
+  return {band:"A", score:1, label:"A (Niskie / brak klasyfikacji zdr.)"};
+}
+
+function getVolatilityScore(prod, temp){
+  const st = (prod.state||"Ciecz").toLowerCase();
+  if(st.includes("gaz") || st.includes("aerozol")) return {score:4.0, desc:`${prod.state} (maksymalna lotność/dyspersja)`};
+  if(st.includes("pył") || st.includes("stał")){
+    const d = (prod.dustiness||"").toLowerCase();
+    if(d.includes("wysok")) return {score:4.0, desc:"Pył / ciało stałe o wysokiej pylistości"};
+    if(d.includes("nisk")) return {score:1.5, desc:"Ciało stałe o niskiej pylistości (granulat/pasta)"};
+    if(st.includes("pył")) return {score:3.0, desc:"Pył o średniej pylistości"};
+    return {score:1.5, desc:"Ciało stałe (niskie pylenie)"};
+  }
+  // Ciecz - wg EMKG / COSHH: T.wrz <50°C Wysoka, 50-150°C Średnia, >150°C Niska (z korektą temperatury procesu)
+  const bp = prod.boilingPointC;
+  const vp = prod.vaporPressureKPa;
+  if(bp !== null){
+    const effBp = bp - Math.max(0, (temp - 20) * 1.2);
+    if(effBp < 50) return {score:4.0, desc:`Wysoka lotność (T.wrz ${bp}°C, T.proc ${temp}°C)`};
+    if(effBp <= 150) return {score:3.0, desc:`Średnia lotność (T.wrz ${bp}°C, T.proc ${temp}°C)`};
+    return {score:1.5, desc:`Niska lotność (T.wrz ${bp}°C, T.proc ${temp}°C)`};
+  }
+  if(vp !== null){
+    if(vp > 25) return {score:4.0, desc:`Wysoka lotność (prężność par ${vp} kPa)`};
+    if(vp >= 0.5) return {score:3.0, desc:`Średnia lotność (prężność par ${vp} kPa)`};
+    return {score:1.5, desc:`Niska lotność (prężność par ${vp} kPa)`};
+  }
+  return {score:3.0, desc:"Konserwatywnie średnia lotność (brak T.wrz/prężności par w KCh)"};
+}
+
+function getRiskLevel(score, active){
+  if(!active) return {code:"na", label:"Nie dotyczy", badge:"b-na", row:"row-na", fill:"EDF1F5"};
+  if(score < 6) return {code:"low", label:"NISKIE", badge:"b-low", row:"row-low", fill:"DFF5E9"};
+  if(score < 14) return {code:"med", label:"ŚREDNIE", badge:"b-med", row:"row-med", fill:"FFF5CC"};
+  if(score < 25) return {code:"sig", label:"ISTOTNE", badge:"b-sig", row:"row-sig", fill:"FFE5C7"};
+  return {code:"high", label:"WYSOKIE", badge:"b-high", row:"row-high", fill:"FAD7DC"};
+}
+
+function checkKchStatus(dateStr){
+  if(!dateStr) return {ok:false, status:"Brak daty KCh — wymagana weryfikacja", level:"err"};
+  const d = new Date(dateStr);
+  const ageY = (Date.now() - d.getTime()) / (365.25*86400000);
+  if(dateStr < "2023-01-01") return {ok:false, status:`KCh z ${dateStr} (sprzed 01.01.2023 — wymagany format UE 2020/878!)`, level:"err"};
+  if(ageY >= 5) return {ok:false, status:`KCh starsza niż 5 lat (${dateStr}) — zweryfikuj aktualność u dostawcy`, level:"warn"};
+  return {ok:true, status:`Aktualna (${dateStr})`, level:"ok"};
+}
+
+function analyzePpeGaps(prods, scen){
+  const actualTxt = ([...scen.ppeActual, scen.ppeCustom].join(" ")).toLowerCase();
+  const gaps = [];
+  const reqSummary = [];
+  const allCodes = [...new Set(prods.flatMap(p => [...p.hCodes, ...p.euhCodes]))];
+
+  for(const p of prods){
+    const r = p.ppeRequired || {};
+    const parts = [];
+    if(r.glovesMaterial || r.gloves) parts.push(`Rękawice: ${r.glovesMaterial||r.gloves}${r.breakthrough?` (${r.breakthrough})`:""}`);
+    if(r.eyes) parts.push(`Oczy: ${r.eyes}`);
+    if(r.respiratory || r.filterType) parts.push(`Drogi oddechowe: ${r.respiratory||""} ${r.filterType||""}`.trim());
+    if(r.body) parts.push(`Ciało: ${r.body}`);
+    reqSummary.push(`${p.name}: ${parts.join("; ") || "wg Sekcji 8 KCh"}`);
+
+    // Kontrola rękawic
+    const mat = (r.glovesMaterial||"").toLowerCase();
+    if((mat || allCodes.some(c=>["H310","H311","H314","H315","H317"].includes(c))) && scen.skinArea !== "none"){
+      if(!actualTxt.includes("rękawic")) gaps.push(`Brak zadeklarowanych rękawic ochronnych dla ${p.name} (KCh wymaga: ${r.glovesMaterial||r.gloves||"chemoodpornych"}).`);
+      else if(actualTxt.includes("zwykłe") || actualTxt.includes("lateks")){
+        gaps.push(`Na stanowisku używane są rękawice zwykłe/lateksowe, a KCh dla ${p.name} wymaga: ${r.glovesMaterial||"rękawic chemoodpornych EN ISO 374"}.`);
+      } else if((mat.includes("butyl") || mat.includes("viton") || mat.includes("neopren")) && actualTxt.includes("nitryl") && !actualTxt.includes("butyl") && !actualTxt.includes("neopren")){
+        gaps.push(`Rozbieżność materiału rękawic dla ${p.name}: KCh wskazuje ${r.glovesMaterial}, a na stanowisku są rękawice nitrylowe.`);
+      }
+    }
+    // Kontrola oczu
+    if(allCodes.some(c=>["H314","H318"].includes(c)) && scen.routes.eye){
+      if(!actualTxt.includes("gogle") && !actualTxt.includes("przyłbic")){
+        gaps.push(`Dla substancji żrącej/uszkadzającej oczy (${p.name}) wymagane są szczelne gogle lub przyłbica (zwykłe okulary otwarte nie wystarczą).`);
+      }
+    } else if(allCodes.includes("H319") && scen.routes.eye && !actualTxt.includes("okular") && !actualTxt.includes("gogle")){
+      gaps.push(`Brak ochrony oczu dla ${p.name} (H319 — drażniący dla oczu).`);
+    }
+    // Kontrola dróg oddechowych
+    const fType = (r.filterType||"").toLowerCase();
+    if(fType && (scen.routes.vap || scen.routes.aer || scen.routes.dust)){
+      if(fType.includes("a") && !actualTxt.includes("pochłaniacz") && !actualTxt.includes("maska pełnotwarzowa")){
+        if(scen.vent === "none" || scen.vent === "natural" || scen.vent === "general" || !scen.levOk){
+          gaps.push(`KCh dla ${p.name} wskazuje filtr typu ${r.filterType}, a na stanowisku brak półmaski z pochłaniaczem (przy braku potwierdzonego odciągu).`);
+        }
+      }
+    }
+  }
+  return {gaps:[...new Set(gaps)], reqSummary};
+}
+
+function computeFullAssessment(){
+  syncJobFromUI();
+  const usedProdsMap = new Map();
+  const alerts = [];
+  const masterActions = [];
+
+  const addAction = (priority, stopLevel, action, verification) => {
+    if(!masterActions.some(a => a.action.toLowerCase() === action.toLowerCase())){
+      masterActions.push({priority, stopLevel, action, verification});
+    }
+  };
+
+  const scenarioResults = state.scenarios.map(scen => {
+    const prods = scen.products.map(sp => {
+      const found = state.library.find(x => x.id === sp.libId || x.name.toLowerCase() === sp.label.toLowerCase());
+      const p = found || upsertLibraryProduct({name:sp.label, matchedRef:sp.label, confidence:"low", notes:["Brak odczytanej KCh — użyto danych zastępczych."]});
+      usedProdsMap.set(p.id, p);
+      return p;
+    });
+
+    const allCodes = [...new Set(prods.flatMap(p => [...p.hCodes, ...p.euhCodes]))];
+    const haz = getHazardBand(allCodes);
+
+    // Normalizacja ilości do g / ml
+    const normAmt = (scen.unit === "l" || scen.unit === "kg") ? scen.amt * 1000 : scen.amt;
+    const amtScore = normAmt <= 100 ? 1.0 : normAmt <= 1000 ? 1.3 : normAmt <= 10000 ? 1.7 : 2.1;
+    const shiftMin = scen.min * scen.ops;
+    const durScore = shiftMin <= 15 ? 0.8 : shiftMin <= 60 ? 1.1 : shiftMin <= 240 ? 1.5 : 1.9;
+    const freqMult = scen.days <= 1 ? 0.7 : scen.days <= 3 ? 0.85 : scen.days <= 5 ? 1.0 : 1.1;
+    const relScore = scen.release === "low" ? 1.0 : scen.release === "medium" ? 1.5 : 2.0;
+    const contMult = {open:1.0, partial:0.7, closed_open:0.5, closed:0.2}[scen.containment] || 1.0;
+
+    // 1. TOR INHALACYJNY
+    const inhActive = scen.routes.vap || scen.routes.aer || scen.routes.dust;
+    let worstVol = {score:1.5, desc:"Niska lotność"};
+    for(const p of prods){
+      const v = getVolatilityScore(p, scen.temp);
+      if(v.score > worstVol.score) worstVol = v;
+    }
+    if(scen.routes.aer && worstVol.score < 4.0) worstVol = {score:4.0, desc:"Tworzenie aerozolu/mgły w procesie (natrysk)"};
+
+    const expFactor = ((amtScore + durScore) / 2) * freqMult;
+    const inhInitial = inhActive ? +(haz.score * worstVol.score * relScore * expFactor).toFixed(2) : 0;
+
+    let ventMult = {none:1.0, natural:0.85, general:0.7, lev:0.25, booth:0.15, closed_ext:0.1}[scen.vent] || 1.0;
+    let ventNote = VENT_LABELS[scen.vent];
+    if((scen.vent === "lev" || scen.vent === "booth") && !scen.levOk){
+      ventMult = scen.vent === "booth" ? 0.55 : 0.75; // brak potwierdzenia = ograniczona redukcja!
+      ventNote += " (BRAK potwierdzenia skuteczności — ograniczona redukcja modelowa)";
+      addAction("WYSOKI", "Techniczne", `Potwierdzić pomiarowo skuteczność wentylacji (${VENT_LABELS[scen.vent]}) w czynności „${scen.name}”.`, "Protokół pomiaru prędkości przepływu / wydajności odciągu");
+    }
+    const inhCombMult = +(contMult * ventMult).toFixed(3);
+    const inhResidual = inhActive ? +(inhInitial * inhCombMult).toFixed(2) : 0;
+
+    // 2. TOR SKÓRNY
+    const hasSkinNote = prods.some(p => (p.ingredients||[]).some(i => i.skinNote));
+    const skinActive = scen.routes.skin && scen.skinArea !== "none";
+    let skinHaz = 1.5;
+    if(allCodes.some(c=>["H310","H314"].includes(c))) skinHaz = 5;
+    else if(allCodes.some(c=>["H311","H317"].includes(c)) || (hasSkinNote && haz.score >= 4)) skinHaz = 4;
+    else if(allCodes.some(c=>["H312","H315","EUH066","EUH208"].includes(c)) || hasSkinNote) skinHaz = 3;
+
+    const areaScore = {none:0, small:1.0, medium:2.0, large:3.2}[scen.skinArea] || 0;
+    const timeScore = {immediate:0.8, "15":1.2, "60":1.8, over60:2.5}[scen.skinTime] || 1.2;
+    let skinInitial = skinActive ? +(skinHaz * areaScore * timeScore * freqMult).toFixed(2) : 0;
+    if(skinActive && allCodes.some(c=>["H310","H314"].includes(c))){
+      skinInitial = Math.max(skinInitial, (scen.skinArea === "small" && scen.skinTime === "immediate") ? 15.0 : 26.0);
+    }
+    // Redukcja skórna TYLKO przez zamknięcie procesu; ŚOI = 0% redukcji modelowej
+    const skinResidual = skinActive ? +(skinInitial * contMult).toFixed(2) : 0;
+
+    // 3. TOR OCZY (osobny tor!)
+    const eyeActive = scen.routes.eye;
+    let eyeHaz = 1.0;
+    if(allCodes.some(c=>["H314","H318","EUH070"].includes(c))) eyeHaz = 5;
+    else if(allCodes.includes("H319")) eyeHaz = 3;
+    else if(allCodes.includes("H315")) eyeHaz = 2;
+    const splashScore = scen.release === "high" || scen.routes.aer ? 3.0 : scen.release === "medium" ? 2.0 : 1.2;
+    let eyeInitial = eyeActive ? +(eyeHaz * splashScore * 1.2).toFixed(2) : 0;
+    if(eyeActive && allCodes.some(c=>["H314","H318"].includes(c))){
+      eyeInitial = Math.max(eyeInitial, scen.release === "high" ? 26.0 : 16.0);
+      if(!scen.orgActual.some(o => o.toLowerCase().includes("myjka"))){
+        addAction("KRYTYCZNY", "Techniczne / Ratunkowe", `Zapewnić myjkę do oczu / prysznic bezpieczeństwa bezpośrednio przy stanowisku dla czynności „${scen.name}” (występują kody H314/H318).`, "Odbiór techniczny i przegląd sprawności myjki do oczu");
+      }
+    }
+    const eyeResidual = eyeActive ? +(eyeInitial * contMult).toFixed(2) : 0;
+
+    // 4. TOR POŻAR / WYBUCH (ATEX)
+    const minFlash = prods.map(p=>p.flashPointC).filter(v=>v!==null).reduce((a,b)=>Math.min(a,b), Infinity);
+    const hasFlamCode = allCodes.some(c => /^H22[0-8]|^H24[0-2]|^H25[0-2]|EUH018|H26[01]|H27[0-2]/.test(c));
+    const nearFlash = minFlash !== Infinity && scen.temp >= (minFlash - 15);
+    const fireActive = hasFlamCode || nearFlash;
+
+    let fireHaz = 2.0;
+    if(allCodes.some(c=>["H220","H222","H224","H240","H250"].includes(c)) || minFlash < 23) fireHaz = 5.0;
+    else if(allCodes.some(c=>["H221","H223","H225","H241","H271"].includes(c)) || minFlash < 60) fireHaz = 4.0;
+    else if(hasFlamCode || nearFlash) fireHaz = 3.0;
+
+    const fireAmt = normAmt <= 100 ? 1.0 : normAmt <= 1000 ? 1.4 : normAmt <= 10000 ? 1.9 : 2.4;
+    const fireIgnFactor = scen.ign === "present" ? 2.4 : scen.ign === "possible" ? 1.9 : 1.3;
+    const fireInitial = fireActive ? +(fireHaz * fireAmt * fireIgnFactor).toFixed(2) : 0;
+
+    // Redukcja pożaru WYŁĄCZNIE przy potwierdzonej kontroli źródeł zapłonu!
+    const fireRedMult = (scen.ign === "controlled") ? +(contMult * Math.min(1, ventMult + 0.15)).toFixed(2) : 1.0;
+    const fireResidual = fireActive ? +(fireInitial * fireRedMult).toFixed(2) : 0;
+
+    if(fireActive && scen.ign !== "controlled"){
+      addAction("KRYTYCZNY", "Techniczne (ATEX)", `Wyeliminować/skontrolować źródła zapłonu, zapewnić uziemienie i przeprowadzić ocenę zagrożenia wybuchem (DZPW) dla czynności „${scen.name}”.`, "Ocena zagrożenia wybuchem / DZPW, protokół uziemienia");
+    }
+
+    // Analiza luk ŚOI
+    const ppeGap = analyzePpeGaps(prods, scen);
+    for(const g of ppeGap.gaps) addAction("WYSOKI", "ŚOI", `[${scen.name}] ${g}`, "Karta wydania właściwych ŚOI wg Sekcji 8 KCh");
+
+    // Narracja z AI (lub deterministyczny fallback offline)
+    const aiSc = state.aiNarrative?.scenarioAnalysis?.find(x => x.scenarioId === scen.id) || null;
+    const stopFallback = {
+      substitution: haz.score >= 4 ? "Przeanalizować możliwość zastąpienia produktu substancją o niższej klasie zagrożenia (obowiązkowe dla CMR/uczulaczy)." : "Rozważyć preparaty wodne lub niskoemisyjne przy kolejnych zakupach.",
+      technical: `Utrzymać/wzmocnić: ${VENT_LABELS[scen.vent]}; ${prods.map(p=>p.techRequired).filter(Boolean).join(" ") || "zapewnić szczelne pojemniki i wentylację zgodną z KCh."}`,
+      organizational: prods.map(p=>p.orgRequired).filter(Boolean).join(" ") || "Zapewnić dostępność KCh, instrukcję stanowiskową, zakaz jedzenia/picia i higienę rąk.",
+      ppe: ppeGap.reqSummary.join(" | ")
+    };
+
+    const scenRes = {
+      scenario: scen,
+      products: prods,
+      allCodes,
+      haz,
+      params: {normAmt, amtScore, shiftMin, durScore, freqMult, relScore, contMult, ventMult, ventNote, worstVol, hasSkinNote, minFlash},
+      tracks: {
+        inh: {active:inhActive, initial:inhInitial, residual:inhResidual, mult:inhCombMult, initLvl:getRiskLevel(inhInitial, inhActive), resLvl:getRiskLevel(inhResidual, inhActive), formula: inhActive ? `${inhInitial.toFixed(2)} × ${inhCombMult.toFixed(2)} = ${inhResidual.toFixed(2)} (red. ${Math.round((1-inhCombMult)*100)}%)` : "Nie dotyczy"},
+        skin: {active:skinActive, initial:skinInitial, residual:skinResidual, mult:contMult, initLvl:getRiskLevel(skinInitial, skinActive), resLvl:getRiskLevel(skinResidual, skinActive), formula: skinActive ? `${skinInitial.toFixed(2)} × ${contMult.toFixed(2)} = ${skinResidual.toFixed(2)} (ŚOI: 0% red. modelowej)` : "Nie dotyczy"},
+        eye: {active:eyeActive, initial:eyeInitial, residual:eyeResidual, mult:contMult, initLvl:getRiskLevel(eyeInitial, eyeActive), resLvl:getRiskLevel(eyeResidual, eyeActive), formula: eyeActive ? `${eyeInitial.toFixed(2)} × ${contMult.toFixed(2)} = ${eyeResidual.toFixed(2)} (ŚOI: 0% red. modelowej)` : "Nie dotyczy"},
+        fire: {active:fireActive, initial:fireInitial, residual:fireResidual, mult:fireRedMult, initLvl:getRiskLevel(fireInitial, fireActive), resLvl:getRiskLevel(fireResidual, fireActive), formula: fireActive ? `${fireInitial.toFixed(2)} × ${fireRedMult.toFixed(2)} = ${fireResidual.toFixed(2)}${scen.ign!=='controlled'?' (blokada redukcji: brak kontroli zapłonu)':''}` : "Brak zagrożenia palnością"}
+      },
+      ppeGap,
+      narrative: {
+        exposureNotes: aiSc?.exposureNotes || `Czynność „${scen.name}” (${scen.method}) prowadzona przez ${shiftMin} min/zmianę (${scen.days} dni/tydz.) w układzie: ${CONT_LABELS[scen.containment]}, wentylacja: ${VENT_LABELS[scen.vent]}.`,
+        ppeGapComment: aiSc?.ppeGapComment || (ppeGap.gaps.length ? ppeGap.gaps.join(" ") : "Nie wykryto krytycznych rozbieżności automatycznych — potwierdzić czas przebicia rękawic i termin wymiany filtrów z Sekcją 8 KCh."),
+        stop: aiSc?.stop || stopFallback,
+        emergencyProcedure: aiSc?.emergencyProcedure || prods.map(p=>`${p.name} — Pierwsza pomoc: ${p.firstAid||"wg Sekcji 4 KCh"}. Rozlanie/pożar: ${p.spillFire||"wg Sekcji 5-6 KCh"}. Odpady: ${p.disposal||"wg Sekcji 13 KCh"}.`).join(" ")
+      }
+    };
+
+    if(scenRes.tracks.inh.resLvl.code === "high" || scenRes.tracks.inh.resLvl.code === "sig"){
+      addAction(scenRes.tracks.inh.resLvl.code==="high"?"KRYTYCZNY":"WYSOKI", "Techniczne / Pomiary", `Obniżyć narażenie inhalacyjne w czynności „${scen.name}” (odciąg miejscowy/zamknięcie) i wykonać pomiary NDS/NDSCh.`, "Sprawozdanie z badań akredytowanego laboratorium");
+    }
+    return scenRes;
+  });
+
+  const usedProds = [...usedProdsMap.values()];
+  const globalCodes = [...new Set(usedProds.flatMap(p => [...p.hCodes, ...p.euhCodes]))];
+
+  // GLOBALNE ALERTY PRAWNE (STOP-TRIGGERS PL/UE 2024+)
+  const cmrCodes = globalCodes.filter(c => ["H340","H350","H350i","H360","H360F","H360D","H360FD","H360Fd","H360Df"].includes(c));
+  if(cmrCodes.length){
+    alerts.push({level:"err", tag:"CMR / REPRO 2024", text:`Wykryto czynniki rakotwórcze, mutagenne lub reprotoksyczne kat. 1A/1B (${cmrCodes.join(", ")}). Model przesiewowy NIE WYSTARCZA! Obowiązuje rozporządzenie MZ z 26.07.2024 r.: analiza substytucji, rejestr prac i pracowników, informacja do PIS/PIP, częstsze pomiary stężeń i profilaktyczne badania lekarskie.`});
+    addAction("KRYTYCZNY", "Substytucja / Prawne", `Wdrożyć pełny reżim CMR/Repro (rozp. MZ z 26.07.2024 r.) dla kodów ${cmrCodes.join(", ")}: udokumentować analizę substytucji, założyć rejestr prac i pracowników oraz zgłosić do PIS/PIP.`, "Rejestr CMR/Repro + analiza substytucji + sprawozdanie PIS");
+  }
+
+  const respSens = globalCodes.filter(c => ["H334","EUH204"].includes(c));
+  if(respSens.length){
+    alerts.push({level:"err", tag:"UCZULACZ ODDECHOWY", text:`Wykryto czynnik uczulający drogi oddechowe (${respSens.join(", ")}). Nawet niskie stężenia mogą wywołać astmę zawodową — wymagany ścisły nadzór techniczny, nadzór medyczny i substytucja.`});
+  }
+
+  const edPbt = globalCodes.filter(c => ["EUH380","EUH381","EUH430","EUH440","EUH441","EUH450","EUH451"].includes(c));
+  if(edPbt.length){
+    alerts.push({level:"warn", tag:"NOWE KLASY CLP", text:`Wykryto nowe klasy zagrożeń CLP (2023/707): ${edPbt.join(", ")} (zaburzające układ hormonalny / PBT / PMT). Wymagana szczególna kontrola emisji i gospodarki odpadami.`});
+  }
+
+  const pregCodes = globalCodes.filter(c => ["H340","H350","H350i","H360","H360D","H360F","H360FD","H361","H361d","H362","H370","H371","H372","H373"].includes(c));
+  if(pregCodes.length){
+    const activeGrp = state.job.pregnant ? "NA STANOWISKU ZGŁOSZONO KOBIETY W CIĄŻY/KARMIĄCE! " : "";
+    alerts.push({level: state.job.pregnant ? "err" : "warn", tag:"CIĄŻA / MŁODOCIANI", text:`${activeGrp}Występują zwroty ${pregCodes.join(", ")} objęte wykazem prac wzbronionych kobietom w ciąży, karmiącym piersią oraz młodocianym (rozp. RM z 3.04.2017 r. / 19.06.2023 r.).`});
+    if(state.job.pregnant || state.job.youth){
+      addAction("KRYTYCZNY", "Organizacyjne / Prawne", "Odsunąć kobiety w ciąży/karmiące oraz młodocianych od prac z czynnikami o kodach: " + pregCodes.join(", "), "Decyzja organizacyjna / przeniesienie na inne stanowisko");
+    }
+  }
+
+  const ndsIngs = usedProds.flatMap(p => (p.ingredients||[]).filter(i => i.nds && !/brak|nie ustal/i.test(i.nds)).map(i => `${i.name} (${i.cas||"CAS?"}: NDS ${i.nds})`));
+  const hasMeasurements = state.scenarios.some(s => s.orgActual.some(o => o.includes("pomiary NDS")));
+  if(ndsIngs.length && !hasMeasurements){
+    alerts.push({level:"warn", tag:"POMIARY NDS", text:`W KCh zidentyfikowano składniki z określonymi wartościami NDS (${ndsIngs.slice(0,4).join("; ")}${ndsIngs.length>4?"...":""}), a nie potwierdzono aktualnych pomiarów środowiska pracy (rozp. MZ z 2.02.2011 r.).`});
+    addAction("WYSOKI", "Organizacyjne / Pomiary", "Zlecić akredytowane badania i pomiary stężeń czynników szkodliwych (NDS/NDSCh) dla składników z Sekcji 8.1 KCh.", "Sprawozdanie z pomiarów środowiska pracy + wpis do rejestru");
+  }
+
+  for(const p of usedProds){
+    const ks = checkKchStatus(p.sdsDate);
+    if(!ks.ok){
+      alerts.push({level:ks.level, tag:"AKTUALNOŚĆ KCh", text:`${p.name}: ${ks.status}`});
+      addAction("WYSOKI", "Organizacyjne", `Pozyskać od dostawcy aktualną KCh dla „${p.name}” zgodną z rozporządzeniem (UE) 2020/878.`, "Zaktualizowana KCh w rejestrze i na stanowisku");
+    }
+    if(p.confidence === "low" || (p.notes && p.notes.length)){
+      alerts.push({level:"info", tag:"WERYFIKACJA AI", text:`${p.name} (pewność: ${p.confidence}): ${(p.notes||[]).join(" ") || "Sprawdź poprawność odczytanych pól z oryginalnym PDF."}`});
+    }
+  }
+
+  if(usedProds.length >= 2){
+    alerts.push({level:"info", tag:"EFEKT ADDYTYWNY", text:`Na stanowisku stosuje się ${usedProds.length} różne produkty chemiczne. W pomiarach NDS należy ocenić łączne działanie (sumę ilorazów stężeń do NDS) oraz zweryfikować niezgodności magazynowe (Sekcja 10 KCh).`});
+  }
+
+  // Dodaj rekomendacje z AI
+  if(state.aiNarrative?.extraActions){
+    for(const a of state.aiNarrative.extraActions){
+      addAction(a.priority||"ŚREDNI", a.stopLevel||"Organizacyjne", a.action, a.verification||"Potwierdzenie kierownika");
+    }
+  }
+  const prioRank = {KRYTYCZNY:1, WYSOKI:2, "ŚREDNI":3, NISKI:4, UTRZYMANIE:5};
+  masterActions.sort((a,b) => (prioRank[a.priority]||9) - (prioRank[b.priority]||9));
+
+  // Wyznaczenie najwyższego ryzyka rezydualnego na stanowisku
+  const rankMap = {na:0, low:1, med:2, sig:3, high:4};
+  let maxRes = {code:"low", label:"NISKIE", badge:"b-low"};
+  for(const sr of scenarioResults){
+    for(const k of ["inh","skin","eye","fire"]){
+      const lvl = sr.tracks[k].resLvl;
+      if(rankMap[lvl.code] > rankMap[maxRes.code]) maxRes = lvl;
+    }
+  }
+
+  const defaultWorkerCard = {
+    mainHazards: globalCodes.slice(0,5).map(c => `${c}: ${CLP_DICT[c]||"Zagrożenie wg KCh"}`),
+    mandatoryPpe: [...new Set(usedProds.flatMap(p => [p.ppeRequired.glovesMaterial?`Rękawice: ${p.ppeRequired.glovesMaterial}`:"", p.ppeRequired.eyes?`Oczy: ${p.ppeRequired.eyes}`:"", p.ppeRequired.filterType?`Ochrona oddechowa: filtr ${p.ppeRequired.filterType}`:""]).filter(Boolean))],
+    doList: ["Włącz wentylację/odciąg przed otwarciem pojemnika.","Zamykaj szczelnie opakowania natychmiast po użyciu.","Myj ręce przed przerwą, posiłkiem i po zakończeniu pracy.","Sprawdź stan rękawic przed użyciem i wymieniaj je regularnie."],
+    dontList: ["Nie jedz, nie pij i nie pal na stanowisku pracy.","Nie przelewaj chemikaliów do nieoznakowanych butelek.","Nie wykonuj prac iskrzących w pobliżu produktów palnych.","Nie używaj rozpuszczalników do mycia rąk."],
+    firstAid: usedProds.map(p=>`${p.name}: ${p.firstAid||"Oczy płukać wodą min. 15 min; skórę umyć wodą z mydłem; przy wdychaniu wyjść na świeże powietrze."}`).join(" | "),
+    spillAction: usedProds.map(p=>`${p.name}: ${p.spillFire||"Usunąć źródła zapłonu, przewietrzyć, zebrać sorbentem i przekazać jako odpad niebezpieczny."}`).join(" | ")
+  };
+
+  state.lastAssessment = {
+    generatedAt: new Date().toISOString(),
+    config: {...state.config},
+    job: {...state.job},
+    usedProds,
+    scenarioResults,
+    alerts,
+    masterActions,
+    maxRes,
+    executiveSummary: state.aiNarrative?.executiveSummary || `Przeprowadzono scenariuszową ocenę ryzyka chemicznego dla stanowiska „${state.job.name}” (${scenarioResults.length} czynności, ${usedProds.length} produktów). Najwyższy wyznaczony poziom ryzyka rezydualnego: ${maxRes.label}. Zidentyfikowano ${alerts.filter(a=>a.level==='err').length} alertów krytycznych oraz ${masterActions.length} działań w planie STOP.`,
+    incompatibilityWarning: state.aiNarrative?.incompatibilityWarning || (usedProds.map(p=>p.incompatibilities?`${p.name}: ${p.incompatibilities}`:"").filter(Boolean).join(" | ") || "Zweryfikować wzajemne niezgodności magazynowe w Sekcji 10 KCh (szczególnie kwasy, zasady, utleniacze)."),
+    workerCard: state.aiNarrative?.workerCard || defaultWorkerCard,
+    hasCmr: cmrCodes.length > 0,
+    hasAtex: scenarioResults.some(sr => sr.tracks.fire.active)
+  };
+}
+
+/* ============================================================================
+   6. RENDEROWANIE KROKU 3 (AUDIT GATE + PODGLĄD) I KROKU 4 (BIBLIOTEKA)
+============================================================================ */
+function renderAssessmentUI(){
+  const A = state.lastAssessment;
+  if(!A){
+    $("emptyAssessment").style.display = "block";
+    $("assessmentContent").style.display = "none";
+    return;
+  }
+  $("emptyAssessment").style.display = "none";
+  $("assessmentContent").style.display = "block";
+
+  $("resTitle").textContent = `Stanowisko: ${A.job.name}`;
+  $("resSub").textContent = `${A.config.company?A.config.company+" · ":""}Lokalizacja: ${A.job.location||"—"} · Pracowników: ${A.job.workers} · Nr dok.: ${A.job.docNumber||"—"} · Data: ${A.job.date}`;
+
+  const critAlerts = A.alerts.filter(a=>a.level==="err").length;
+  $("resKpis").innerHTML = `
+    <div class="kpi-card ${A.maxRes.code==='high'||A.maxRes.code==='sig'?'alert':''}"><div class="kpi-val"><span class="badge ${A.maxRes.badge}" style="font-size:17px;padding:6px 13px">${A.maxRes.label}</span></div><div class="kpi-lbl">Maks. ryzyko rezydualne</div></div>
+    <div class="kpi-card ${critAlerts?'alert':''}"><div class="kpi-val">${critAlerts}</div><div class="kpi-lbl">Alerty krytyczne (CMR/ATEX/KCh)</div></div>
+    <div class="kpi-card"><div class="kpi-val">${A.scenarioResults.length} / ${A.usedProds.length}</div><div class="kpi-lbl">Scenariusze / Produkty KCh</div></div>
+    <div class="kpi-card"><div class="kpi-val">${A.masterActions.length}</div><div class="kpi-lbl">Działania w Planie STOP</div></div>
+  `;
+
+  $("alertsList").innerHTML = A.alerts.length
+    ? A.alerts.map(a => `<div class="notice ${a.level}"><b>[${esc(a.tag)}]</b> ${esc(a.text)}</div>`).join("")
+    : `<div class="notice ok">Brak alertów krytycznych i formalnych — wszystkie KCh są aktualne i nie wykryto wyłączeń ustawowych.</div>`;
+
+  $("resProductsBody").innerHTML = A.usedProds.map(p => {
+    const ks = checkKchStatus(p.sdsDate);
+    const codes = [...p.hCodes, ...p.euhCodes];
+    return `<tr>
+      <td><b>${esc(p.name)}</b><br><span class="muted">${esc(p.manufacturer)}</span></td>
+      <td>${esc(p.sdsVersion)}<br><span class="badge ${ks.ok?'b-low':ks.level==='err'?'b-high':'b-med'}">${esc(ks.status)}</span></td>
+      <td>${esc(p.state)}<br>T.wrz: ${p.boilingPointC!==null?p.boilingPointC+"°C":"brak"}<br>T.zapł: ${p.flashPointC!==null?p.flashPointC+"°C":"brak"}<br>pH: ${esc(p.pH)}</td>
+      <td>${codes.length ? codes.map(c=>`<span class="chip" title="${esc(CLP_DICT[c]||"")}">${esc(c)}</span>`).join("") : "<span class='muted'>Brak kodów H</span>"}</td>
+      <td><span class="badge ${p.confidence==='high'?'b-low':p.confidence==='medium'?'b-med':'b-high'}">${esc(p.confidence)}</span><br><button type="button" class="sm" style="margin-top:6px" data-qedit="${p.id}">✏️ Popraw</button></td>
+    </tr>`;
+  }).join("");
+
+  $("resProductsBody").querySelectorAll("[data-qedit]").forEach(b => b.onclick = () => openQuickEditProduct(b.dataset.qedit));
+
+  $("resSummaryBody").innerHTML = A.scenarioResults.map(sr => {
+    const t = sr.tracks;
+    const cell = tr => tr.active ? `<span class="badge ${tr.initLvl.badge}">${tr.initLvl.label}</span> → <span class="badge ${tr.resLvl.badge}">${tr.resLvl.label}</span>` : `<span class="badge b-na">Nie dotyczy</span>`;
+    return `<tr>
+      <td><b>${esc(sr.scenario.name)}</b></td>
+      <td>${sr.products.map(p=>esc(p.name)).join(", ")}</td>
+      <td>${sr.params.shiftMin} min (${sr.scenario.days} d/t)</td>
+      <td>${cell(t.inh)}</td><td>${cell(t.skin)}</td><td>${cell(t.eye)}</td><td>${cell(t.fire)}</td>
+    </tr>`;
+  }).join("");
+
+  $("resScenariosContainer").innerHTML = A.scenarioResults.map((sr,idx)=>{
+    const t = sr.tracks;
+    const rows = [
+      ["Inhalacja", t.inh, `${CONT_LABELS[sr.scenario.containment]}; ${sr.params.ventNote}`],
+      ["Skóra", t.skin, `Kontakt: ${SKIN_AREA_LABELS[sr.scenario.skinArea]} (${SKIN_TIME_LABELS[sr.scenario.skinTime]}). ŚOI nie obniżają punktacji bez potwierdzenia czasu przebicia.`],
+      ["Oczy", t.eye, `Potencjał rozprysku: ${REL_LABELS[sr.scenario.release]}. ŚOI (gogle) weryfikowane oddzielnie w analizie luk.`],
+      ["Pożar / Wybuch (ATEX)", t.fire, `${IGN_LABELS[sr.scenario.ign]}${sr.params.minFlash!==Infinity?`; min. T.zapłonu ${sr.params.minFlash}°C`:""}`]
+    ];
+    return `<div class="card">
+      <div class="section-kicker">Scenariusz ${idx+1} · Pasmo zagrożenia ${sr.haz.label}</div>
+      <h2>${esc(sr.scenario.name)}</h2>
+      <p class="muted">${esc(sr.narrative.exposureNotes)}</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Tor narażenia</th><th>Ryzyko pierwotne</th><th>Zastosowane środki / Uwagi</th><th>Wzór przesiewowy</th><th>Ryzyko rezydualne</th></tr></thead>
+        <tbody>${rows.map(([lbl,tr,note])=>`<tr class="${tr.resLvl.row}">
+          <td><b>${lbl}</b></td>
+          <td><span class="badge ${tr.initLvl.badge}">${tr.initLvl.label}</span> ${tr.active?`(${tr.initial})`:""}</td>
+          <td>${esc(note)}</td>
+          <td><code>${esc(tr.formula)}</code></td>
+          <td><span class="badge ${tr.resLvl.badge}">${tr.resLvl.label}</span> ${tr.active?`(${tr.residual})`:""}</td>
+        </tr>`).join("")}</tbody>
+      </table></div>
+      <div class="grid" style="margin-top:12px">
+        <div class="notice ${sr.ppeGap.gaps.length?'warn':'ok'}" style="margin:0"><b>Analiza luk ŚOI (KCh vs Stanowisko):</b><br>${esc(sr.narrative.ppeGapComment)}</div>
+        <div class="notice info" style="margin:0"><b>Postępowanie awaryjne:</b><br>${esc(sr.narrative.emergencyProcedure)}</div>
+      </div>
+      <div class="grid-4" style="margin-top:10px">
+        <div class="notice" style="margin:0"><b>S · Substytucja</b><br>${esc(sr.narrative.stop.substitution)}</div>
+        <div class="notice" style="margin:0"><b>T · Techniczne</b><br>${esc(sr.narrative.stop.technical)}</div>
+        <div class="notice" style="margin:0"><b>O · Organizacyjne</b><br>${esc(sr.narrative.stop.organizational)}</div>
+        <div class="notice" style="margin:0"><b>P · ŚOI (KCh)</b><br>${esc(sr.narrative.stop.ppe)}</div>
+      </div>
+    </div>`;
+  }).join("");
+
+  $("resActionsBody").innerHTML = A.masterActions.length
+    ? A.masterActions.map(a => `<tr>
+        <td><span class="badge ${a.priority==='KRYTYCZNY'?'b-crit':a.priority==='WYSOKI'?'b-high':a.priority==='ŚREDNI'?'b-med':'b-low'}">${esc(a.priority)}</span></td>
+        <td><b>${esc(a.stopLevel)}</b></td>
+        <td>${esc(a.action)}</td>
+        <td>${esc(a.verification)}</td>
+      </tr>`).join("")
+    : `<tr><td colspan="4">Brak pilnych braków — utrzymać bieżące środki kontroli i okresowy przegląd oceny.</td></tr>`;
+}
+
+function openQuickEditProduct(id){
+  const p = state.library.find(x => x.id === id);
+  if(!p) return;
+  const box = $("editProdBox");
+  box.style.display = "block";
+  box.innerHTML = `
+    <h3>Korekta danych KCh: ${esc(p.name)}</h3>
+    <div class="grid-3">
+      <div><label>Nazwa produktu</label><input id="qeName" value="${esc(p.name)}"></div>
+      <div><label>Data KCh (YYYY-MM-DD)</label><input type="date" id="qeDate" value="${esc(p.sdsDate)}"></div>
+      <div><label>Stan skupienia</label><select id="qeState">${["Ciecz","Aerozol","Gaz","Ciało stałe","Pył"].map(o=>`<option ${p.state===o?"selected":""}>${o}</option>`).join("")}</select></div>
+      <div><label>Temp. wrzenia [°C]</label><input type="number" id="qeBp" value="${p.boilingPointC??""}" placeholder="np. 82"></div>
+      <div><label>Temp. zapłonu [°C]</label><input type="number" id="qeFp" value="${p.flashPointC??""}" placeholder="np. 12"></div>
+      <div><label>Wymagane rękawice (KCh)</label><input id="qeGloves" value="${esc(p.ppeRequired?.glovesMaterial||"")}"></div>
+      <div class="full"><label>Zwroty H (oddzielone spacją lub przecinkiem)</label><input id="qeH" value="${esc(p.hCodes.join(", "))}"></div>
+      <div class="full"><label>Zwroty EUH</label><input id="qeEuh" value="${esc(p.euhCodes.join(", "))}"></div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="primary sm" id="qeSaveBtn">💾 Zapisz i przelicz ocenę</button>
+      <button type="button" class="sm" onclick="$('editProdBox').style.display='none'">Anuluj</button>
+    </div>`;
+  $("qeSaveBtn").onclick = () => {
+    p.name = $("qeName").value.trim() || p.name;
+    p.sdsDate = $("qeDate").value;
+    p.state = $("qeState").value;
+    p.boilingPointC = $("qeBp").value !== "" ? Number($("qeBp").value) : null;
+    p.flashPointC = $("qeFp").value !== "" ? Number($("qeFp").value) : null;
+    p.ppeRequired.glovesMaterial = $("qeGloves").value.trim();
+    p.hCodes = normalizeCodes($("qeH").value);
+    p.euhCodes = normalizeCodes($("qeEuh").value);
+    p.confidence = "high";
+    p.notes = [];
+    box.style.display = "none";
+    computeFullAssessment();
+    saveState();
+    renderLibraryUI();
+    renderAssessmentUI();
+  };
+}
+
+function renderLibraryUI(){
+  $("libBadge").textContent = `Biblioteka KCh: ${state.library.length} prod.`;
+  $("libCount").textContent = state.library.length;
+  $("sLibSelect").innerHTML = state.library.length
+    ? `<option value="">-- Wybierz produkt z biblioteki --</option>` + state.library.map(p=>`<option value="${p.id}">${esc(p.name)} (${p.sdsDate||"brak daty"})</option>`).join("")
+    : `<option value="">(Biblioteka jest jeszcze pusta)</option>`;
+
+  $("libTableBody").innerHTML = state.library.length
+    ? state.library.map((p,i)=>{
+        const ks = checkKchStatus(p.sdsDate);
+        return `<tr>
+          <td><b>${esc(p.name)}</b></td>
+          <td>${esc(p.manufacturer)}</td>
+          <td>${esc(p.state)} · T.wrz: ${p.boilingPointC??"—"}°C · T.zapł: ${p.flashPointC??"—"}°C</td>
+          <td><span class="badge ${ks.ok?'b-low':ks.level==='err'?'b-high':'b-med'}">${esc(ks.status)}</span></td>
+          <td>${esc([...p.hCodes,...p.euhCodes].join(", ")||"—")}</td>
+          <td><button type="button" class="danger sm" data-dellib="${i}">Usuń</button></td>
+        </tr>`;
+      }).join("")
+    : `<tr><td colspan="6" class="muted">Brak zapisanych KCh. Po pierwszym wczytaniu JSON-a z Copilota produkty pojawią się tutaj automatycznie.</td></tr>`;
+
+  $("libTableBody").querySelectorAll("[data-dellib]").forEach(b => b.onclick = () => {
+    state.library.splice(+b.dataset.dellib, 1);
+    saveState(); renderLibraryUI();
+  });
+}
+
+$("saveCfgBtn").onclick = () => {
+  state.config = {
+    company: $("cfgCompany").value.trim(),
+    assessor: $("cfgAssessor").value.trim(),
+    approver: $("cfgApprover").value.trim(),
+    phone: $("cfgPhone").value.trim() || "112",
+    prefix: $("cfgPrefix").value.trim() || "ORCh"
+  };
+  saveState();
+  $("cfgStatus").innerHTML = `<div class="notice ok">Zapisano ustawienia zakładu.</div>`;
+  setTimeout(()=> $("cfgStatus").innerHTML = "", 2500);
+};
+
+$("clearLibBtn").onclick = () => {
+  if(!confirm("Czy na pewno wyczyścić całą Bibliotekę KCh?")) return;
+  state.library = []; saveState(); renderLibraryUI();
+};
+
+// Backup / Restore pliku .json
+$("exportBackupBtn").onclick = () => {
+  syncJobFromUI();
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type:"application/json"});
+  downloadBlob(blob, `ChemRisk_Baza_${new Date().toISOString().slice(0,10)}.json`);
+};
+$("importBackupBtn").onclick = () => $("importBackupFile").click();
+$("importBackupFile").onchange = e => {
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      const parsed = JSON.parse(r.result);
+      if(!parsed.config || !Array.isArray(parsed.library)) throw new Error("Nieprawidłowy plik kopii ChemRisk.");
+      state = parsed; saveState(); syncUIToState();
+      alert("Wczytano bazę ChemRisk (" + state.library.length + " produktów w bibliotece).");
+    }catch(err){ alert("Błąd wczytywania pliku: " + err.message); }
+  };
+  r.readAsText(f);
+  e.target.value = "";
+};
+
+/* ============================================================================
+   7. PROFESJONALNY GENERATOR DOCX (UTF-8 ZIP + OOXML + PION/POZIOM + STYLE)
+============================================================================ */
+function xmlEsc(s){
+  return String(s ?? "")
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, "")
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");
+}
+
+// Prawidłowy CRC32 + ZIP z użyciem TextEncoder (pełna obsługa polskich znaków UTF-8!)
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for(let n=0;n<256;n++){
+    let c = n;
+    for(let k=0;k<8;k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+
+function crc32(bytes){
+  let c = 0xFFFFFFFF;
+  for(let i=0;i<bytes.length;i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+function buildZip(files){
+  const enc = new TextEncoder();
+  const localParts = [];
+  const centralParts = [];
+  let offset = 0;
+
+  for(const f of files){
+    const nameBytes = enc.encode(f.name);
+    const dataBytes = enc.encode(f.data);
+    const crc = crc32(dataBytes);
+
+    const lh = new Uint8Array(30 + nameBytes.length);
+    const lv = new DataView(lh.buffer);
+    lv.setUint32(0, 0x04034b50, true);
+    lv.setUint16(4, 20, true);
+    lv.setUint16(6, 0x0800, true); // UTF-8 flag
+    lv.setUint16(8, 0, true); // STORE
+    lv.setUint32(14, crc, true);
+    lv.setUint32(18, dataBytes.length, true);
+    lv.setUint32(22, dataBytes.length, true);
+    lv.setUint16(26, nameBytes.length, true);
+    lh.set(nameBytes, 30);
+    localParts.push(lh, dataBytes);
+
+    const ch = new Uint8Array(46 + nameBytes.length);
+    const cv = new DataView(ch.buffer);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, dataBytes.length, true);
+    cv.setUint32(24, dataBytes.length, true);
+    cv.setUint16(28, nameBytes.length, true);
+    cv.setUint32(42, offset, true);
+    ch.set(nameBytes, 46);
+    centralParts.push(ch);
+
+    offset += lh.length + dataBytes.length;
+  }
+
+  const centralSize = centralParts.reduce((s,p)=>s+p.length, 0);
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(8, files.length, true);
+  ev.setUint16(10, files.length, true);
+  ev.setUint32(12, centralSize, true);
+  ev.setUint32(16, offset, true);
+
+  return new Blob([...localParts, ...centralParts, eocd], {type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+}
+
+// Helpery OOXML (akapity, nagłówki, callouty, tabele z w:tblHeader i w:cantSplit)
+function wRun(text, opts={}){
+  const rPr = [];
+  if(opts.bold) rPr.push("<w:b/>");
+  if(opts.italic) rPr.push("<w:i/>");
+  if(opts.color) rPr.push(`<w:color w:val="${opts.color}"/>`);
+  if(opts.size) rPr.push(`<w:sz w:val="${opts.size}"/><w:szCs w:val="${opts.size}"/>`);
+  return `<w:r>${rPr.length?`<w:rPr>${rPr.join("")}</w:rPr>`:""}<w:t xml:space="preserve">${xmlEsc(text)}</w:t></w:r>`;
+}
+
+function wPara(text, opts={}){
+  const pPr = [];
+  if(opts.style) pPr.push(`<w:pStyle w:val="${opts.style}"/>`);
+  if(opts.align) pPr.push(`<w:jc w:val="${opts.align}"/>`);
+  if(opts.keepNext) pPr.push("<w:keepNext/>");
+  if(opts.before !== undefined || opts.after !== undefined){
+    pPr.push(`<w:spacing w:before="${opts.before??60}" w:after="${opts.after??80}" w:line="260" w:lineRule="auto"/>`);
+  }
+  if(opts.fill || opts.borderLeft){
+    if(opts.fill) pPr.push(`<w:shd w:val="clear" w:fill="${opts.fill}"/>`);
+    if(opts.borderLeft) pPr.push(`<w:pBdr><w:left w:val="single" w:sz="24" w:space="8" w:color="${opts.borderLeft}"/></w:pBdr>`);
+    pPr.push(`<w:ind w:left="140" w:right="100"/>`);
+  }
+  const runs = Array.isArray(text) ? text.join("") : wRun(text, opts);
+  return `<w:p>${pPr.length?`<w:pPr>${pPr.join("")}</w:pPr>`:""}${runs}</w:p>`;
+}
+
+function wBullet(text, boldPrefix=""){
+  const runs = boldPrefix ? [wRun("• ", {bold:true, color:"125994"}), wRun(boldPrefix, {bold:true, color:"0B1F33"}), wRun(" " + text)] : [wRun("• ", {bold:true, color:"125994"}), wRun(text)];
+  return `<w:p><w:pPr><w:spacing w:before="30" w:after="50" w:line="250" w:lineRule="auto"/><w:ind w:left="340" w:hanging="180"/></w:pPr>${runs.join("")}</w:p>`;
+}
+
+function wH1(text){
+  return `<w:p><w:pPr><w:keepNext/><w:spacing w:before="240" w:after="100"/><w:pBdr><w:bottom w:val="single" w:sz="12" w:space="4" w:color="125994"/></w:pBdr></w:pPr>${wRun(text, {bold:true, size:28, color:"0B1F33"})}</w:p>`;
+}
+function wH2(text){
+  return `<w:p><w:pPr><w:keepNext/><w:spacing w:before="180" w:after="80"/></w:pPr>${wRun(text, {bold:true, size:23, color:"125994"})}</w:p>`;
+}
+function wPageBreak(){ return `<w:p><w:r><w:br w:type="page"/></w:r></w:p>`; }
+
+function wSectBreak(orient){
+  const sect = orient === "landscape"
+    ? `<w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="850" w:right="700" w:bottom="850" w:left="700" w:header="400" w:footer="400"/>`
+    : `<w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="950" w:right="850" w:bottom="950" w:left="850" w:header="400" w:footer="400"/>`;
+  return `<w:p><w:pPr><w:sectPr><w:headerReference w:type="default" r:id="rId2"/><w:footerReference w:type="default" r:id="rId3"/>${sect}</w:sectPr></w:pPr></w:p>`;
+}
+
+function wTable(rows, colWidthsPct=null, headerBg="0B2B4B"){
+  const trXml = rows.map((row, rIdx) => {
+    const isHead = rIdx === 0;
+    const tds = row.map((cell, cIdx) => {
+      const obj = (typeof cell === "object" && cell !== null) ? cell : {text: String(cell ?? "")};
+      const fill = obj.fill || (isHead ? headerBg : (rIdx % 2 === 0 ? "F8FAFC" : "FFFFFF"));
+      const color = obj.color || (isHead ? "FFFFFF" : "162536");
+      const bold = obj.bold !== undefined ? obj.bold : isHead;
+      const wAttr = colWidthsPct ? `<w:tcW w:w="${Math.round(colWidthsPct[cIdx]*50)}" w:type="pct"/>` : `<w:tcW w:w="0" w:type="auto"/>`;
+      const lines = String(obj.text ?? "").split("\n");
+      const content = lines.map(l => `<w:p><w:pPr><w:spacing w:before="20" w:after="20" w:line="240" w:lineRule="auto"/>${obj.align?`<w:jc w:val="${obj.align}"/>`:""}</w:pPr>${wRun(l, {bold, color, size: isHead ? 18 : (obj.size||18)})}</w:p>`).join("");
+      return `<w:tc><w:tcPr>${wAttr}<w:shd w:val="clear" w:fill="${fill}"/><w:vAlign w:val="top"/><w:tcMar><w:top w:w="80" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:left w:w="100" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tcMar></w:tcPr>${content}</w:tc>`;
+    }).join("");
+    return `<w:tr><w:trPr><w:cantSplit/>${isHead?"<w:tblHeader/>":""}</w:trPr>${tds}</w:tr>`;
+  }).join("");
+
+  return `<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders><w:top w:val="single" w:sz="6" w:color="BCCCDC"/><w:bottom w:val="single" w:sz="8" w:color="125994"/><w:left w:val="single" w:sz="4" w:color="D6E0EA"/><w:right w:val="single" w:sz="4" w:color="D6E0EA"/><w:insideH w:val="single" w:sz="4" w:color="D6E0EA"/><w:insideV w:val="single" w:sz="4" w:color="D6E0EA"/></w:tblBorders></w:tblPr>${trXml}</w:tbl>`;
+}
+
+function buildStylesXml(){
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="20"/><w:szCs w:val="20"/><w:color w:val="162536"/></w:rPr></w:rPrDefault></w:docDefaults>
+</w:styles>`;
+}
+
+function buildHeaderXml(A, subtitle){
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:p><w:pPr><w:jc w:val="right"/><w:pBdr><w:bottom w:val="single" w:sz="4" w:space="4" w:color="C5D4E3"/></w:pBdr></w:pPr>
+    ${wRun(`${A.config.company ? A.config.company + " · " : ""}${subtitle} · ${A.job.name} · Nr ${A.job.docNumber || "—"}`, {size:16, color:"5C6F82"})}
+  </w:p>
+</w:hdr>`;
+}
+
+function buildFooterXml(A){
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:p><w:pPr><w:jc w:val="center"/><w:pBdr><w:top w:val="single" w:sz="4" w:space="4" w:color="C5D4E3"/></w:pBdr></w:pPr>
+    ${wRun(`ChemRisk v3 · Data oceny: ${A.job.date} · Strona `, {size:16, color:"5C6F82"})}
+    <w:r><w:rPr><w:sz w:val="16"/><w:color w:val="5C6F82"/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r>
+    <w:r><w:rPr><w:sz w:val="16"/><w:color w:val="5C6F82"/></w:rPr><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r>
+    <w:r><w:rPr><w:sz w:val="16"/><w:color w:val="5C6F82"/></w:rPr><w:fldChar w:fldCharType="end"/></w:r>
+    ${wRun(" z ", {size:16, color:"5C6F82"})}
+    <w:r><w:rPr><w:sz w:val="16"/><w:color w:val="5C6F82"/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r>
+    <w:r><w:rPr><w:sz w:val="16"/><w:color w:val="5C6F82"/></w:rPr><w:instrText xml:space="preserve"> NUMPAGES </w:instrText></w:r>
+    <w:r><w:rPr><w:sz w:val="16"/><w:color w:val="5C6F82"/></w:rPr><w:fldChar w:fldCharType="end"/></w:r>
+  </w:p>
+</w:ftr>`;
+}
+
+function buildWorkerCardBodyXml(A){
+  const wc = A.workerCard;
+  let b = "";
+  b += wTable([[{text:"KARTA BEZPIECZNEJ PRACY Z CHEMIKALIAMI (INSTRUKCJA STANOWISKOWA)", bold:true, size:24, color:"FFFFFF", fill:"0B2B4B", align:"center"}]], [100]);
+  b += wPara("");
+  b += wTable([
+    ["Stanowisko / Lokalizacja", "Produkty na stanowisku", "Nr alarmowy / Ratunkowy"],
+    [`${A.job.name}\n${A.job.location||""}`, A.usedProds.map(p=>p.name).join("\n"), {text:A.config.phone||"112", bold:true, color:"B02A37", size:22, align:"center"}]
+  ], [36, 42, 22], "125994");
+  b += wH2("1. GŁÓWNE ZAGROŻENIA (CZEGO SIĘ STRZEC)");
+  (wc.mainHazards||[]).forEach(x => b += wBullet(x));
+  b += wH2("2. OBOWIĄZKOWE ŚRODKI OCHRONY INDYWIDUALNEJ (ZAŁÓŻ PRZED PRACĄ)");
+  (wc.mandatoryPpe && wc.mandatoryPpe.length ? wc.mandatoryPpe : ["Stosuj ŚOI zgodne z Sekcją 8 KCh dostępnej na stanowisku."]).forEach(x => b += wBullet(x));
+  b += wPara("");
+  b += wTable([
+    [{text:"TAK — ZAWSZE RÓB", fill:"137A52", color:"FFFFFF", bold:true}, {text:"NIE — ZAKAZANE", fill:"B02A37", color:"FFFFFF", bold:true}],
+    [{text:(wc.doList||[]).map(x=>"• "+x).join("\n"), fill:"EFFAF4"}, {text:(wc.dontList||[]).map(x=>"• "+x).join("\n"), fill:"FEF0F2"}]
+  ], [50, 50]);
+  b += wH2("3. PIERWSZA POMOC I POSTĘPOWANIE AWARYJNE");
+  b += wPara([wRun("Pierwsza pomoc: ", {bold:true, color:"0B1F33"}), wRun(wc.firstAid || "Wg Sekcji 4 KCh.")], {fill:"F2F7FC", borderLeft:"125994"});
+  b += wPara([wRun("Rozlanie / Pożar: ", {bold:true, color:"8A1F2B"}), wRun(wc.spillAction || "Wg Sekcji 5 i 6 KCh.")], {fill:"FEF0F2", borderLeft:"B02A37"});
+  b += wPara(`Karty charakterystyk (KCh) dostępne są na stanowisku. Data aktualizacji karty: ${A.job.date}.`, {size:17, color:"5C6F82", before:100});
+  return b;
+}
+
+function buildFullReportXml(A){
+  let b = "";
+
+  // ===== SEKCJA 1 (PION): STRONA TYTUŁOWA + METRYCZKA + EXECUTIVE SUMMARY + REJESTR KCh =====
+  b += wTable([[{text:"OCENA RYZYKA ZAWODOWEGO\nCZYNNIKI CHEMICZNE W ŚRODOWISKU PRACY", bold:true, size:28, color:"FFFFFF", fill:"0B2B4B", align:"center"}]], [100]);
+  b += wPara("");
+  const groupsStr = [A.job.pregnant?"Kobiety w ciąży/karmiące":"", A.job.youth?"Młodociani":"", A.job.single?"Praca w pojedynkę":""].filter(Boolean).join(", ") || "Brak zgłoszonych grup szczególnego ryzyka";
+
+  b += wTable([
+    ["METRYCZKA DOKUMENTU", "DANE"],
+    ["Zakład / Firma", A.config.company || "—"],
+    ["Numer dokumentu", A.job.docNumber || "—"],
+    ["Stanowisko pracy", {text:A.job.name, bold:true}],
+    ["Lokalizacja / Wydział", A.job.location || "—"],
+    ["Liczba pracowników / Grupy wrażliwe", `${A.job.workers} os. | ${groupsStr}`],
+    ["Data sporządzenia / Planowany przegląd", `${A.job.date}  /  ${A.job.reviewDate || "za 12 miesięcy lub po zmianie"}`],
+    ["Sporządził(a) / Zatwierdził(a)", `${A.config.assessor || "—"}  |  ${A.config.approver || "—"}`],
+    ["Maksymalny poziom ryzyka rezydualnego", {text:A.maxRes.label, bold:true, fill:A.maxRes.fill}]
+  ], [38, 62], "125994");
+
+  b += wH1("PODSUMOWANIE ZARZĄDCZE I ALERTY PRAWNE");
+  b += wPara(A.executiveSummary, {fill:"F2F7FC", borderLeft:"125994"});
+  if(A.job.desc) b += wPara([wRun("Opis prac na stanowisku: ", {bold:true}), wRun(A.job.desc)]);
+
+  if(A.alerts.length){
+    A.alerts.forEach(a => {
+      const fill = a.level==="err"?"FEF0F2":a.level==="warn"?"FFF7E0":"EEF5FC";
+      const brd = a.level==="err"?"B02A37":a.level==="warn"?"D98A00":"125994";
+      b += wPara([wRun(`[${a.tag}] `, {bold:true, color:brd}), wRun(a.text)], {fill, borderLeft:brd, before:40, after:60});
+    });
+  } else {
+    b += wPara("Nie zidentyfikowano krytycznych alertów formalnych ani ustawowych wyłączeń z modelu przesiewowego.", {fill:"EFFAF4", borderLeft:"137A52"});
+  }
+
+  b += wH1("1. REJESTR CZYNNIKÓW CHEMICZNYCH (DANE Z KCh)");
+  const prodRows = [["Produkt / Producent", "KCh (wersja / data)", "Fizykochemia (Sekcja 9)", "Klasyfikacja H / EUH", "Składniki z NDS (Sekcja 3 / 8.1)"]];
+  for(const p of A.usedProds){
+    const ks = checkKchStatus(p.sdsDate);
+    const hList = [...p.hCodes, ...p.euhCodes].map(c => `${c}${CLP_DICT[c] ? " ("+CLP_DICT[c]+")" : ""}`).join("\n") || "Brak kodów H";
+    const ndsList = (p.ingredients||[]).map(i => `${i.name} [${i.cas||"—"}] ${i.conc||""}${i.nds?` · NDS: ${i.nds}`:""}${i.ndsch?` / NDSCh: ${i.ndsch}`:""}${i.skinNote?" [SKÓRA]":""}`).join("\n") || "Brak składników z NDS w KCh";
+    prodRows.push([
+      `${p.name}\n${p.manufacturer}`,
+      {text:`Wersja: ${p.sdsVersion}\n${ks.status}`, fill:ks.ok?"EFFAF4":ks.level==="err"?"FEF0F2":"FFF7E0"},
+      `Stan: ${p.state}\nT.wrz: ${p.boilingPointC!==null?p.boilingPointC+"°C":"brak"}\nT.zapł: ${p.flashPointC!==null?p.flashPointC+"°C":"brak"}\npH: ${p.pH}`,
+      hList,
+      ndsList
+    ]);
+  }
+  b += wTable(prodRows, [18, 16, 16, 26, 24]);
+  b += wPara([wRun("Niezgodności chemiczne i efekt addytywny: ", {bold:true}), wRun(A.incompatibilityWarning)], {before:100});
+
+  // PRZEJŚCIE DO SEKCJI 2 (POZIOM — LANDSCAPE)
+  b += wSectBreak("portrait");
+
+  // ===== SEKCJA 2 (POZIOM): ZBIORCZA MAPA + KARTY SCENARIUSZY + PLAN STOP =====
+  b += wH1("2. ZBIORCZA MAPA RYZYKA STANOWISKA");
+  const sumRows = [["Czynność (Scenariusz)", "Produkty", "Czas / zm.", "Inhalacja (Pierw. → Rez.)", "Skóra (Pierw. → Rez.)", "Oczy (Pierw. → Rez.)", "Pożar / ATEX (Pierw. → Rez.)"]];
+  for(const sr of A.scenarioResults){
+    const fmt = tr => ({text: tr.active ? `${tr.initLvl.label} (${tr.initial})\n→ ${tr.resLvl.label} (${tr.residual})` : "Nie dotyczy", fill:tr.resLvl.fill, bold:tr.active});
+    sumRows.push([
+      `${sr.scenario.name}\n(${sr.scenario.method})`,
+      sr.products.map(p=>p.name).join(", "),
+      `${sr.params.shiftMin} min\n${sr.scenario.days} d/tydz.`,
+      fmt(sr.tracks.inh), fmt(sr.tracks.skin), fmt(sr.tracks.eye), fmt(sr.tracks.fire)
+    ]);
+  }
+  b += wTable(sumRows, [18, 16, 10, 14, 14, 14, 14]);
+
+  b += wH1("3. SZCZEGÓŁOWE KARTY SCENARIUSZY NARAŻENIA");
+  A.scenarioResults.forEach((sr, idx) => {
+    if(idx > 0) b += wPageBreak();
+    const s = sr.scenario, t = sr.tracks;
+    b += wH2(`Scenariusz ${idx+1}: ${s.name}  [Pasmo zagrożenia: ${sr.haz.label}]`);
+    b += wPara(sr.narrative.exposureNotes);
+
+    b += wTable([
+      ["Tor narażenia", "Ryzyko pierwotne", "Środki techniczne / Warunki przyjęte", "Wzór redukcji modelowej", "Ryzyko rezydualne"],
+      ["Inhalacja", {text:`${t.inh.initLvl.label}${t.inh.active?` (${t.inh.initial})`:""}`, fill:t.inh.initLvl.fill, bold:true}, `${CONT_LABELS[s.containment]}; ${sr.params.ventNote}; lotność: ${sr.params.worstVol.desc}`, t.inh.formula, {text:`${t.inh.resLvl.label}${t.inh.active?` (${t.inh.residual})`:""}`, fill:t.inh.resLvl.fill, bold:true}],
+      ["Skóra", {text:`${t.skin.initLvl.label}${t.skin.active?` (${t.skin.initial})`:""}`, fill:t.skin.initLvl.fill, bold:true}, `Powierzchnia: ${SKIN_AREA_LABELS[s.skinArea]}; czas: ${SKIN_TIME_LABELS[s.skinTime]}. ŚOI oceniane oddzielnie (0% automatycznej redukcji).`, t.skin.formula, {text:`${t.skin.resLvl.label}${t.skin.active?` (${t.skin.residual})`:""}`, fill:t.skin.resLvl.fill, bold:true}],
+      ["Oczy", {text:`${t.eye.initLvl.label}${t.eye.active?` (${t.eye.initial})`:""}`, fill:t.eye.initLvl.fill, bold:true}, `Potencjał rozprysku: ${REL_LABELS[s.release]}. Ochrona oczu i myjka weryfikowane w analizie luk.`, t.eye.formula, {text:`${t.eye.resLvl.label}${t.eye.active?` (${t.eye.residual})`:""}`, fill:t.eye.resLvl.fill, bold:true}],
+      ["Pożar / Wybuch (ATEX)", {text:`${t.fire.initLvl.label}${t.fire.active?` (${t.fire.initial})`:""}`, fill:t.fire.initLvl.fill, bold:true}, `${IGN_LABELS[s.ign]}${sr.params.minFlash!==Infinity?`; min. T.zapłonu: ${sr.params.minFlash}°C`:""}; T.procesu: ${s.temp}°C`, t.fire.formula, {text:`${t.fire.resLvl.label}${t.fire.active?` (${t.fire.residual})`:""}`, fill:t.fire.resLvl.fill, bold:true}]
+    ], [14, 13, 35, 25, 13]);
+
+    b += wPara("");
+    b += wTable([
+      ["Parametry wejściowe scenariusza", "Faktyczne ŚOI i organizacja na stanowisku", "Analiza luk ŚOI (KCh vs Stanowisko)"],
+      [
+        `Produkty: ${sr.products.map(p=>p.name).join(", ")}\nIlość: ${s.amt} ${s.unit} (${sr.params.amtScore} pkt) | Czas: ${sr.params.shiftMin} min (${sr.params.durScore} pkt)\nCzęstotliwość: ${s.days} d/t (×${sr.params.freqMult}) | Uwalnianie: ${REL_LABELS[s.release]} (${sr.params.relScore} pkt)\nZamknięcie: ×${sr.params.contMult} | Wentylacja: ×${sr.params.ventMult}`,
+        `ŚOI na stanowisku: ${[...s.ppeActual, s.ppeCustom].filter(Boolean).join(", ") || "brak zadeklarowanych"}\nŚrodki organizacyjne: ${s.orgActual.join(", ") || "brak potwierdzonych"}`,
+        {text:sr.narrative.ppeGapComment, fill:sr.ppeGap.gaps.length?"FFF7E0":"EFFAF4"}
+      ]
+    ], [33, 33, 34], "2D5275");
+
+    b += wPara([wRun("Zalecenia wg hierarchii STOP:", {bold:true, color:"0B1F33"})], {before:100, after:40});
+    b += wBullet(sr.narrative.stop.substitution, "Substytucja (S):");
+    b += wBullet(sr.narrative.stop.technical, "Środki techniczne (T):");
+    b += wBullet(sr.narrative.stop.organizational, "Środki organizacyjne (O):");
+    b += wBullet(sr.narrative.stop.ppe, "Środki ochrony indywidualnej (P):");
+    b += wPara([wRun("Postępowanie awaryjne (rozlanie / pierwsza pomoc / pożar / odpady): ", {bold:true, color:"8A1F2B"}), wRun(sr.narrative.emergencyProcedure)], {fill:"FDF6F6", borderLeft:"B02A37", before:60});
+  });
+
+  b += wPageBreak();
+  b += wH1("4. ZBIORCZY PLAN DZIAŁAŃ NAPRAWCZYCH (HIERARCHIA STOP)");
+  const actRows = [["Priorytet", "Poziom STOP", "Działanie do wdrożenia", "Sposób weryfikacji", "Odpowiedzialny", "Termin / Status"]];
+  if(A.masterActions.length){
+    A.masterActions.forEach(a => {
+      const pFill = a.priority==="KRYTYCZNY"?"FAD7DC":a.priority==="WYSOKI"?"FFE5C7":a.priority==="ŚREDNI"?"FFF5CC":"DFF5E9";
+      actRows.push([{text:a.priority, fill:pFill, bold:true}, a.stopLevel, a.action, a.verification, "", ""]);
+    });
+  } else {
+    actRows.push(["UTRZYMANIE", "Organizacyjne", "Utrzymać stosowane środki kontroli oraz coroczny przegląd oceny ryzyka i aktualności KCh.", "Wpis z przeglądu BHP", "", "Ciągły"]);
+  }
+  b += wTable(actRows, [11, 13, 34, 20, 11, 11]);
+
+  // PRZEJŚCIE DO SEKCJI 3 (PION — PORTRAIT)
+  b += wSectBreak("landscape");
+
+  // ===== SEKCJA 3 (PION): METODA, PROGI, PODSTAWA PRAWNA, PODPISY + ZAŁĄCZNIKI =====
+  b += wH1("5. METODYKA, LEGENDA PROGÓW I PODSTAWA PRAWNA");
+  b += wPara("Ocenę przeprowadzono metodą przesiewową control banding (ChemRisk v3) inspirowaną wytycznymi BAuA EMKG oraz HSE COSHH Essentials, z niezależną oceną czterech torów zagrożeń: inhalacji (z uwzględnieniem lotności/pylistości), skóry, oczu oraz pożaru/wybuchu (ATEX).");
+  b += wTable([
+    ["Poziom ryzyka", "Zakres punktowy", "Interpretacja i wymagane działania"],
+    [{text:"NISKIE", fill:"DFF5E9", bold:true}, "< 6,00 pkt", "Ryzyko akceptowalne. Utrzymać stosowane zabezpieczenia, higienę pracy i przegląd okresowy."],
+    [{text:"ŚREDNIE", fill:"FFF5CC", bold:true}, "6,00 – 13,99 pkt", "Ryzyko tolerowane warunkowo. Zweryfikować dobór ŚOI z KCh i wdrożyć usprawnienia STOP."],
+    [{text:"ISTOTNE", fill:"FFE5C7", bold:true}, "14,00 – 24,99 pkt", "Wymagane zaplanowane działania techniczne/organizacyjne, weryfikacja odciągu i/lub pomiary NDS/NDSCh."],
+    [{text:"WYSOKIE", fill:"FAD7DC", bold:true}, "≥ 25,00 pkt", "Ryzyko nieakceptowalne. Konieczne natychmiastowe ograniczenie narażenia, substytucja lub wstrzymanie pracy."]
+  ], [18, 18, 64], "2D5275");
+
+  b += wPara("Zastrzeżenie metodologiczne: Procent redukcji oznacza zmianę punktacji w modelu przesiewowym i NIE jest wynikiem pomiaru stężeń w powietrzu ani potwierdzeniem dotrzymania wartości NDS/NDSCh. Środki ochrony indywidualnej (ŚOI) nie obniżają automatycznie punktacji ryzyka bez potwierdzonego doboru materiału, czasu przebicia, dopasowania i reżimu wymiany. Dokument wymaga weryfikacji i zatwierdzenia przez osobę kompetentną; nie zastępuje akredytowanych badań środowiska pracy ani Dokumentu Zabezpieczenia Przed Wybuchem (DZPW).", {fill:"F5F8FB", borderLeft:"5C6F82", before:100});
+
+  b += wH2("Podstawa prawna");
+  b += wBullet("Ustawa z dnia 26 czerwca 1974 r. – Kodeks pracy (art. 221, art. 222, art. 226).");
+  b += wBullet("Rozporządzenie Ministra Zdrowia z dnia 30 grudnia 2004 r. w sprawie BHP związanej z występowaniem w miejscu pracy czynników chemicznych.");
+  if(A.hasCmr) b += wBullet("Rozporządzenie Ministra Zdrowia z dnia 26 lipca 2024 r. w sprawie substancji chemicznych, ich mieszanin, czynników lub procesów technologicznych o działaniu rakotwórczym, mutagennym lub reprotoksycznym w środowisku pracy.", "OBOWIĄZUJE NA STANOWISKU:");
+  b += wBullet("Rozporządzenie (WE) nr 1272/2008 (CLP) wraz ze zmianami (UE) 2023/707 oraz Rozporządzenie (WE) nr 1907/2006 (REACH, załącznik II wg (UE) 2020/878).");
+  b += wBullet("Rozporządzenie MRPiPS w sprawie najwyższych dopuszczalnych stężeń i natężeń czynników szkodliwych dla zdrowia w środowisku pracy (NDS/NDSCh) oraz Rozp. MZ z 2.02.2011 r. w sprawie badań i pomiarów.");
+  if(A.hasAtex) b += wBullet("Rozporządzenie Ministra Gospodarki z dnia 8 lipca 2010 r. w sprawie minimalnych wymagań dotyczących BHP, związanych z możliwością wystąpienia w miejscu pracy atmosfery wybuchowej (ATEX).");
+
+  b += wH2("Zatwierdzenie dokumentu");
+  b += wTable([
+    ["Sporządził(a)", "Skonsultowano z przedstawicielami pracowników", "Zatwierdził(a) (Pracodawca)"],
+    [`${A.config.assessor||""}\n\nData i podpis:\n\n______________________`, `\n\nData i podpis:\n\n______________________`, `${A.config.approver||""}\n\nData i podpis:\n\n______________________`]
+  ], [33, 34, 33], "125994");
+
+  // ZAŁĄCZNIK A: KARTA ZAPOZNANIA PRACOWNIKÓW
+  b += wPageBreak();
+  b += wH1("ZAŁĄCZNIK A · KARTA ZAPOZNANIA PRACOWNIKÓW Z OCENĄ RYZYKA");
+  b += wPara(`Oświadczam, że zgodnie z art. 226 pkt 2 Kodeksu pracy zostałem(-am) poinformowany(-a) o ryzyku zawodowym związanym z czynnikami chemicznymi na stanowisku „${A.job.name}” (dokument nr ${A.job.docNumber||"—"}), o zasadach ochrony przed zagrożeniami, wymaganych ŚOI oraz lokalizacji Kart Charakterystyk.`);
+  const signRows = [["Lp.", "Imię i nazwisko pracownika", "Data zapoznania", "Czytelny podpis pracownika"]];
+  for(let i=1;i<=12;i++) signRows.push([String(i), "", "", ""]);
+  b += wTable(signRows, [8, 40, 20, 32], "125994");
+
+  // ZAŁĄCZNIK B: 1-STRONICOWA KARTA STANOWISKOWA
+  b += wPageBreak();
+  b += buildWorkerCardBodyXml(A);
+
+  b += `<w:sectPr><w:headerReference w:type="default" r:id="rId2"/><w:footerReference w:type="default" r:id="rId3"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="950" w:right="850" w:bottom="950" w:left="850" w:header="400" w:footer="400"/></w:sectPr>`;
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>${b}</w:body></w:document>`;
+}
+
+function buildStandaloneCardXml(A){
+  let b = buildWorkerCardBodyXml(A);
+  b += `<w:sectPr><w:headerReference w:type="default" r:id="rId2"/><w:footerReference w:type="default" r:id="rId3"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="750" w:right="750" w:bottom="750" w:left="750" w:header="350" w:footer="350"/></w:sectPr>`;
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>${b}</w:body></w:document>`;
+}
+
+function packageDocx(A, documentXml, subtitle){
+  return buildZip([
+    {name:"[Content_Types].xml", data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/><Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/></Types>`},
+    {name:"_rels/.rels", data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`},
+    {name:"word/_rels/document.xml.rels", data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/></Relationships>`},
+    {name:"word/styles.xml", data:buildStylesXml()},
+    {name:"word/header1.xml", data:buildHeaderXml(A, subtitle)},
+    {name:"word/footer1.xml", data:buildFooterXml(A)},
+    {name:"word/document.xml", data:documentXml}
+  ]);
+}
+
+function safeFileName(s){
+  return String(s || "Stanowisko").replace(/[\/\\:*?"<>|]/g, "_").replace(/\s+/g, "_").slice(0, 60);
+}
+
+function downloadBlob(blob, filename){
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); }, 500);
+}
+
+$("dlFullDocxBtn").onclick = () => {
+  const A = state.lastAssessment; if(!A) return;
+  const blob = packageDocx(A, buildFullReportXml(A), "Ocena Ryzyka Chemicznego");
+  downloadBlob(blob, `ChemRisk_Ocena_${safeFileName(A.job.name)}_${A.job.date||""}.docx`);
+};
+
+$("dlCardDocxBtn").onclick = () => {
+  const A = state.lastAssessment; if(!A) return;
+  const blob = packageDocx(A, buildStandaloneCardXml(A), "Karta Bezpiecznej Pracy");
+  downloadBlob(blob, `ChemRisk_KartaStanowiskowa_${safeFileName(A.job.name)}.docx`);
+};
+
+/* ============================================================================
+   8. INICJALIZACJA
+============================================================================ */
+loadState();
+initPresets();
+syncUIToState();
+renderDraftProductChips();
+["jobName","jobLoc","jobWorkers","assessDate","reviewDate","docNumber","jobDesc","grpPregnant","grpYouth","grpSingle"]
+  .forEach(id => $(id).addEventListener("change", syncJobFromUI));
+</script>
+</body>
+</html>
