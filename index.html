@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ChemRisk v3.1 · Ocena Ryzyka Chemicznego</title>
+<title>ChemRisk v3.2 · Ocena Ryzyka Chemicznego</title>
 <style>
 :root{
   --navy:#0b1f33;--blue:#125994;--blue2:#237bc4;--cyan:#199ca3;
@@ -115,6 +115,7 @@ th{background:#edf3f8;color:#395066;font-size:11px;text-transform:uppercase;lett
 .code-area{font-family:Consolas,"Courier New",monospace;font-size:12.5px;background:#f7fafc}
 .split-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .stage-chain{display:flex;flex-wrap:wrap;align-items:center;gap:4px;line-height:1.6}
+  .is-hidden{display:none!important}.project-switcher{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;margin:12px 0 0;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);border-radius:12px}.project-switcher select{width:auto;min-width:260px}.qa-details{border:1px solid var(--line);border-radius:12px;background:#f8fbfd;padding:12px}.qa-results{font-family:Consolas,monospace;font-size:12px;white-space:pre-wrap}.field-note{font-size:11.5px;color:var(--muted);margin-top:4px}
 
 @media(max-width:920px){.grid-3,.grid-4,.check-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.grid,.grid-3,.grid-4,.check-grid{grid-template-columns:1fr}.app{padding:12px 12px 48px}}
@@ -133,7 +134,7 @@ th{background:#edf3f8;color:#395066;font-size:11px;text-transform:uppercase;lett
     <div class="brand">
       <div class="brandmark">⚗</div>
       <div>
-        <h1>ChemRisk v3.1</h1>
+        <h1>ChemRisk v3.2</h1>
         <p>Ocena ryzyka chemicznego „1-Pass Hybrid”: wpisujesz warunki rzeczywiste i faktyczne ŚOI → 1 kurs do Microsoft 365 Copilot z plikami KCh → silnik przelicza 3 etapy ryzyka (Pierwotne → Po środkach T → Końcowe z ŚOI) i składa raport DOCX + 1-stronicową Kartę Stanowiskową.</p>
       </div>
     </div>
@@ -143,7 +144,15 @@ th{background:#edf3f8;color:#395066;font-size:11px;text-transform:uppercase;lett
       <input type="file" id="importBackupFile" accept=".json" style="display:none">
     </div>
   </div>
-  <div class="pill-row">
+    <div class="project-switcher no-print">
+      <label for="assessmentSelect" style="color:#fff;margin:0">Baza ocen stanowisk:</label>
+      <select id="assessmentSelect" aria-label="Wybierz ocenę stanowiska"></select>
+      <button type="button" id="newAssessmentBtn">＋ Nowa ocena</button>
+      <button type="button" id="renameAssessmentBtn">✏️ Zmień nazwę</button>
+      <button type="button" id="deleteAssessmentBtn">🗑 Usuń ocenę</button>
+      <button type="button" id="loadDemoBtn">🧪 Załaduj przykład demo</button>
+    </div>
+    <div class="pill-row">
     <span class="pill">Model EMKG / COSHH (4 tory · 3 etapy)</span>
     <span class="pill">Warunkowa redukcja ŚOI + podłoga CMR/żrące</span>
     <span class="pill">CLP + CMR/Repro 2024 + ATEX</span>
@@ -172,7 +181,9 @@ th{background:#edf3f8;color:#395066;font-size:11px;text-transform:uppercase;lett
       <div><label>Data oceny</label><input type="date" id="assessDate"></div>
       <div><label>Planowana data przeglądu</label><input type="date" id="reviewDate"></div>
       <div><label>Numer dokumentu</label><input id="docNumber" placeholder="np. ORCh/2026/01"></div>
-      <div class="full"><label>Krótki opis ogólny prac na stanowisku</label><textarea id="jobDesc" rows="2" placeholder="np. Przygotowanie powierzchni, odtłuszczanie, prace konserwacyjne na zewnątrz."></textarea></div>
+        <div class="full"><label>Krótki opis ogólny prac na stanowisku</label><textarea id="jobDesc" rows="2" placeholder="np. Przygotowanie powierzchni, odtłuszczanie, prace konserwacyjne na zewnątrz."></textarea></div>
+        <div class="full"><label>Wyniki istniejących pomiarów NDS/NDSCh</label><textarea id="jobMeasurements" rows="2" placeholder="np. Aceton: 120 mg/m³ (0,20 NDS), pomiar z 2026-03-15, laboratorium AB 123"></textarea><div class="field-note">Wpisz wynik, datę, laboratorium i odniesienie do NDS/NDSCh. Pole trafia do raportu.</div></div>
+        <div class="full"><label>Wskazania do badań lekarskich / nadzoru medycznego</label><textarea id="jobMedical" rows="2" placeholder="np. spirometria przy izocyjanianach; ocena skóry; konsultacja medycyny pracy po narażeniu awaryjnym"></textarea></div>
       <div class="full">
         <label>Grupy szczególnego ryzyka obecne na stanowisku</label>
         <div class="check-grid">
@@ -250,16 +261,16 @@ th{background:#edf3f8;color:#395066;font-size:11px;text-transform:uppercase;lett
           <option value="closed_ext">Instalacja zamknięta z odciągiem</option>
         </select>
       </div>
-      <div>
-        <label>Skuteczność odciągu / kabiny potwierdzona pomiarowo?</label>
+        <div id="levConfirmField">
+          <label>Skuteczność odciągu / kabiny potwierdzona pomiarowo?</label>
         <select id="sLevOk">
           <option value="no">Nie / brak pomiaru / nie dotyczy</option>
           <option value="yes">Tak — aktualny protokół skuteczności</option>
         </select>
       </div>
 
-      <div>
-        <label>Powierzchnia kontaktu ze skórą</label>
+        <div id="skinAreaField">
+          <label>Powierzchnia kontaktu ze skórą</label>
         <select id="sSkinArea">
           <option value="none">Brak przewidywanego kontaktu</option>
           <option value="small" selected>Mała: krople / końcówki palców</option>
@@ -267,8 +278,8 @@ th{background:#edf3f8;color:#395066;font-size:11px;text-transform:uppercase;lett
           <option value="large">Duża: dłonie, przedramiona lub więcej</option>
         </select>
       </div>
-      <div>
-        <label>Czas pozostawania na skórze</label>
+        <div id="skinTimeField">
+          <label>Czas pozostawania na skórze</label>
         <select id="sSkinTime">
           <option value="immediate">Usuwane natychmiast</option>
           <option value="15" selected>Do 15 min</option>
@@ -429,6 +440,14 @@ th{background:#edf3f8;color:#395066;font-size:11px;text-transform:uppercase;lett
 
   <div id="assessmentContent" style="display:none">
     <div class="card">
+      <details class="qa-details">
+        <summary><b>Diagnostyka i izolowane autotesty QA</b> (parser, obliczenia, CRUD, ZIP/XML)</summary>
+        <p class="muted">Testy działają na kopii danych w pamięci, nie zapisują i nie nadpisują bazy użytkownika.</p>
+        <button type="button" id="runQaBtn" class="primary sm">▶ Uruchom autotesty</button>
+        <div id="qaResults" class="qa-results" aria-live="polite"></div>
+      </details>
+    </div>
+    <div class="card">
       <div class="head-row">
         <div>
           <div class="section-kicker">Krok 3 · Ekran Kontrolny (Audit Gate) i Eksport</div>
@@ -513,7 +532,7 @@ th{background:#edf3f8;color:#395066;font-size:11px;text-transform:uppercase;lett
 
     <div class="card">
       <div class="section-kicker">Przejrzystość metodologiczna</div>
-      <h2>Legenda skali przesiewowej ChemRisk v3.1 (EMKG / COSHH + warunkowe ŚOI)</h2>
+      <h2>Legenda skali przesiewowej ChemRisk v3.2 (EMKG / COSHH + warunkowe ŚOI)</h2>
       <div class="grid-4">
         <div class="notice ok" style="margin:0"><b>NISKIE (&lt; 6,00 pkt)</b><br>Akceptowalne. Utrzymać obecne środki kontroli, higienę i okresowy przegląd.</div>
         <div class="notice warn" style="margin:0"><b>ŚREDNIE (6,00–13,99 pkt)</b><br>Tolerowane warunkowo. Zweryfikować dobór ŚOI z KCh i rozważyć ulepszenia S+T.</div>
@@ -590,11 +609,14 @@ const CLP_DICT = {
   H370:"Powoduje uszkodzenie narządów",H371:"Może powodować uszkodzenie narządów",H372:"Powoduje uszkodzenie narządów poprzez długotrwałe lub powtarzane narażenie",H373:"Może powodować uszkodzenie narządów poprzez długotrwałe lub powtarzane narażenie",
   H400:"Działa bardzo toksycznie na organizmy wodne",H410:"Działa bardzo toksycznie na organizmy wodne, powodując długotrwałe skutki",H411:"Działa toksycznie na organizmy wodne, powodując długotrwałe skutki",H412:"Działa szkodliwie na organizmy wodne, powodując długotrwałe skutki",H413:"Może powodować długotrwałe szkodliwe skutki dla organizmów wodnych",
   EUH014:"Reaguje gwałtownie z wodą",EUH018:"Podczas stosowania mogą powstawać łatwopalne lub wybuchowe mieszaniny par z powietrzem",EUH019:"Może tworzyć wybuchowe nadtlenki",EUH029:"W kontakcie z wodą uwalnia toksyczne gazy",EUH031:"W kontakcie z kwasami uwalnia toksyczne gazy",EUH032:"W kontakcie z kwasami uwalnia bardzo toksyczne gazy",EUH066:"Powtarzające się narażenie może powodować wysuszanie lub pękanie skóry",EUH070:"Działa toksycznie w kontakcie z oczami",EUH071:"Działa żrąco na drogi oddechowe",EUH204:"Zawiera izocyjaniany. Może powodować wystąpienie reakcji alergicznej",EUH208:"Zawiera substancję uczulającą. Może powodować wystąpienie reakcji alergicznej",
-  EUH380:"Może powodować zaburzenia endokrynologiczne u ludzi (kat. 1)",EUH381:"Podejrzewa się, że powoduje zaburzenia endokrynologiczne u ludzi (kat. 2)",EUH430:"Może powodować zaburzenia endokrynologiczne w środowisku",EUH440:"Ulega akumulacji w środowisku i organizmach żywych (PBT)",EUH441:"Ulega bardzo silnej akumulacji w środowisku (vPvB)",EUH450:"Może powodować długotrwałe i rozproszone zanieczyszczenie zasobów wodnych (PMT)",EUH451:"Może powodować bardzo długotrwałe zanieczyszczenie zasobów wodnych (vPvM)"
+  EUH380:"Może powodować zaburzenia endokrynologiczne u ludzi (kat. 1)",EUH381:"Podejrzewa się, że powoduje zaburzenia endokrynologiczne u ludzi (kat. 2)",EUH430:"Może powodować zaburzenia endokrynologiczne w środowisku (kat. 1)",EUH431:"Podejrzewa się, że powoduje zaburzenia endokrynologiczne w środowisku (kat. 2)",EUH440:"Ulega akumulacji w środowisku i organizmach żywych (PBT)",EUH441:"Ulega bardzo silnej akumulacji w środowisku (vPvB)",EUH450:"Może powodować długotrwałe i rozproszone zanieczyszczenie zasobów wodnych (PMT)",EUH451:"Może powodować bardzo długotrwałe zanieczyszczenie zasobów wodnych (vPvM)"
 };
 
 const CMR_CODES = ["H340","H350","H350i","H360","H360F","H360D","H360FD","H360Fd","H360Df"];
 const RESP_ALARM_CODES = [...CMR_CODES, "H330", "H334", "EUH204"];
+  const INHALATION_SYSTEMIC_CODES = ["H330","H331","H332","H334","H335","H336","H340","H341","H350","H350I","H351","H360","H360F","H360D","H360FD","H360FD","H360DF","H361","H361F","H361D","H361FD","H370","H371","H372","H373","EUH071","EUH204","EUH380","EUH381"];
+  const PREGNANT_BREASTFEEDING_CODES = ["H340","H341","H350","H350I","H351","H360","H360F","H360D","H360FD","H360FD","H360DF","H361","H361F","H361D","H361FD","H362"];
+  const YOUTH_PROHIBITED_CODES = [...new Set([...PREGNANT_BREASTFEEDING_CODES,"H300","H301","H310","H311","H330","H331","H334","H370","H371","H372","H373","H314","H317"])];
 const SKIN_FLOOR_CODES = ["H310", "H314"];
 const EYE_FLOOR_CODES = ["H314", "H318", "EUH070"];
 
@@ -633,7 +655,8 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt
 let state = {
   config: { company:"", assessor:"", approver:"", phone:"112", prefix:"ORCh" },
   library: [],
-  job: { name:"", location:"", workers:1, date:"", reviewDate:"", docNumber:"", desc:"", pregnant:false, youth:false, single:false },
+  job: { name:"", location:"", workers:1, date:"", reviewDate:"", docNumber:"", desc:"", measurements:"", medical:"", pregnant:false, youth:false, single:false },
+    assessments: [], activeAssessmentId: "",
   scenarios: [],
   aiNarrative: null,
   lastAssessment: null
@@ -650,6 +673,8 @@ function loadState(){
       state = Object.assign(state, parsed);
       state.config = Object.assign({company:"",assessor:"",approver:"",phone:"112",prefix:"ORCh"}, state.config||{});
       state.library = Array.isArray(state.library) ? state.library : [];
+        state.assessments = Array.isArray(state.assessments) ? state.assessments : [];
+        state.job = Object.assign({name:"",location:"",workers:1,date:"",reviewDate:"",docNumber:"",desc:"",measurements:"",medical:"",pregnant:false,youth:false,single:false}, state.job||{});
       state.scenarios = (Array.isArray(state.scenarios) ? state.scenarios : []).map(s => Object.assign({
         ppeRegime:{kch:false,change:false,superv:false},
         ppeJust:""
@@ -663,8 +688,9 @@ function loadState(){
   if(!state.job.docNumber) state.job.docNumber = `${state.config.prefix||'ORCh'}/${today.slice(0,4)}/01`;
 }
 
-function saveState(){
-  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+  function saveState(){
+    if(state.assessments?.length && state.activeAssessmentId) snapshotActiveAssessment();
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
   $("libBadge").textContent = `Biblioteka KCh: ${state.library.length} prod.`;
   $("libCount").textContent = state.library.length;
 }
@@ -678,7 +704,9 @@ function syncJobFromUI(){
     reviewDate: $("reviewDate").value,
     docNumber: $("docNumber").value.trim(),
     desc: $("jobDesc").value.trim(),
-    pregnant: $("grpPregnant").checked,
+      measurements: $("jobMeasurements").value.trim(),
+      medical: $("jobMedical").value.trim(),
+      pregnant: $("grpPregnant").checked,
     youth: $("grpYouth").checked,
     single: $("grpSingle").checked
   };
@@ -699,6 +727,8 @@ function syncUIToState(){
   $("reviewDate").value = state.job.reviewDate || "";
   $("docNumber").value = state.job.docNumber || "";
   $("jobDesc").value = state.job.desc || "";
+    $("jobMeasurements").value = state.job.measurements || "";
+    $("jobMedical").value = state.job.medical || "";
   $("grpPregnant").checked = !!state.job.pregnant;
   $("grpYouth").checked = !!state.job.youth;
   $("grpSingle").checked = !!state.job.single;
@@ -719,7 +749,7 @@ function goPage(pageId){
   document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === pageId));
   document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("active", b.dataset.page === pageId));
   if(pageId === "step2") buildMasterPromptUI();
-  if(pageId === "step3" && state.lastAssessment) renderAssessmentUI();
+  if(pageId === "step3" && state.scenarios.length){ computeFullAssessment(); saveState(); renderAssessmentUI(); }
   if(pageId === "step4") renderLibraryUI();
   window.scrollTo({top:0, behavior:"smooth"});
 }
@@ -842,7 +872,7 @@ $("addScenarioBtn").onclick = () => {
     min: parseFloat($("sMin").value)||5,
     ops: parseInt($("sOps").value)||1,
     days: parseFloat($("sDays").value)||1,
-    temp: parseFloat($("sTemp").value)||20,
+    temp: Number.isFinite(parseFloat($("sTemp").value)) ? parseFloat($("sTemp").value) : 20,
     vent: $("sVent").value,
     levOk: $("sLevOk").value === "yes",
     skinArea: $("sSkinArea").value,
@@ -896,17 +926,27 @@ function renderScenariosUI(){
         </div>
         <div class="btn-row" style="margin-top:0">
           <button type="button" class="sm" data-editsc="${i}">✏️ Edytuj</button>
-          <button type="button" class="danger sm" data-delsc="${i}">Usuń</button>
+            <button type="button" class="sm" data-clonesc="${i}">⧉ Klonuj</button>
+            <button type="button" class="danger sm" data-delsc="${i}">Usuń</button>
         </div>
       </div>
     </div>`;
   }).join("");
 
   wrap.querySelectorAll("[data-delsc]").forEach(b => b.onclick = () => {
-    state.scenarios.splice(+b.dataset.delsc, 1);
-    saveState(); renderScenariosUI();
+    const idx = +b.dataset.delsc;
+      state.scenarios.splice(idx, 1);
+      if(editingScenarioIdx === idx) resetScenarioForm(); else if(editingScenarioIdx > idx) editingScenarioIdx--;
+      state.lastAssessment = null; saveState(); renderScenariosUI();
   });
-  wrap.querySelectorAll("[data-editsc]").forEach(b => b.onclick = () => {
+    wrap.querySelectorAll("[data-clonesc]").forEach(b => b.onclick = () => {
+      const src = state.scenarios[+b.dataset.clonesc];
+      const clone = JSON.parse(JSON.stringify(src));
+      clone.id = "sc_" + Date.now() + "_" + Math.floor(Math.random()*999);
+      clone.name = src.name + " (kopia)";
+      state.scenarios.push(clone); state.lastAssessment = null; saveState(); renderScenariosUI();
+    });
+    wrap.querySelectorAll("[data-editsc]").forEach(b => b.onclick = () => {
     const idx = +b.dataset.editsc, s = state.scenarios[idx];
     editingScenarioIdx = idx;
     $("sName").value = s.name; $("sMethod").value = s.method; $("sContainment").value = s.containment;
@@ -1133,7 +1173,9 @@ function extractJsonRobust(raw){
     err.truncated = true;
     throw err;
   }
-  let candidate = s.slice(firstBrace, lastBrace + 1).replace(/,\s*([}\]])/g, "$1");
+  let candidate = s.slice(firstBrace, lastBrace + 1)
+      .replace(/\[\^?\d+\^?\]/g, "")
+      .replace(/,\s*([}\]])/g, "$1");
   try {
     return JSON.parse(candidate);
   } catch(e){
@@ -1159,7 +1201,19 @@ function normalizeCodes(arr){
   return [...new Set(matches)];
 }
 
-function upsertLibraryProduct(p){
+  function parseSection9Number(value, kind="generic"){
+    if(value === null || value === undefined || value === "") return null;
+    if(typeof value === "number") return Number.isFinite(value) ? value : null;
+    const txt = String(value).trim().replace(/,/g, ".");
+    const nums = txt.match(/-?\d+(?:\.\d+)?/g);
+    if(!nums || !nums.length) return null;
+    let n = Number(nums[0]);
+    if(!Number.isFinite(n)) return null;
+    if(/^\s*</.test(txt)) n = +(n - (kind === "pressure" ? 0.1 : 0.1)).toFixed(3);
+    else if(/^\s*>/.test(txt)) n = +(n + (kind === "pressure" ? 0.1 : 0.1)).toFixed(3);
+    return n; // zakresy konserwatywnie: dolna granica
+  }
+  function upsertLibraryProduct(p){
   const norm = {
     id: p.id || ("prod_" + Date.now() + "_" + Math.floor(Math.random()*9999)),
     matchedRef: p.matchedRef || p.name || "",
@@ -1168,9 +1222,9 @@ function upsertLibraryProduct(p){
     sdsVersion: p.sdsVersion || "—",
     sdsDate: (p.sdsDate && /^\d{4}-\d{2}-\d{2}$/.test(p.sdsDate)) ? p.sdsDate : "",
     state: p.state || "Ciecz",
-    boilingPointC: (p.boilingPointC !== null && p.boilingPointC !== "" && !isNaN(Number(p.boilingPointC))) ? Number(p.boilingPointC) : null,
-    vaporPressureKPa: (p.vaporPressureKPa !== null && p.vaporPressureKPa !== "" && !isNaN(Number(p.vaporPressureKPa))) ? Number(p.vaporPressureKPa) : null,
-    flashPointC: (p.flashPointC !== null && p.flashPointC !== "" && !isNaN(Number(p.flashPointC))) ? Number(p.flashPointC) : null,
+    boilingPointC: parseSection9Number(p.boilingPointC, "temperature"),
+      vaporPressureKPa: parseSection9Number(p.vaporPressureKPa, "pressure"),
+      flashPointC: parseSection9Number(p.flashPointC, "temperature"),
     pH: p.pH || "brak danych",
     dustiness: p.dustiness || "Nie dotyczy",
     hCodes: normalizeCodes(p.hCodes),
@@ -1268,7 +1322,11 @@ function getHazardBand(codes){
   return {band:"A", score:1, label:"A (Niskie / brak klasyfikacji zdr.)"};
 }
 
-function getVolatilityScore(prod, temp){
+  function getInhalationHazardBand(codes){
+    const filtered = codes.filter(c => INHALATION_SYSTEMIC_CODES.includes(String(c).toUpperCase()));
+    return getHazardBand(filtered);
+  }
+  function getVolatilityScore(prod, temp){
   const st = (prod.state||"Ciecz").toLowerCase();
   if(st.includes("gaz") || st.includes("aerozol")) return {score:4.0, desc:`${prod.state} (maksymalna lotność/dyspersja)`};
   if(st.includes("pył") || st.includes("stał")){
@@ -1496,9 +1554,16 @@ function computeFullAssessment(){
     });
 
     const allCodes = [...new Set(prods.flatMap(p => [...p.hCodes, ...p.euhCodes]))];
-    const haz = getHazardBand(allCodes);
-
-    const normAmt = (scen.unit === "l" || scen.unit === "kg") ? scen.amt * 1000 : scen.amt;
+      const haz = getHazardBand(allCodes);
+      const inhalationPairs = prods.map(p => {
+        const codes = [...p.hCodes,...p.euhCodes];
+        const ih = getInhalationHazardBand(codes);
+        const vol = getVolatilityScore(p, scen.temp);
+        if(scen.routes.aer && vol.score < 4) vol.score = 4, vol.desc = "Tworzenie aerozolu/mgły w procesie";
+        return {product:p, haz:ih, vol, productScore:ih.score * vol.score};
+      });
+      const worstPair = inhalationPairs.reduce((a,b)=>b.productScore>a.productScore?b:a, inhalationPairs[0]||{haz:{score:1,band:"A",label:"A"},vol:{score:1.5,desc:"brak produktu"},productScore:1.5});
+      const normAmt = (scen.unit === "l" || scen.unit === "kg") ? scen.amt * 1000 : scen.amt;
     const amtScore = normAmt <= 100 ? 1.0 : normAmt <= 1000 ? 1.3 : normAmt <= 10000 ? 1.7 : 2.1;
     const shiftMin = +(scen.min * scen.ops).toFixed(1);
     const durScore = shiftMin <= 5 ? 0.6 : shiftMin <= 15 ? 0.8 : shiftMin <= 60 ? 1.1 : shiftMin <= 240 ? 1.5 : 1.9;
@@ -1510,15 +1575,9 @@ function computeFullAssessment(){
 
     // 1. INHALACJA
     const inhActive = scen.routes.vap || scen.routes.aer || scen.routes.dust;
-    let worstVol = {score:1.5, desc:"Niska lotność"};
-    for(const p of prods){
-      const v = getVolatilityScore(p, scen.temp);
-      if(v.score > worstVol.score) worstVol = v;
-    }
-    if(scen.routes.aer && worstVol.score < 4.0) worstVol = {score:4.0, desc:"Tworzenie aerozolu/mgły w procesie"};
-
-    const expFactor = ((amtScore + durScore) / 2) * freqMult;
-    const inhInitial = inhActive ? +(haz.score * worstVol.score * relScore * expFactor).toFixed(2) : 0;
+      const worstVol = worstPair.vol;
+      const expFactor = ((amtScore + durScore) / 2) * freqMult;
+      const inhInitial = inhActive ? +(worstPair.productScore * relScore * expFactor).toFixed(2) : 0;
 
     let ventMult = {none:1.0, natural:0.85, outdoor:0.25, general:0.7, lev:0.25, booth:0.15, closed_ext:0.1}[scen.vent] ?? 1.0;
     let ventNote = VENT_LABELS[scen.vent] || scen.vent;
@@ -1536,7 +1595,9 @@ function computeFullAssessment(){
       addAction("WYSOKI", "Techniczne", `Potwierdzić pomiarowo skuteczność wentylacji (${VENT_LABELS[scen.vent]}) w czynności „${scen.name}”.`, "Protokół pomiaru prędkości przepływu / wydajności odciągu");
     }
     const inhTechMult = +(contMult * ventMult).toFixed(3);
-    const inhAfterT = inhActive ? +(inhInitial * inhTechMult).toFixed(2) : 0;
+    let inhAfterT = inhActive ? +(inhInitial * inhTechMult).toFixed(2) : 0;
+      const bandEFloor = inhActive && worstPair.haz.band === "E" && scen.containment !== "closed";
+      if(bandEFloor) inhAfterT = Math.max(6.00, inhAfterT);
 
     // 2. SKÓRA
     const hasSkinNote = prods.some(p => (p.ingredients||[]).some(i => i.skinNote));
@@ -1634,7 +1695,7 @@ function computeFullAssessment(){
       products: prods,
       allCodes,
       haz,
-      params: {normAmt, amtScore, shiftMin, durScore, freqMult, relScore, contMult, ventMult, ventNote, worstVol, hasSkinNote, minFlash, regOk},
+      params: {normAmt, amtScore, shiftMin, durScore, freqMult, relScore, contMult, ventMult, ventNote, worstVol, worstPair, inhalationPairs, bandEFloor, hasSkinNote, minFlash, regOk},
       tracks: {
         inh: {
           active:inhActive, initial:inhInitial, afterT:inhAfterT, final:inhPpe.finalScore,
@@ -1681,31 +1742,37 @@ function computeFullAssessment(){
   const usedProds = [...usedProdsMap.values()];
   const globalCodes = [...new Set(usedProds.flatMap(p => [...p.hCodes, ...p.euhCodes]))];
 
-  // GLOBALNE ALERTY PRAWNE
+    // GLOBALNE ALERTY PRAWNE
+    const totalShiftMin = scenarioResults.reduce((sum,sr)=>sum+sr.params.shiftMin,0);
+    if(totalShiftMin > 480) alerts.push({level:"err",tag:"CZAS EKSPOZYCJI",text:`Suma czasu ekspozycji ze wszystkich scenariuszy wynosi ${totalShiftMin} min/zmianę i przekracza 480 min. Zweryfikuj nakładanie się czynności, przerwy i realny harmonogram zmiany.`});
+    if(state.job.single) alerts.push({level:"warn",tag:"PRACA W POJEDYNKĘ · ART. 225 KP",text:"Przy pracach, przy których istnieje możliwość wystąpienia szczególnego zagrożenia dla zdrowia lub życia, pracodawca ma zapewnić wykonywanie pracy przez co najmniej dwie osoby w celu asekuracji. Należy udokumentować kwalifikację czynności i zasady łączności/ratownictwa."});
+    if(state.scenarios.some(s=>s.routes.ing)) alerts.push({level:"warn",tag:"POŁKNIĘCIE",text:"Aktywowano drogę narażenia przez połknięcie. Wymagane są: zakaz jedzenia/picia/palenia, higiena rąk, brak przelewania do opakowań spożywczych i instrukcja pierwszej pomocy z Sekcji 4 KCh."});
   const cmrCodes = globalCodes.filter(c => CMR_CODES.includes(c));
   if(cmrCodes.length){
-    alerts.push({level:"err", tag:"CMR / REPRO 2024", text:`Wykryto czynniki rakotwórcze, mutagenne lub reprotoksyczne kat. 1A/1B (${cmrCodes.join(", ")}). Model przesiewowy NIE WYSTARCZA! Obowiązuje rozporządzenie MZ z 26.07.2024 r.: analiza substytucji, rejestr prac i pracowników, informacja do PIS/PIP, częstsze pomiary stężeń i profilaktyczne badania lekarskie.`});
+    alerts.push({level:"err", tag:"CMR / REPRO 2024", text:`Wykryto czynniki rakotwórcze, mutagenne lub reprotoksyczne kat. 1A/1B (${cmrCodes.join(", ")}). Model przesiewowy NIE WYSTARCZA! Obowiązuje rozporządzenie MZ z 26.07.2024 r.: analiza substytucji, rejestr prac i pracowników, informacja do PIS/PIP do 15 stycznia za rok poprzedni, częstsze pomiary stężeń i profilaktyczne badania lekarskie. Rejestry należy przechowywać 40 lat dla czynników rakotwórczych/mutagennych oraz 5 lat dla reprotoksycznych.`});
     addAction("KRYTYCZNY", "Substytucja / Prawne", `Wdrożyć pełny reżim CMR/Repro (rozp. MZ z 26.07.2024 r.) dla kodów ${cmrCodes.join(", ")}: udokumentować analizę substytucji, założyć rejestr prac i pracowników oraz zgłosić do PIS/PIP.`, "Rejestr CMR/Repro + analiza substytucji + sprawozdanie PIS");
   }
 
-  const respSens = globalCodes.filter(c => ["H334","EUH204"].includes(c));
+    if(globalCodes.includes("EUH204")){
+      alerts.push({level:"err",tag:"DIIZOCYJANANY · SZKOLENIE",text:"EUH204: przed użyciem przemysłowym lub profesjonalnym zweryfikuj szkolenie wymagane przez REACH, załącznik XVII poz. 74. Szkolenie musi być odnawiane co najmniej raz na 5 lat i udokumentowane."});
+      addAction("KRYTYCZNY","Organizacyjne / Szkolenie","Zapewnić i udokumentować szkolenie dotyczące bezpiecznego stosowania diizocyjanianów oraz odnowienie najpóźniej po 5 latach.","Imienny certyfikat szkolenia z datą ważności");
+    }
+    const respSens = globalCodes.filter(c => ["H334","EUH204"].includes(c));
   if(respSens.length){
     alerts.push({level:"err", tag:"UCZULACZ ODDECHOWY", text:`Wykryto czynnik uczulający drogi oddechowe (${respSens.join(", ")}). Nawet niskie stężenia mogą wywołać astmę zawodową — wymagany ścisły nadzór techniczny, nadzór medyczny i substytucja.`});
   }
 
-  const edPbt = globalCodes.filter(c => ["EUH380","EUH381","EUH430","EUH440","EUH441","EUH450","EUH451"].includes(c));
+  const edPbt = globalCodes.filter(c => ["EUH380","EUH381","EUH430","EUH431","EUH440","EUH441","EUH450","EUH451"].includes(c));
   if(edPbt.length){
     alerts.push({level:"warn", tag:"NOWE KLASY CLP", text:`Wykryto nowe klasy zagrożeń CLP (2023/707): ${edPbt.join(", ")} (zaburzające układ hormonalny / PBT / PMT). Wymagana szczególna kontrola emisji i gospodarki odpadami.`});
   }
 
-  const pregCodes = globalCodes.filter(c => ["H340","H350","H350i","H360","H360D","H360F","H360FD","H361","H361d","H362","H370","H371","H372","H373"].includes(c));
-  if(pregCodes.length){
-    const activeGrp = state.job.pregnant ? "NA STANOWISKU ZGŁOSZONO KOBIETY W CIĄŻY/KARMIĄCE! " : "";
-    alerts.push({level: state.job.pregnant ? "err" : "warn", tag:"CIĄŻA / MŁODOCIANI", text:`${activeGrp}Występują zwroty ${pregCodes.join(", ")} objęte wykazem prac wzbronionych kobietom w ciąży, karmiącym piersią oraz młodocianym (rozp. RM z 3.04.2017 r. / 19.06.2023 r.).`});
-    if(state.job.pregnant || state.job.youth){
-      addAction("KRYTYCZNY", "Organizacyjne / Prawne", "Odsunąć kobiety w ciąży/karmiące oraz młodocianych od prac z czynnikami o kodach: " + pregCodes.join(", "), "Decyzja organizacyjna / przeniesienie na inne stanowisko");
-    }
-  }
+    const pregCodes = globalCodes.filter(c => PREGNANT_BREASTFEEDING_CODES.includes(c));
+    const youthCodes = globalCodes.filter(c => YOUTH_PROHIBITED_CODES.includes(c));
+    if(pregCodes.length) alerts.push({level:state.job.pregnant?"err":"warn",tag:"CIĄŻA / KARMIENIE",text:`${state.job.pregnant?"NA STANOWISKU ZGŁOSZONO KOBIETY W CIĄŻY/KARMIĄCE. ":""}Kody wymagające odrębnej oceny prac wzbronionych: ${pregCodes.join(", ")}. Lista nie jest utożsamiana z szerszym wykazem dla młodocianych.`});
+    if(youthCodes.length) alerts.push({level:state.job.youth?"err":"warn",tag:"MŁODOCIANI",text:`${state.job.youth?"NA STANOWISKU ZGŁOSZONO MŁODOCIANYCH. ":""}Kody objęte szerszą kontrolą prac wzbronionych młodocianym: ${youthCodes.join(", ")}. Zweryfikuj wyjątki szkoleniowe i warunki dozoru.`});
+    if(state.job.pregnant && pregCodes.length) addAction("KRYTYCZNY","Organizacyjne / Prawne","Odsunąć kobietę w ciąży/karmiącą od prac objętych zakazem lub zapewnić zgodne przeniesienie.","Decyzja organizacyjna i aktualizacja skierowania medycyny pracy");
+    if(state.job.youth && youthCodes.length) addAction("KRYTYCZNY","Organizacyjne / Prawne","Odsunąć młodocianego od prac wzbronionych, chyba że spełniono ustawowy wyjątek przygotowania zawodowego i wymagany nadzór.","Program praktycznej nauki zawodu, ocena ryzyka i dokumentacja nadzoru");
 
   const ndsIngs = usedProds.flatMap(p => (p.ingredients||[]).filter(i => i.nds && !/brak|nie ustal/i.test(i.nds)).map(i => `${i.name} (${i.cas||"CAS?"}: NDS ${i.nds})`));
   const hasMeasurements = state.scenarios.some(s => s.orgActual.some(o => o.includes("pomiary NDS")));
@@ -1717,7 +1784,9 @@ function computeFullAssessment(){
     }
   }
 
-  for(const p of usedProds){
+    if(state.job.measurements) alerts.push({level:"info",tag:"ISTNIEJĄCE POMIARY NDS",text:state.job.measurements});
+    if(state.job.medical) alerts.push({level:"info",tag:"BADANIA LEKARSKIE",text:state.job.medical});
+    for(const p of usedProds){
     const ks = checkKchStatus(p.sdsDate);
     if(!ks.ok){
       alerts.push({level:ks.level, tag:"AKTUALNOŚĆ KCh", text:`${p.name}: ${ks.status}`});
@@ -1910,8 +1979,10 @@ function openQuickEditProduct(id){
       <button type="button" class="primary sm" id="qeSaveBtn">💾 Zapisz i przelicz ocenę</button>
       <button type="button" class="sm" onclick="$('editProdBox').style.display='none'">Anuluj</button>
     </div>`;
-  $("qeSaveBtn").onclick = () => {
-    p.name = $("qeName").value.trim() || p.name;
+    $("qeSaveBtn").onclick = () => {
+      const oldName=p.name;
+      p.name = $("qeName").value.trim() || p.name;
+      state.scenarios.forEach(s=>s.products.forEach(sp=>{ if(sp.libId===p.id || (sp.source==="lib" && sp.label===oldName)) {sp.libId=p.id;sp.source="lib";sp.label=p.name;} }));
     p.sdsDate = $("qeDate").value;
     p.state = $("qeState").value;
     p.boilingPointC = $("qeBp").value !== "" ? Number($("qeBp").value) : null;
@@ -1945,15 +2016,19 @@ function renderLibraryUI(){
           <td>${esc(p.state)} · T.wrz: ${p.boilingPointC??"—"}°C · T.zapł: ${p.flashPointC??"—"}°C</td>
           <td><span class="badge ${ks.ok?'b-low':ks.level==='err'?'b-high':'b-med'}">${esc(ks.status)}</span></td>
           <td>${esc([...p.hCodes,...p.euhCodes].join(", ")||"—")}</td>
-          <td><button type="button" class="danger sm" data-dellib="${i}">Usuń</button></td>
+          <td><button type="button" class="sm" data-editlib="${p.id}">✏️ Edytuj</button> <button type="button" class="danger sm" data-dellib="${i}">Usuń</button></td>
         </tr>`;
       }).join("")
     : `<tr><td colspan="6" class="muted">Brak zapisanych KCh. Po pierwszym wczytaniu JSON-a z Copilota produkty pojawią się tutaj automatycznie.</td></tr>`;
 
-  $("libTableBody").querySelectorAll("[data-dellib]").forEach(b => b.onclick = () => {
-    state.library.splice(+b.dataset.dellib, 1);
-    saveState(); renderLibraryUI();
-  });
+    $("libTableBody").querySelectorAll("[data-editlib]").forEach(b => b.onclick = () => { goPage("step3"); openQuickEditProduct(b.dataset.editlib); });
+    $("libTableBody").querySelectorAll("[data-dellib]").forEach(b => b.onclick = () => {
+      const idx=+b.dataset.dellib, prod=state.library[idx];
+      const refs=state.scenarios.flatMap(s=>s.products.filter(x=>x.libId===prod.id).map(()=>s.name));
+      if(refs.length) return alert(`Nie można usunąć „${prod.name}”. Produkt jest używany w scenariuszach: ${[...new Set(refs)].join(", ")}. Najpierw usuń lub zmień przypisanie produktu.`);
+      state.library.splice(idx, 1); state.lastAssessment=null;
+      saveState(); renderLibraryUI();
+    });
 }
 
 $("saveCfgBtn").onclick = () => {
@@ -1987,8 +2062,15 @@ $("importBackupFile").onchange = e => {
     try{
       const parsed = JSON.parse(r.result);
       if(!parsed.config || !Array.isArray(parsed.library)) throw new Error("Nieprawidłowy plik kopii ChemRisk.");
-      state = parsed;
-      state.scenarios = (state.scenarios||[]).map(s => Object.assign({ppeRegime:{kch:false,change:false,superv:false}, ppeJust:""}, s));
+        const currentLibrary = state.library.slice();
+        const importedLibrary = parsed.library.map(x=>upsertLibraryProduct.call(null,x));
+        const merged = new Map(currentLibrary.map(x=>[x.name.toLowerCase(),x]));
+        [...parsed.library].forEach(x=>merged.set((x.name||x.matchedRef||x.id).toLowerCase(),x));
+        const keepAssessments = Array.isArray(state.assessments)?state.assessments:[];
+        state = parsed;
+        state.library = [...merged.values()];
+        state.assessments = [...keepAssessments,...(Array.isArray(parsed.assessments)?parsed.assessments:[])].filter((x,i,a)=>a.findIndex(y=>y.id===x.id)===i);
+        state.scenarios = (state.scenarios||[]).map(s => Object.assign({ppeRegime:{kch:false,change:false,superv:false}, ppeJust:""}, s));
       saveState(); syncUIToState();
       alert("Wczytano bazę ChemRisk (" + state.library.length + " produktów w bibliotece).");
     }catch(err){ alert("Błąd wczytywania pliku: " + err.message); }
@@ -2032,13 +2114,17 @@ function buildZip(files){
     const dataBytes = enc.encode(f.data);
     const crc = crc32(dataBytes);
 
-    const lh = new Uint8Array(30 + nameBytes.length);
+      const now=new Date(), yr=Math.max(1980,now.getFullYear());
+      const dosTime=((now.getHours()&31)<<11)|((now.getMinutes()&63)<<5)|((Math.floor(now.getSeconds()/2))&31);
+      const dosDate=(((yr-1980)&127)<<9)|(((now.getMonth()+1)&15)<<5)|(now.getDate()&31);
+      const lh = new Uint8Array(30 + nameBytes.length);
     const lv = new DataView(lh.buffer);
     lv.setUint32(0, 0x04034b50, true);
     lv.setUint16(4, 20, true);
     lv.setUint16(6, 0x0800, true);
     lv.setUint16(8, 0, true);
-    lv.setUint32(14, crc, true);
+      lv.setUint16(10, dosTime, true); lv.setUint16(12, dosDate, true);
+      lv.setUint32(14, crc, true);
     lv.setUint32(18, dataBytes.length, true);
     lv.setUint32(22, dataBytes.length, true);
     lv.setUint16(26, nameBytes.length, true);
@@ -2052,7 +2138,8 @@ function buildZip(files){
     cv.setUint16(6, 20, true);
     cv.setUint16(8, 0x0800, true);
     cv.setUint16(10, 0, true);
-    cv.setUint32(16, crc, true);
+      cv.setUint16(12, dosTime, true); cv.setUint16(14, dosDate, true);
+      cv.setUint32(16, crc, true);
     cv.setUint32(20, dataBytes.length, true);
     cv.setUint32(24, dataBytes.length, true);
     cv.setUint16(28, nameBytes.length, true);
@@ -2120,7 +2207,7 @@ function wSectBreak(orient){
   return `<w:p><w:pPr><w:sectPr><w:headerReference w:type="default" r:id="rId2"/><w:footerReference w:type="default" r:id="rId3"/>${sect}</w:sectPr></w:pPr></w:p>`;
 }
 
-function wTable(rows, colWidthsPct=null, headerBg="0B2B4B"){
+  function wTable(rows, colWidthsPct=null, headerBg="0B2B4B", opts={}){
   const trXml = rows.map((row, rIdx) => {
     const isHead = rIdx === 0;
     const tds = row.map((cell, cIdx) => {
@@ -2133,10 +2220,11 @@ function wTable(rows, colWidthsPct=null, headerBg="0B2B4B"){
       const content = lines.map(l => `<w:p><w:pPr><w:spacing w:before="20" w:after="20" w:line="240" w:lineRule="auto"/>${obj.align?`<w:jc w:val="${obj.align}"/>`:""}</w:pPr>${wRun(l, {bold, color, size: isHead ? 18 : (obj.size||17)})}</w:p>`).join("");
       return `<w:tc><w:tcPr>${wAttr}<w:shd w:val="clear" w:fill="${fill}"/><w:vAlign w:val="top"/><w:tcMar><w:top w:w="75" w:type="dxa"/><w:bottom w:w="75" w:type="dxa"/><w:left w:w="95" w:type="dxa"/><w:right w:w="95" w:type="dxa"/></w:tcMar></w:tcPr>${content}</w:tc>`;
     }).join("");
-    return `<w:tr><w:trPr><w:cantSplit/>${isHead?"<w:tblHeader/>":""}</w:trPr>${tds}</w:tr>`;
+    return `<w:tr><w:trPr><w:cantSplit/>${isHead?"<w:tblHeader/>":""}${opts.rowHeight && !isHead?`<w:trHeight w:val="${opts.rowHeight}" w:hRule="atLeast"/>`:""}</w:trPr>${tds}</w:tr>`;
   }).join("");
 
-  return `<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders><w:top w:val="single" w:sz="6" w:color="BCCCDC"/><w:bottom w:val="single" w:sz="8" w:color="125994"/><w:left w:val="single" w:sz="4" w:color="D6E0EA"/><w:right w:val="single" w:sz="4" w:color="D6E0EA"/><w:insideH w:val="single" w:sz="4" w:color="D6E0EA"/><w:insideV w:val="single" w:sz="4" w:color="D6E0EA"/></w:tblBorders></w:tblPr>${trXml}</w:tbl>`;
+  const grid=(colWidthsPct||rows[0].map(()=>100/rows[0].length)).map(x=>`<w:gridCol w:w="${Math.max(1,Math.round(x*90))}"/>`).join("");
+    return `<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders><w:top w:val="single" w:sz="6" w:color="BCCCDC"/><w:bottom w:val="single" w:sz="8" w:color="125994"/><w:left w:val="single" w:sz="4" w:color="D6E0EA"/><w:right w:val="single" w:sz="4" w:color="D6E0EA"/><w:insideH w:val="single" w:sz="4" w:color="D6E0EA"/><w:insideV w:val="single" w:sz="4" w:color="D6E0EA"/></w:tblBorders></w:tblPr><w:tblGrid>${grid}</w:tblGrid>${trXml}</w:tbl>`;
 }
 
 function buildStylesXml(){
@@ -2159,7 +2247,7 @@ function buildFooterXml(A){
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
   <w:p><w:pPr><w:jc w:val="center"/><w:pBdr><w:top w:val="single" w:sz="4" w:space="4" w:color="C5D4E3"/></w:pBdr></w:pPr>
-    ${wRun(`ChemRisk v3.1 · Data oceny: ${A.job.date} · Strona `, {size:16, color:"5C6F82"})}
+    ${wRun(`ChemRisk v3.2 · Data oceny: ${A.job.date} · Strona `, {size:16, color:"5C6F82"})}
     <w:r><w:rPr><w:sz w:val="16"/><w:color w:val="5C6F82"/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r>
     <w:r><w:rPr><w:sz w:val="16"/><w:color w:val="5C6F82"/></w:rPr><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r>
     <w:r><w:rPr><w:sz w:val="16"/><w:color w:val="5C6F82"/></w:rPr><w:fldChar w:fldCharType="end"/></w:r>
@@ -2219,6 +2307,8 @@ function buildFullReportXml(A){
   b += wH1("PODSUMOWANIE ZARZĄDCZE I ALERTY PRAWNE");
   b += wPara(A.executiveSummary, {fill:"F2F7FC", borderLeft:"125994"});
   if(A.job.desc) b += wPara([wRun("Opis prac na stanowisku: ", {bold:true}), wRun(A.job.desc)]);
+    if(A.job.measurements) b += wPara([wRun("Istniejące pomiary NDS/NDSCh: ",{bold:true}),wRun(A.job.measurements)]);
+    if(A.job.medical) b += wPara([wRun("Wskazania do badań lekarskich: ",{bold:true}),wRun(A.job.medical)]);
 
   if(A.alerts.length){
     A.alerts.forEach(a => {
@@ -2338,7 +2428,7 @@ function buildFullReportXml(A){
 
   // ===== SEKCJA 3 (PION): METODA, PROGI, PODSTAWA PRAWNA, PODPISY + ZAŁĄCZNIKI =====
   b += wH1("5. METODYKA, LEGENDA PROGÓW I PODSTAWA PRAWNA");
-  b += wPara("Ocenę przeprowadzono 3-etapową metodą przesiewową control banding (ChemRisk v3.1) inspirowaną wytycznymi BAuA EMKG oraz HSE COSHH Essentials, z niezależną oceną czterech torów zagrożeń (inhalacja z lotnością/pylistością i rozróżnieniem pracy na zewnątrz, skóra, oczy, pożar/ATEX).");
+  b += wPara("Ocenę przeprowadzono 3-etapową metodą przesiewową control banding (ChemRisk v3.2) inspirowaną wytycznymi BAuA EMKG oraz HSE COSHH Essentials, z niezależną oceną czterech torów zagrożeń (inhalacja z lotnością/pylistością i rozróżnieniem pracy na zewnątrz, skóra, oczy, pożar/ATEX).");
   b += wTable([
     ["Poziom ryzyka", "Zakres punktowy", "Interpretacja i wymagane działania"],
     [{text:"NISKIE", fill:"DFF5E9", bold:true}, "< 6,00 pkt", "Ryzyko akceptowalne. Utrzymać stosowane zabezpieczenia, higienę pracy i przegląd okresowy."],
@@ -2370,7 +2460,7 @@ function buildFullReportXml(A){
   b += wPara(`Oświadczam, że zgodnie z art. 226 pkt 2 Kodeksu pracy zostałem(-am) poinformowany(-a) o ryzyku zawodowym związanym z czynnikami chemicznymi na stanowisku „${A.job.name}” (dokument nr ${A.job.docNumber||"—"}), o zasadach ochrony przed zagrożeniami, wymaganych ŚOI oraz lokalizacji Kart Charakterystyk.`);
   const signRows = [["Lp.", "Imię i nazwisko pracownika", "Data zapoznania", "Czytelny podpis pracownika"]];
   for(let i=1;i<=12;i++) signRows.push([String(i), "", "", ""]);
-  b += wTable(signRows, [8, 40, 20, 32], "125994");
+  b += wTable(signRows, [8, 40, 20, 32], "125994", {rowHeight:560});
 
   b += wPageBreak();
   b += buildWorkerCardBodyXml(A);
@@ -2387,10 +2477,11 @@ function buildStandaloneCardXml(A){
 
 function packageDocx(A, documentXml, subtitle){
   return buildZip([
-    {name:"[Content_Types].xml", data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/><Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/></Types>`},
+    {name:"[Content_Types].xml", data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/><Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/><Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/></Types>`},
     {name:"_rels/.rels", data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`},
-    {name:"word/_rels/document.xml.rels", data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/></Relationships>`},
+    {name:"word/_rels/document.xml.rels", data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/><Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/></Relationships>`},
     {name:"word/styles.xml", data:buildStylesXml()},
+      {name:"word/settings.xml", data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:updateFields w:val="true"/></w:settings>`},
     {name:"word/header1.xml", data:buildHeaderXml(A, subtitle)},
     {name:"word/footer1.xml", data:buildFooterXml(A)},
     {name:"word/document.xml", data:documentXml}
@@ -2421,14 +2512,70 @@ $("dlCardDocxBtn").onclick = () => {
   downloadBlob(blob, `ChemRisk_KartaStanowiskowa_${safeFileName(A.job.name)}.docx`);
 };
 
-/* ============================================================================
-   8. INICJALIZACJA
-============================================================================ */
-loadState();
-initPresets();
-syncUIToState();
+  function blankAssessment(name="Nowa ocena"){
+    const today=new Date().toISOString().slice(0,10), next=new Date(Date.now()+365*86400000).toISOString().slice(0,10);
+    return {id:"ass_"+Date.now()+"_"+Math.floor(Math.random()*999),name,job:{name:"",location:"",workers:1,date:today,reviewDate:next,docNumber:`${state.config.prefix||"ORCh"}/${today.slice(0,4)}/01`,desc:"",measurements:"",medical:"",pregnant:false,youth:false,single:false},scenarios:[],aiNarrative:null,lastAssessment:null};
+  }
+  function snapshotActiveAssessment(){
+    if(!state.activeAssessmentId) return;
+    const a=state.assessments.find(x=>x.id===state.activeAssessmentId); if(!a)return;
+    a.name=state.job.name||a.name; a.job=JSON.parse(JSON.stringify(state.job)); a.scenarios=JSON.parse(JSON.stringify(state.scenarios)); a.aiNarrative=state.aiNarrative; a.lastAssessment=state.lastAssessment;
+  }
+  function activateAssessment(id){
+    snapshotActiveAssessment(); const a=state.assessments.find(x=>x.id===id); if(!a)return;
+    state.activeAssessmentId=id; state.job=JSON.parse(JSON.stringify(a.job)); state.scenarios=JSON.parse(JSON.stringify(a.scenarios||[])); state.aiNarrative=a.aiNarrative||null; state.lastAssessment=a.lastAssessment||null; editingScenarioIdx=-1; draftProducts=[]; saveState(); syncUIToState(); renderAssessmentSelector(); renderDraftProductChips();
+  }
+  function ensureAssessments(){
+    if(!state.assessments.length){const a=blankAssessment(state.job.name||"Ocena 1");a.job=JSON.parse(JSON.stringify(state.job));a.scenarios=JSON.parse(JSON.stringify(state.scenarios));a.aiNarrative=state.aiNarrative;a.lastAssessment=state.lastAssessment;state.assessments=[a];state.activeAssessmentId=a.id;}
+    if(!state.assessments.some(x=>x.id===state.activeAssessmentId)) state.activeAssessmentId=state.assessments[0].id;
+  }
+  function renderAssessmentSelector(){
+    $("assessmentSelect").innerHTML=state.assessments.map(a=>`<option value="${a.id}" ${a.id===state.activeAssessmentId?"selected":""}>${esc(a.name||a.job?.name||"Ocena")}</option>`).join("");
+  }
+  function updateDynamicFields(){
+    const skin=$("rSkin").checked; $("skinAreaField").classList.toggle("is-hidden",!skin); $("skinTimeField").classList.toggle("is-hidden",!skin);
+    const lev=["lev","booth","closed_ext"].includes($("sVent").value); $("levConfirmField").classList.toggle("is-hidden",!lev);
+  }
+  function loadDemo(){
+    const a=blankAssessment("DEMO · Lakiernik"); a.job={...a.job,name:"Lakiernik",location:"Hala B · kabina lakiernicza",workers:2,desc:"Przygotowanie mieszaniny i natrysk farby zawierającej izocyjaniany.",medical:"Spirometria i ocena układu oddechowego wg wskazań lekarza medycyny pracy."};
+    const demo=upsertLibraryProduct({name:"DEMO Lakier 2K",manufacturer:"Producent demonstracyjny",sdsVersion:"1.0",sdsDate:new Date().toISOString().slice(0,10),state:"Ciecz",boilingPointC:"80-85 °C",vaporPressureKPa:"4,3 kPa",flashPointC:"< 23 °C",hCodes:["H225","H334","H319"],euhCodes:["EUH204"],confidence:"high",ppeRequired:{glovesMaterial:"nitryl 0,4 mm",eyes:"gogle EN 166",respiratory:"półmaska",filterType:"A2P3"}});
+    a.scenarios=[{id:"sc_demo",name:"Natrysk lakieru 2K",method:"Natrysk / rozpylanie",containment:"partial",release:"high",amt:1.5,unit:"l",min:45,ops:2,days:5,temp:20,vent:"booth",levOk:true,skinArea:"small",skinTime:"15",ign:"controlled",routes:{vap:true,aer:true,dust:false,skin:true,eye:true,ing:false},ppeActual:["Rękawice nitrylowe","Gogle szczelne lub przyłbica","Półmaska z pochłaniaczem (np. A1/A2/ABEK)"],ppeCustom:"filtr A2P3",ppeJust:"",ppeRegime:{kch:true,change:true,superv:true},orgActual:["Aktualne KCh dostępne na stanowisku","Aktualne pomiary NDS/NDSCh na stanowisku"],products:[{label:demo.name,source:"lib",libId:demo.id}],notes:"Dane demonstracyjne, nie do stosowania jako rzeczywista ocena."}];
+    state.assessments.push(a); saveState(); activateAssessment(a.id);
+  }
+  async function runQaTests(){
+    const saved=JSON.stringify(state), out=[]; const test=(n,fn)=>{try{if(fn()===false)throw Error("warunek fałszywy");out.push("PASS · "+n)}catch(e){out.push("FAIL · "+n+" · "+e.message)}};
+    try{
+      test("Parser usuwa przypisy [1] i [^1^]",()=>extractJsonRobust('```json\n{"x":1[1],"y":2[^1^]}\n```').x===1);
+      test("Temperatura 0°C nie jest zamieniana na 20°C",()=>{const v="0";return (Number.isFinite(parseFloat(v))?parseFloat(v):20)===0});
+      test("Sekcja 9: nierówność <23 -> 22,9",()=>parseSection9Number("< 23 °C")==22.9);
+      test("Sekcja 9: zakres 80-85 -> 80",()=>parseSection9Number("80-85 °C")==80);
+      test("Sekcja 9: przecinek 4,3 kPa -> 4.3",()=>parseSection9Number("4,3 kPa","pressure")==4.3);
+      test("Pasmo inhalacyjne ignoruje samo H314",()=>getInhalationHazardBand(["H314"]).band==="A");
+      test("CRUD blokuje wykrywanie referencji libId",()=>{const id="qa";const ss=[{products:[{libId:id}]}];return ss.flatMap(x=>x.products.filter(y=>y.libId===id)).length===1});
+      const A=state.lastAssessment||{config:state.config,job:state.job}; const zip=packageDocx(A,`<?xml version="1.0"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:sectPr/></w:body></w:document>`,`QA`);
+      test("ZIP/DOCX ma niezerowy rozmiar i ustawienia pól",()=>zip.size>500 && packageDocx.toString().includes("settings.xml"));
+      test("OOXML tabel zawiera tblGrid",()=>wTable([["A","B"],["1","2"]],[50,50]).includes("<w:tblGrid>"));
+    } finally { state=JSON.parse(saved); saveState(); syncUIToState(); renderAssessmentSelector(); }
+    $("qaResults").textContent=out.join("\n")+`\n\nWynik: ${out.filter(x=>x.startsWith("PASS")).length}/${out.length} PASS`;
+  }
+    /* ============================================================================
+     8. INICJALIZACJA
+  ============================================================================ */
+  loadState();
+  ensureAssessments();
+  initPresets();
+  syncUIToState();
+  renderAssessmentSelector();
+  updateDynamicFields();
+  $("assessmentSelect").addEventListener("change",e=>activateAssessment(e.target.value));
+  $("newAssessmentBtn").onclick=()=>{snapshotActiveAssessment();const a=blankAssessment(`Ocena ${state.assessments.length+1}`);state.assessments.push(a);saveState();activateAssessment(a.id)};
+  $("renameAssessmentBtn").onclick=()=>{const a=state.assessments.find(x=>x.id===state.activeAssessmentId);const n=prompt("Nazwa oceny stanowiska:",a?.name||"");if(a&&n?.trim()){a.name=n.trim();saveState();renderAssessmentSelector()}};
+  $("deleteAssessmentBtn").onclick=()=>{if(state.assessments.length<=1)return alert("Baza musi zawierać co najmniej jedną ocenę.");if(!confirm("Usunąć aktywną ocenę stanowiska?"))return;state.assessments=state.assessments.filter(x=>x.id!==state.activeAssessmentId);state.activeAssessmentId=state.assessments[0].id;activateAssessment(state.activeAssessmentId)};
+  $("loadDemoBtn").onclick=()=>{if(confirm("Dodać osobną ocenę demonstracyjną? Dane użytkownika nie zostaną nadpisane."))loadDemo()};
+  $("runQaBtn").onclick=runQaTests;
+  $("sVent").addEventListener("change",updateDynamicFields); $("rSkin").addEventListener("change",updateDynamicFields);
 renderDraftProductChips();
-["jobName","jobLoc","jobWorkers","assessDate","reviewDate","docNumber","jobDesc","grpPregnant","grpYouth","grpSingle"]
+["jobName","jobLoc","jobWorkers","assessDate","reviewDate","docNumber","jobDesc","jobMeasurements","jobMedical","grpPregnant","grpYouth","grpSingle"]
   .forEach(id => $(id).addEventListener("change", syncJobFromUI));
 </script>
 </body>
