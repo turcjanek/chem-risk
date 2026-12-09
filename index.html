@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ChemRisk v3.2 · Ocena Ryzyka Chemicznego</title>
+<title>ChemRisk v3.5 · Ocena Ryzyka Chemicznego</title>
 <style>
 :root{
   --navy:#0b1f33;--blue:#125994;--blue2:#237bc4;--cyan:#199ca3;
@@ -134,7 +134,7 @@ th{background:#edf3f8;color:#395066;font-size:11px;text-transform:uppercase;lett
     <div class="brand">
       <div class="brandmark">⚗</div>
       <div>
-        <h1>ChemRisk v3.2</h1>
+        <h1>ChemRisk v3.5</h1>
         <p>Ocena ryzyka chemicznego „1-Pass Hybrid”: wpisujesz warunki rzeczywiste i faktyczne ŚOI → 1 kurs do Microsoft 365 Copilot z plikami KCh → silnik przelicza 3 etapy ryzyka (Pierwotne → Po środkach T → Końcowe z ŚOI) i składa raport DOCX + 1-stronicową Kartę Stanowiskową.</p>
       </div>
     </div>
@@ -184,6 +184,30 @@ th{background:#edf3f8;color:#395066;font-size:11px;text-transform:uppercase;lett
         <div class="full"><label>Krótki opis ogólny prac na stanowisku</label><textarea id="jobDesc" rows="2" placeholder="np. Przygotowanie powierzchni, odtłuszczanie, prace konserwacyjne na zewnątrz."></textarea></div>
         <div class="full"><label>Wyniki istniejących pomiarów NDS/NDSCh</label><textarea id="jobMeasurements" rows="2" placeholder="np. Aceton: 120 mg/m³ (0,20 NDS), pomiar z 2026-03-15, laboratorium AB 123"></textarea><div class="field-note">Wpisz wynik, datę, laboratorium i odniesienie do NDS/NDSCh. Pole trafia do raportu.</div></div>
         <div class="full"><label>Wskazania do badań lekarskich / nadzoru medycznego</label><textarea id="jobMedical" rows="2" placeholder="np. spirometria przy izocyjanianach; ocena skóry; konsultacja medycyny pracy po narażeniu awaryjnym"></textarea></div>
+        <div class="full">
+          <details class="qa-details" open>
+            <summary><b>Zgodność CMR/Repro i ATEX – status istniejących zabezpieczeń</b></summary>
+            <p class="muted">Zaznaczenie statusu nie obniża punktacji ryzyka. Zmienia wyłącznie działanie naprawcze na utrzymaniowe, gdy wskazano dowód i datę.</p>
+            <div class="grid-3">
+              <div><label>Status analizy substytucji CMR/Repro</label><select id="cmrSubStatus"><option value="none">Nie wykonano / brak danych</option><option value="progress">W trakcie</option><option value="possible">Wykonano – substytucja możliwa</option><option value="impossible">Wykonano – obecnie niemożliwa</option><option value="update">Wymaga aktualizacji</option></select></div>
+              <div><label>Data analizy</label><input type="date" id="cmrSubDate"></div>
+              <div><label>Numer dokumentu</label><input id="cmrSubDoc" placeholder="np. AS-CMR/03/2026"></div>
+              <div class="full"><label>Wynik, rozpatrzone zamienniki i uzasadnienie</label><textarea id="cmrSubResult" rows="2" placeholder="np. sprawdzono preparat wodny A i zamkniętą myjkę; zamiennik A odrzucono z powodu..."></textarea></div>
+              <div><label><input type="checkbox" id="cmrWorkReg"> Rejestr prac CMR/Repro prowadzony</label></div>
+              <div><label><input type="checkbox" id="cmrWorkerReg"> Rejestr pracowników prowadzony</label></div>
+              <div><label><input type="checkbox" id="cmrReportSent"> Informacja do PIS/PIP przekazana</label></div>
+              <div><label>Rok sprawozdawczy</label><input type="number" id="cmrReportYear" min="2000" max="2100" placeholder="np. 2026"></div>
+              <div><label>Data przekazania</label><input type="date" id="cmrReportDate"></div>
+              <div><label>Numer pisma / potwierdzenia</label><input id="cmrReportDoc" placeholder="np. CMR/PIS/01/2027"></div>
+              <div><label>Status weryfikacji PPOŻ / ATEX</label><select id="atexStatus"><option value="none">Nie zweryfikowano</option><option value="sent">Przekazano do PPOŻ / osoby kompetentnej ATEX</option><option value="not_required">PPOŻ potwierdziła brak obowiązku DZPW</option><option value="assessment_done">Ocena zagrożenia wybuchem wykonana</option><option value="dzpw_current">DZPW istnieje i jest aktualny</option><option value="update">Dokumentacja wymaga aktualizacji</option></select></div>
+              <div><label>Właściciel stanowiska / dokumentu</label><input id="atexOwner" placeholder="np. Służba PPOŻ, Dział Techniczny"></div>
+              <div><label>Dokument odniesienia przekazany przez PPOŻ / techniczny / ATEX</label><input id="atexDocs" placeholder="np. stanowisko PPOŻ/12/2026; DZPW/04/2026"></div>
+              <div><label>Data stanowiska lub przeglądu</label><input type="date" id="atexReviewDate"></div>
+              <div class="full"><label>Stanowisko służby PPOŻ / osoby kompetentnej ATEX</label><textarea id="atexDecision" rows="2" placeholder="np. proces ujęty w DZPW; brak możliwości utworzenia atmosfery wybuchowej; wymagane uzupełnienie klasyfikacji stref"></textarea><div class="field-note">ChemRisk jedynie identyfikuje przesłankę i rejestruje stanowisko właściwej komórki. Nie wykonuje klasyfikacji stref ani nie zastępuje formalnej oceny zagrożenia wybuchem lub DZPW.</div></div>
+              <div class="full"><label>Uwagi i lokalizacja dowodów</label><textarea id="complianceNotes" rows="2" placeholder="np. SharePoint/BHP/CMR; właściciel: kierownik wydziału"></textarea></div>
+            </div>
+          </details>
+        </div>
       <div class="full">
         <label>Grupy szczególnego ryzyka obecne na stanowisku</label>
         <div class="check-grid">
@@ -532,7 +556,7 @@ th{background:#edf3f8;color:#395066;font-size:11px;text-transform:uppercase;lett
 
     <div class="card">
       <div class="section-kicker">Przejrzystość metodologiczna</div>
-      <h2>Legenda skali przesiewowej ChemRisk v3.2 (EMKG / COSHH + warunkowe ŚOI)</h2>
+      <h2>Legenda skali przesiewowej ChemRisk v3.5 (EMKG / COSHH + warunkowe ŚOI)</h2>
       <div class="grid-4">
         <div class="notice ok" style="margin:0"><b>NISKIE (&lt; 6,00 pkt)</b><br>Akceptowalne. Utrzymać obecne środki kontroli, higienę i okresowy przegląd.</div>
         <div class="notice warn" style="margin:0"><b>ŚREDNIE (6,00–13,99 pkt)</b><br>Tolerowane warunkowo. Zweryfikować dobór ŚOI z KCh i rozważyć ulepszenia S+T.</div>
@@ -655,7 +679,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt
 let state = {
   config: { company:"", assessor:"", approver:"", phone:"112", prefix:"ORCh" },
   library: [],
-  job: { name:"", location:"", workers:1, date:"", reviewDate:"", docNumber:"", desc:"", measurements:"", medical:"", pregnant:false, youth:false, single:false },
+  job: { name:"", location:"", workers:1, date:"", reviewDate:"", docNumber:"", desc:"", measurements:"", medical:"", compliance:{cmrSubStatus:"none",cmrSubDate:"",cmrSubDoc:"",cmrSubResult:"",cmrWorkReg:false,cmrWorkerReg:false,cmrReportSent:false,cmrReportYear:"",cmrReportDate:"",cmrReportDoc:"",atexStatus:"none",atexOwner:"",atexDecision:"",atexDzpw:false,atexGrounding:false,atexDocs:"",atexReviewDate:"",notes:""}, pregnant:false, youth:false, single:false },
     assessments: [], activeAssessmentId: "",
   scenarios: [],
   aiNarrative: null,
@@ -674,7 +698,7 @@ function loadState(){
       state.config = Object.assign({company:"",assessor:"",approver:"",phone:"112",prefix:"ORCh"}, state.config||{});
       state.library = Array.isArray(state.library) ? state.library : [];
         state.assessments = Array.isArray(state.assessments) ? state.assessments : [];
-        state.job = Object.assign({name:"",location:"",workers:1,date:"",reviewDate:"",docNumber:"",desc:"",measurements:"",medical:"",pregnant:false,youth:false,single:false}, state.job||{});
+        state.job = Object.assign({name:"",location:"",workers:1,date:"",reviewDate:"",docNumber:"",desc:"",measurements:"",medical:"",compliance:{cmrSubStatus:"none",cmrSubDate:"",cmrSubDoc:"",cmrSubResult:"",cmrWorkReg:false,cmrWorkerReg:false,cmrReportSent:false,cmrReportYear:"",cmrReportDate:"",cmrReportDoc:"",atexStatus:"none",atexOwner:"",atexDecision:"",atexDzpw:false,atexGrounding:false,atexDocs:"",atexReviewDate:"",notes:""},pregnant:false,youth:false,single:false}, state.job||{});
       state.scenarios = (Array.isArray(state.scenarios) ? state.scenarios : []).map(s => Object.assign({
         ppeRegime:{kch:false,change:false,superv:false},
         ppeJust:""
@@ -706,6 +730,7 @@ function syncJobFromUI(){
     desc: $("jobDesc").value.trim(),
       measurements: $("jobMeasurements").value.trim(),
       medical: $("jobMedical").value.trim(),
+      compliance:{cmrSubStatus:$("cmrSubStatus").value,cmrSubDate:$("cmrSubDate").value,cmrSubDoc:$("cmrSubDoc").value.trim(),cmrSubResult:$("cmrSubResult").value.trim(),cmrWorkReg:$("cmrWorkReg").checked,cmrWorkerReg:$("cmrWorkerReg").checked,cmrReportSent:$("cmrReportSent").checked,cmrReportYear:$("cmrReportYear").value,cmrReportDate:$("cmrReportDate").value,cmrReportDoc:$("cmrReportDoc").value.trim(),atexStatus:$("atexStatus").value,atexOwner:$("atexOwner").value.trim(),atexDecision:$("atexDecision").value.trim(),atexDocs:$("atexDocs").value.trim(),atexReviewDate:$("atexReviewDate").value,notes:$("complianceNotes").value.trim()},
       pregnant: $("grpPregnant").checked,
     youth: $("grpYouth").checked,
     single: $("grpSingle").checked
@@ -729,6 +754,7 @@ function syncUIToState(){
   $("jobDesc").value = state.job.desc || "";
     $("jobMeasurements").value = state.job.measurements || "";
     $("jobMedical").value = state.job.medical || "";
+    const c=state.job.compliance||{}; ["cmrSubStatus","cmrSubDate","cmrSubDoc","cmrSubResult","cmrReportYear","cmrReportDate","cmrReportDoc","atexStatus","atexOwner","atexDecision","atexDocs","atexReviewDate"].forEach(id=>$(id).value=c[id]||""); $("complianceNotes").value=c.notes||""; ["cmrWorkReg","cmrWorkerReg","cmrReportSent"].forEach(id=>$(id).checked=!!c[id]);
   $("grpPregnant").checked = !!state.job.pregnant;
   $("grpYouth").checked = !!state.job.youth;
   $("grpSingle").checked = !!state.job.single;
@@ -1213,6 +1239,8 @@ function normalizeCodes(arr){
     else if(/^\s*>/.test(txt)) n = +(n + (kind === "pressure" ? 0.1 : 0.1)).toFixed(3);
     return n; // zakresy konserwatywnie: dolna granica
   }
+  function normalizeProductIdentity(v){return String(v||"").trim().toLowerCase().replace(/\.pdf$/i,"").replace(/\s+/g," ");}
+  function isGenericProductIdentity(v){return !v || ["produkt bez nazwy","brak danych","karta charakterystyki","kch"].includes(normalizeProductIdentity(v));}
   function upsertLibraryProduct(p){
   const norm = {
     id: p.id || ("prod_" + Date.now() + "_" + Math.floor(Math.random()*9999)),
@@ -1240,12 +1268,18 @@ function normalizeCodes(arr){
     confidence: p.confidence || "high",
     notes: Array.isArray(p.notes) ? p.notes : []
   };
-  const existingIdx = state.library.findIndex(x => x.name.toLowerCase() === norm.name.toLowerCase() || (norm.matchedRef && x.matchedRef.toLowerCase() === norm.matchedRef.toLowerCase()));
+  const nameKey=normalizeProductIdentity(norm.name), refKey=normalizeProductIdentity(norm.matchedRef);
+  const existingIdx = state.library.findIndex(x => {
+    const xn=normalizeProductIdentity(x.name), xr=normalizeProductIdentity(x.matchedRef);
+    return (!isGenericProductIdentity(nameKey) && xn===nameKey) || (!isGenericProductIdentity(refKey) && xr===refKey);
+  });
   if(existingIdx >= 0){
     norm.id = state.library[existingIdx].id;
     state.library[existingIdx] = norm;
+    norm._upsertAction="updated";
   } else {
     state.library.push(norm);
+    norm._upsertAction="added";
   }
   return norm;
 }
@@ -1255,18 +1289,24 @@ $("parseApplyBtn").onclick = () => {
   try{
     const data = extractJsonRobust($("copilotResponse").value);
     const savedProds = [];
-    if(Array.isArray(data.products)){
-      for(const p of data.products) savedProds.push(upsertLibraryProduct(p));
+    if(!Array.isArray(data.products) || !data.products.length) throw new Error("Odpowiedź nie zawiera tablicy products z kartami charakterystyki.");
+    for(const p of data.products) savedProds.push(upsertLibraryProduct(p));
+    const addedCount=savedProds.filter(p=>p._upsertAction==="added").length, updatedCount=savedProds.length-addedCount;
+    // Przy jednym stanowisku/scenariuszu każda nowo wczytana KCh zostaje automatycznie przypisana.
+    if(state.scenarios.length===1){
+      const target=state.scenarios[0];
+      for(const prod of savedProds){
+        if(!target.products.some(sp=>sp.libId===prod.id)) target.products.push({label:prod.name,source:"lib",libId:prod.id});
+      }
     }
     for(const s of state.scenarios){
       for(const sp of s.products){
         if(sp.source !== "lib"){
-          const match = savedProds.find(x =>
-            x.matchedRef.toLowerCase() === sp.label.toLowerCase() ||
-            x.name.toLowerCase() === sp.label.toLowerCase() ||
-            sp.label.toLowerCase().includes(x.name.toLowerCase()) ||
-            x.name.toLowerCase().includes(sp.label.replace(/\.pdf$/i,"").toLowerCase())
-          ) || state.library.find(x => x.matchedRef.toLowerCase() === sp.label.toLowerCase());
+          const spl=normalizeProductIdentity(sp.label);
+          const match = savedProds.find(x => {
+            const xn=normalizeProductIdentity(x.name), xr=normalizeProductIdentity(x.matchedRef);
+            return (xr&&xr===spl)||(xn&&xn===spl)||(xn&&spl.includes(xn))||(spl&&xn.includes(spl));
+          }) || state.library.find(x => normalizeProductIdentity(x.matchedRef)===spl);
           if(match){
             sp.source = "lib";
             sp.libId = match.id;
@@ -1282,11 +1322,12 @@ $("parseApplyBtn").onclick = () => {
       extraActions: Array.isArray(data.extraActions) ? data.extraActions : [],
       workerCard: data.workerCard || null
     };
+    savedProds.forEach(p=>delete p._upsertAction);
     computeFullAssessment();
     saveState();
     renderScenariosUI();
     renderLibraryUI();
-    $("parseStatus").innerHTML = `<div class="notice ok">Wczytano poprawnie (${savedProds.length} KCh zapisano w bibliotece) i przeliczono 3-etapową ocenę ryzyka.</div>`;
+    $("parseStatus").innerHTML = `<div class="notice ok">Wczytano poprawnie: dodano ${addedCount} nową KCh, zaktualizowano ${updatedCount}. ${state.scenarios.length===1?"Wszystkie wczytane KCh przypisano do jedynego scenariusza.":"Sprawdź przypisanie produktów do właściwych scenariuszy."} Przeliczono 3-etapową ocenę ryzyka.</div>`;
     goPage("step3");
   } catch(err){
     $("parseStatus").innerHTML = `<div class="notice err"><b>Nie udało się wczytać JSON:</b> ${esc(err.message)}</div>`;
@@ -1654,10 +1695,13 @@ function computeFullAssessment(){
 
     if(fireActive && scen.ign !== "controlled"){
       const isTinyOutdoor = scen.vent === "outdoor" && normAmt <= 100;
-      addAction(isTinyOutdoor ? "ŚREDNI" : "KRYTYCZNY", "Techniczne (ATEX)", isTinyOutdoor
-        ? `Zachować zakaz otwartego ognia, iskrzenia i gorących powierzchni podczas użycia produktu palnego w czynności „${scen.name}”.`
-        : `Wyeliminować/skontrolować źródła zapłonu, zapewnić uziemienie i przeprowadzić ocenę zagrożenia wybuchem (DZPW) dla czynności „${scen.name}”.`,
-        isTinyOutdoor ? "Instruktaż stanowiskowy / nadzór mistrza" : "Ocena zagrożenia wybuchem / DZPW, protokół uziemienia");
+      const ac=state.job.compliance||{}, atexStatus=ac.atexStatus||"none", atexEvidence=!!(ac.atexDocs&&ac.atexOwner&&ac.atexDecision);
+      if(isTinyOutdoor) addAction("ŚREDNI","PPOŻ – środki ostrożności",`Zachować zakaz otwartego ognia, iskrzenia i gorących powierzchni podczas użycia produktu palnego w czynności „${scen.name}”. W razie wątpliwości przekazać warunki procesu do służby PPOŻ.`,"Instruktaż stanowiskowy / nadzór mistrza");
+      else if(atexStatus==="sent") addAction("W TOKU","Weryfikacja PPOŻ / ATEX",`Proces „${scen.name}” przekazano do ${ac.atexOwner||"właściwej komórki"}. Do czasu uzyskania stanowiska utrzymać kontrolę źródeł zapłonu i stosować wymagania ochrony PPOŻ.`,ac.atexDocs||"Potwierdzenie przekazania do weryfikacji");
+      else if(atexStatus==="not_required"&&atexEvidence) addAction("POTWIERDZONE","Stanowisko PPOŻ / ATEX",`Dla procesu „${scen.name}” właściwa komórka potwierdziła brak obowiązku DZPW. Podstawa: ${ac.atexDocs}. Stanowisko: ${ac.atexDecision}. Zweryfikować ponownie po zmianie substancji, procesu, wentylacji lub wyposażenia.`,"Stanowisko PPOŻ / osoby kompetentnej ATEX");
+      else if(["assessment_done","dzpw_current"].includes(atexStatus)&&atexEvidence) addAction("UTRZYMANIE","Dokumentacja PPOŻ / ATEX – potwierdzona",`Proces „${scen.name}” objęto dokumentacją wskazaną przez ${ac.atexOwner}: ${ac.atexDocs}. Stosować wymagania tej dokumentacji i przekazać do ponownej weryfikacji po zmianie procesu${ac.atexReviewDate?`; termin przeglądu: ${ac.atexReviewDate}`:""}.`,"Aktualny dokument wskazany przez właściciela obszaru PPOŻ / ATEX");
+      else if(atexStatus==="update") addAction("PILNE","PPOŻ / ATEX – aktualizacja",`Dokumentacja dotycząca procesu „${scen.name}” wymaga aktualizacji przez właściwą służbę PPOŻ lub osobę kompetentną ATEX. ChemRisk nie zastępuje formalnej oceny zagrożenia wybuchem, klasyfikacji stref ani DZPW.`,ac.atexDocs||"Zlecenie aktualizacji dokumentacji");
+      else addAction("PILNE","Weryfikacja PPOŻ / ATEX",`Ze względu na właściwości palne produktu i warunki czynności „${scen.name}” przekazać proces do służby PPOŻ lub osoby kompetentnej ATEX w celu ustalenia, czy może powstać atmosfera wybuchowa oraz czy istniejąca ocena zagrożenia wybuchem, klasyfikacja stref i DZPW obejmują ten proces. ChemRisk nie zastępuje formalnej dokumentacji PPOŻ/ATEX.`,"Udokumentowane stanowisko PPOŻ / osoby kompetentnej ATEX");
     }
 
     // --- INTELIGENTNA ANALIZA LUK ŚOI (STEROWANA WYNIKIEM PO ŚRODKACH T) ---
@@ -1750,7 +1794,10 @@ function computeFullAssessment(){
   const cmrCodes = globalCodes.filter(c => CMR_CODES.includes(c));
   if(cmrCodes.length){
     alerts.push({level:"err", tag:"CMR / REPRO 2024", text:`Wykryto czynniki rakotwórcze, mutagenne lub reprotoksyczne kat. 1A/1B (${cmrCodes.join(", ")}). Model przesiewowy NIE WYSTARCZA! Obowiązuje rozporządzenie MZ z 26.07.2024 r.: analiza substytucji, rejestr prac i pracowników, informacja do PIS/PIP do 15 stycznia za rok poprzedni, częstsze pomiary stężeń i profilaktyczne badania lekarskie. Rejestry należy przechowywać 40 lat dla czynników rakotwórczych/mutagennych oraz 5 lat dla reprotoksycznych.`});
-    addAction("KRYTYCZNY", "Substytucja / Prawne", `Wdrożyć pełny reżim CMR/Repro (rozp. MZ z 26.07.2024 r.) dla kodów ${cmrCodes.join(", ")}: udokumentować analizę substytucji, założyć rejestr prac i pracowników oraz zgłosić do PIS/PIP.`, "Rejestr CMR/Repro + analiza substytucji + sprawozdanie PIS");
+    const cc=state.job.compliance||{}, subDone=["possible","impossible"].includes(cc.cmrSubStatus)&&cc.cmrSubDate&&cc.cmrSubDoc, regsDone=cc.cmrWorkReg&&cc.cmrWorkerReg, reportDone=cc.cmrReportSent&&cc.cmrReportYear&&cc.cmrReportDate&&cc.cmrReportDoc;
+    const missing=[]; if(!subDone)missing.push("udokumentowana analiza substytucji"); if(!regsDone)missing.push("rejestr prac i pracowników"); if(!reportDone)missing.push("informacja do PIS/PIP z dowodem przekazania");
+    if(missing.length) addAction("KRYTYCZNY", "Substytucja / Prawne", `Uzupełnić reżim CMR/Repro dla kodów ${cmrCodes.join(", ")}: ${missing.join("; ")}.`, "Komplet dokumentów CMR/Repro z datą, numerem i właścicielem");
+    else addAction("UTRZYMANIE", "CMR/Repro – potwierdzone", `Potwierdzono analizę substytucji (${cc.cmrSubDoc}, ${cc.cmrSubDate}), rejestry prac i pracowników oraz informację do PIS/PIP za ${cc.cmrReportYear} r. (${cc.cmrReportDoc}, ${cc.cmrReportDate}). Utrzymywać aktualność i ponawiać ocenę po zmianie produktu, KCh, procesu lub warunków pracy.`, "Okresowy przegląd dokumentacji CMR/Repro i kolejny termin sprawozdawczy");
   }
 
     if(globalCodes.includes("EUH204")){
@@ -2247,7 +2294,7 @@ function buildFooterXml(A){
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
   <w:p><w:pPr><w:jc w:val="center"/><w:pBdr><w:top w:val="single" w:sz="4" w:space="4" w:color="C5D4E3"/></w:pBdr></w:pPr>
-    ${wRun(`ChemRisk v3.2 · Data oceny: ${A.job.date} · Strona `, {size:16, color:"5C6F82"})}
+    ${wRun(`ChemRisk v3.5 · Data oceny: ${A.job.date} · Strona `, {size:16, color:"5C6F82"})}
     <w:r><w:rPr><w:sz w:val="16"/><w:color w:val="5C6F82"/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r>
     <w:r><w:rPr><w:sz w:val="16"/><w:color w:val="5C6F82"/></w:rPr><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r>
     <w:r><w:rPr><w:sz w:val="16"/><w:color w:val="5C6F82"/></w:rPr><w:fldChar w:fldCharType="end"/></w:r>
@@ -2309,6 +2356,7 @@ function buildFullReportXml(A){
   if(A.job.desc) b += wPara([wRun("Opis prac na stanowisku: ", {bold:true}), wRun(A.job.desc)]);
     if(A.job.measurements) b += wPara([wRun("Istniejące pomiary NDS/NDSCh: ",{bold:true}),wRun(A.job.measurements)]);
     if(A.job.medical) b += wPara([wRun("Wskazania do badań lekarskich: ",{bold:true}),wRun(A.job.medical)]);
+    const cc=A.job.compliance||{}; if(cc.cmrSubStatus&&cc.cmrSubStatus!=="none") b+=wPara([wRun("Analiza substytucji CMR/Repro: ",{bold:true}),wRun(`${cc.cmrSubStatus}; data: ${cc.cmrSubDate||"brak"}; dokument: ${cc.cmrSubDoc||"brak"}; wynik: ${cc.cmrSubResult||"brak opisu"}`)]); if(cc.cmrWorkReg||cc.cmrWorkerReg||cc.cmrReportSent) b+=wPara([wRun("Realizacja obowiązków CMR/Repro: ",{bold:true}),wRun(`rejestr prac: ${cc.cmrWorkReg?"TAK":"NIE"}; rejestr pracowników: ${cc.cmrWorkerReg?"TAK":"NIE"}; PIS/PIP: ${cc.cmrReportSent?"TAK":"NIE"}, rok ${cc.cmrReportYear||"—"}, ${cc.cmrReportDoc||"brak numeru"}`)]); if(cc.atexStatus&&cc.atexStatus!=="none") b+=wPara([wRun("Weryfikacja PPOŻ / ATEX: ",{bold:true}),wRun(`status: ${cc.atexStatus}; właściciel: ${cc.atexOwner||"brak"}; dokument: ${cc.atexDocs||"brak"}; stanowisko: ${cc.atexDecision||"brak opisu"}. ChemRisk nie zastępuje formalnej oceny zagrożenia wybuchem, klasyfikacji stref ani DZPW.`)]);
 
   if(A.alerts.length){
     A.alerts.forEach(a => {
@@ -2428,7 +2476,7 @@ function buildFullReportXml(A){
 
   // ===== SEKCJA 3 (PION): METODA, PROGI, PODSTAWA PRAWNA, PODPISY + ZAŁĄCZNIKI =====
   b += wH1("5. METODYKA, LEGENDA PROGÓW I PODSTAWA PRAWNA");
-  b += wPara("Ocenę przeprowadzono 3-etapową metodą przesiewową control banding (ChemRisk v3.2) inspirowaną wytycznymi BAuA EMKG oraz HSE COSHH Essentials, z niezależną oceną czterech torów zagrożeń (inhalacja z lotnością/pylistością i rozróżnieniem pracy na zewnątrz, skóra, oczy, pożar/ATEX).");
+  b += wPara("Ocenę przeprowadzono 3-etapową metodą przesiewową control banding (ChemRisk v3.5) inspirowaną wytycznymi BAuA EMKG oraz HSE COSHH Essentials, z niezależną oceną czterech torów zagrożeń (inhalacja z lotnością/pylistością i rozróżnieniem pracy na zewnątrz, skóra, oczy, pożar/ATEX).");
   b += wTable([
     ["Poziom ryzyka", "Zakres punktowy", "Interpretacja i wymagane działania"],
     [{text:"NISKIE", fill:"DFF5E9", bold:true}, "< 6,00 pkt", "Ryzyko akceptowalne. Utrzymać stosowane zabezpieczenia, higienę pracy i przegląd okresowy."],
@@ -2552,6 +2600,7 @@ $("dlCardDocxBtn").onclick = () => {
       test("Sekcja 9: przecinek 4,3 kPa -> 4.3",()=>parseSection9Number("4,3 kPa","pressure")==4.3);
       test("Pasmo inhalacyjne ignoruje samo H314",()=>getInhalationHazardBand(["H314"]).band==="A");
       test("CRUD blokuje wykrywanie referencji libId",()=>{const id="qa";const ss=[{products:[{libId:id}]}];return ss.flatMap(x=>x.products.filter(y=>y.libId===id)).length===1});
+      test("Druga KCh ma odrębną tożsamość",()=>normalizeProductIdentity("Produkt B.pdf")!==normalizeProductIdentity("Produkt A.pdf"));
       const A=state.lastAssessment||{config:state.config,job:state.job}; const zip=packageDocx(A,`<?xml version="1.0"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:sectPr/></w:body></w:document>`,`QA`);
       test("ZIP/DOCX ma niezerowy rozmiar i ustawienia pól",()=>zip.size>500 && packageDocx.toString().includes("settings.xml"));
       test("OOXML tabel zawiera tblGrid",()=>wTable([["A","B"],["1","2"]],[50,50]).includes("<w:tblGrid>"));
@@ -2575,7 +2624,7 @@ $("dlCardDocxBtn").onclick = () => {
   $("runQaBtn").onclick=runQaTests;
   $("sVent").addEventListener("change",updateDynamicFields); $("rSkin").addEventListener("change",updateDynamicFields);
 renderDraftProductChips();
-["jobName","jobLoc","jobWorkers","assessDate","reviewDate","docNumber","jobDesc","jobMeasurements","jobMedical","grpPregnant","grpYouth","grpSingle"]
+["jobName","jobLoc","jobWorkers","assessDate","reviewDate","docNumber","jobDesc","jobMeasurements","jobMedical","cmrSubStatus","cmrSubDate","cmrSubDoc","cmrSubResult","cmrWorkReg","cmrWorkerReg","cmrReportSent","cmrReportYear","cmrReportDate","cmrReportDoc","atexStatus","atexOwner","atexDecision","atexDocs","atexReviewDate","complianceNotes","grpPregnant","grpYouth","grpSingle"]
   .forEach(id => $(id).addEventListener("change", syncJobFromUI));
 </script>
 </body>
